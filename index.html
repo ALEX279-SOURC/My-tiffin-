@@ -25,6 +25,10 @@
               '70%': { transform: 'scale(1.08)', opacity: '0' },
               '100%': { transform: 'scale(1.08)', opacity: '0' },
             },
+            scanLine: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(148px)' },
+            },
             fadeSlideUp: {
               '0%': { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
               '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
@@ -33,7 +37,8 @@
           animation: {
             'float-slow': 'floatSlow 3s ease-in-out infinite',
             'pulse-ring': 'pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite',
-            'fade-up': 'fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'scan-line': 'scanLine 2.2s ease-in-out infinite',
+            'fade-up': 'fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           }
         },
       },
@@ -116,16 +121,15 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: LOADING / WELCOME SCREEN (1st Photo Updates)                  -->
+  <!-- VIEW 1: LOADING / WELCOME SCREEN                                      -->
   <!-- ===================================================================== -->
-  <section id="view-loading" class="w-full max-w-md min-h-screen flex flex-col justify-between px-6 py-8 bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
-    <!-- Top Subtle Brand Tag -->
+  <section id="view-loading" class="w-full max-w-md min-h-screen flex flex-col justify-between px-6 py-8 bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
     <div class="flex items-center justify-between">
       <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Tecno Gear</span>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+      <button type="button" onclick="toggleOrderWindowMode()" id="loading-window-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60" title="Tap to test Open vs Late Order Window">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        Lunch Window Open
-      </span>
+        <span>Order Window Open</span>
+      </button>
     </div>
 
     <!-- Center Logo + Title + Login & Register Buttons -->
@@ -144,9 +148,8 @@
       </div>
 
       <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">My Tiffin</h1>
-      <p class="text-sm text-slate-500 mt-1.5 max-w-[240px]">Daily worker meal booking &amp; counter pickup</p>
+      <p class="text-sm text-slate-500 mt-1.5 max-w-[240px]">Daily worker meal booking &amp; verified pickup</p>
 
-      <!-- Login Button (Opens Worker ID + 4-Digit PIN Login) -->
       <button onclick="navigateTo('view-login')" class="btn-3d-dark mt-9 w-full max-w-[240px] py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
         <span>Login</span>
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -154,23 +157,20 @@
         </svg>
       </button>
 
-      <!-- Register Button (Opens Full Worker Registration Form) -->
       <button onclick="navigateTo('view-register')" class="btn-3d-light mt-3.5 w-full max-w-[240px] py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
         <span>Register</span>
       </button>
     </div>
 
-    <!-- Clean Bottom Footer -->
     <div class="pt-4 border-t border-slate-100 text-center">
       <p class="text-[11px] font-medium text-slate-400">Tecno Gear Workers Canteen</p>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2A: WORKER LOGIN PAGE (3D Box - Worker ID + 4-Digit PIN Only)    -->
+  <!-- VIEW 2A: WORKER LOGIN PAGE (3D Box - Worker ID + 4-Digit PIN)         -->
   <!-- ===================================================================== -->
-  <section id="view-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80">
-    <!-- Top Bar -->
+  <section id="view-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80">
     <div class="flex items-center justify-between">
       <button onclick="navigateTo('view-loading')" class="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors flex items-center gap-1 text-xs font-semibold">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -181,7 +181,6 @@
       <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Worker Login</span>
     </div>
 
-    <!-- 3D Box Container -->
     <div class="my-auto py-4 animate-fade-up">
       <div class="card-3d rounded-3xl p-6">
         <div class="flex flex-col items-center mb-6">
@@ -198,14 +197,12 @@
         </div>
 
         <form id="login-form" onsubmit="handlePinLogin(event)" class="space-y-4">
-          <!-- Worker ID -->
           <div>
             <label for="pin-login-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Worker ID</label>
             <input id="pin-login-id" type="text" placeholder="e.g. S00323" autocomplete="off" required
               class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-bold uppercase tracking-wider text-slate-900 shadow-2xs transition-colors" />
           </div>
 
-          <!-- 4-Digit PIN -->
           <div>
             <label for="pin-login-code" class="block text-xs font-semibold text-slate-700 mb-1.5">4-Digit PIN</label>
             <input id="pin-login-code" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="••••" required
@@ -238,8 +235,7 @@
   <!-- ===================================================================== -->
   <!-- VIEW 2B: WORKER REGISTER PAGE (3D Box + Company Approval Rule)        -->
   <!-- ===================================================================== -->
-  <section id="view-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80">
-    <!-- Top Bar -->
+  <section id="view-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80">
     <div class="flex items-center justify-between">
       <button onclick="navigateTo('view-loading')" class="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors flex items-center gap-1 text-xs font-semibold">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -250,7 +246,6 @@
       <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Worker Registration</span>
     </div>
 
-    <!-- 3D Box Container -->
     <div class="my-auto py-4 animate-fade-up">
       <div class="card-3d rounded-3xl p-6">
         <div class="flex flex-col items-center mb-5">
@@ -266,9 +261,7 @@
           <p class="text-[11px] text-slate-500 mt-0.5 text-center">Company approval required before first login</p>
         </div>
 
-        <!-- Register Form (No Quick Auto-Fill) -->
         <form id="register-form" onsubmit="handleWorkerRegister(event)" class="space-y-3">
-          <!-- 1. Mobile Number -->
           <div>
             <label for="reg-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
             <div class="relative">
@@ -278,21 +271,18 @@
             </div>
           </div>
 
-          <!-- 2. Name -->
           <div>
             <label for="reg-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
             <input id="reg-name" type="text" placeholder="Enter your full name" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors" />
           </div>
 
-          <!-- 3. Worker ID -->
           <div>
             <label for="reg-id" class="block text-xs font-semibold text-slate-700 mb-1">Worker ID</label>
             <input id="reg-id" type="text" placeholder="e.g. S00331" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-bold uppercase text-slate-900 transition-colors" />
           </div>
 
-          <!-- 4. Department (Dropdown: Tecno, S1, S2) -->
           <div>
             <label for="reg-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
             <select id="reg-dept" required
@@ -304,7 +294,6 @@
             </select>
           </div>
 
-          <!-- 5. Create 4-Digit PIN -->
           <div>
             <label for="reg-pin" class="block text-xs font-semibold text-slate-700 mb-1">Create 4-Digit Login PIN</label>
             <input id="reg-pin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="Enter 4-digit PIN" required
@@ -313,7 +302,6 @@
 
           <p id="reg-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200/70 rounded-xl px-3 py-2"></p>
 
-          <!-- Pending Approval Notice Banner -->
           <div id="reg-pending-box" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
             <div class="flex items-start gap-2">
               <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0 animate-pulse"></span>
@@ -347,13 +335,12 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: WORKER HOME PAGE (3rd Photo Updates)                          -->
+  <!-- VIEW 3: WORKER HOME PAGE                                              -->
   <!-- ===================================================================== -->
-  <section id="view-home" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white relative overflow-hidden sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
-    <!-- Top Header: Logo + "My Tiffin" Left (Subtext Removed) + Hamburger Menu Right -->
-    <header class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-slate-100">
+  <section id="view-home" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white relative overflow-hidden sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
+    <!-- Top Header: Logo + "My Tiffin" Left + Order Window Toggle + Hamburger Menu Right -->
+    <header class="px-6 pt-5 pb-4 flex items-center justify-between border-b border-slate-100">
       <div class="flex items-center gap-3">
-        <!-- Logo added before My Tiffin -->
         <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -365,51 +352,39 @@
         <h1 class="text-xl font-extrabold tracking-tight text-slate-900">My Tiffin</h1>
       </div>
 
-      <button onclick="toggleDrawer(true)" aria-label="Open Menu" class="p-2.5 -mr-2 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-2">
+        <!-- Interactive Order Cutoff Switcher for Demo/Testing -->
+        <button type="button" onclick="toggleOrderWindowMode()" id="home-window-badge" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors" title="Tap to simulate Order Time Over / Late Order Request">
+          On Time
+        </button>
+        <button onclick="toggleDrawer(true)" aria-label="Open Menu" class="p-2.5 -mr-2 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- Main Body -->
-    <main class="flex-1 px-6 py-5 flex flex-col justify-between gap-5">
-      <!-- Today's Menu Proper List (Meal Type Removed) -->
-      <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
-        <div class="flex items-center justify-between mb-2.5">
+    <main class="flex-1 px-6 py-4 flex flex-col justify-between gap-4">
+      <!-- Today's Menu Proper List -->
+      <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+        <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Today's Menu</span>
           <span id="home-date-label" class="text-[11px] font-semibold text-slate-400"></span>
         </div>
-        <ul class="grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs font-semibold text-slate-800">
-          <li class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-            <span>4 Phulka Roti</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-            <span>Dal Tadka</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-            <span>Jeera Rice</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-            <span>Aloo Matar Sabzi</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-            <span>Masala Chaas</span>
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-            <span>Salad &amp; Pickle</span>
-          </li>
+        <ul class="grid grid-cols-2 gap-y-1 gap-x-3 text-xs font-semibold text-slate-800">
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span><span>4 Phulka Roti</span></li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span><span>Dal Tadka</span></li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span><span>Jeera Rice</span></li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span><span>Aloo Matar Sabzi</span></li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span><span>Masala Chaas</span></li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span><span>Salad &amp; Pickle</span></li>
         </ul>
       </div>
 
       <!-- Center Tactile Circular Action Button -->
-      <div class="flex flex-col items-center justify-center my-auto py-2">
+      <div class="flex flex-col items-center justify-center my-auto py-1">
         <div class="relative flex items-center justify-center">
           <div id="circle-pulse-ring" class="absolute w-44 h-44 rounded-full bg-slate-900/10 animate-pulse-ring pointer-events-none"></div>
 
@@ -424,39 +399,50 @@
               </svg>
             </span>
             <span id="circle-title" class="text-base font-extrabold tracking-wide uppercase">Order</span>
-            <span id="circle-sub" class="text-[11px] font-medium text-slate-300 mt-0.5">Tap to book lunch</span>
+            <span id="circle-sub" class="text-[11px] font-medium text-slate-300 mt-0.5">Tap to book tiffin</span>
           </button>
         </div>
 
-        <!-- Secondary Actions under Circle (Counter Pass + Cancel Tiffin when Ordered) -->
-        <div id="ordered-sub-actions" class="hidden mt-4 flex items-center gap-3">
-          <button onclick="openCounterPassModal()" class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition-colors">
-            Show Counter Pass
+        <!-- Dynamic Contextual Actions Below Circle -->
+        <!-- 1. When Ordered (Room Pickup vs Company Delivery) -->
+        <div id="ordered-sub-actions" class="hidden mt-3.5 flex flex-wrap items-center justify-center gap-2">
+          <button id="btn-add-friend-parcel" onclick="openFriendParcelModal()" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 transition-colors">
+            + Friend's Parcel (<span id="group-count-badge">1</span>)
           </button>
-          <button onclick="openCancelModal()" class="px-3.5 py-1.5 rounded-full bg-white text-rose-600 border border-rose-200 text-xs font-semibold hover:bg-rose-50 transition-colors">
-            Cancel Tiffin
+          <button onclick="openCounterPassModal()" class="px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold hover:bg-amber-100 transition-colors">
+            Live Pass &amp; OTP
+          </button>
+          <button onclick="openCancelModal()" class="px-3 py-1.5 rounded-full bg-white text-rose-600 border border-rose-200 text-[11px] font-semibold hover:bg-rose-50 transition-colors">
+            Cancel
+          </button>
+        </div>
+
+        <!-- 2. When Late Order Request is Pending Vendor Approval -->
+        <div id="late-pending-actions" class="hidden mt-3.5 flex items-center justify-center gap-2">
+          <button onclick="simulateVendorApproveLateOrder()" class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold transition-colors">
+            Simulate Vendor Accept Request
           </button>
         </div>
       </div>
 
       <!-- Home Page Dashboard: ONLY Today's Status Shown Here -->
       <div>
-        <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center justify-between mb-2">
           <h2 class="text-sm font-bold text-slate-900">Dashboard</h2>
           <button onclick="toggleDrawer(true, 'dashboard')" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900">
             My Dashboard →
           </button>
         </div>
 
-        <div class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <span id="dash-today-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-            <div>
-              <p class="text-xs font-bold text-slate-800">Today's Tiffin Status</p>
-              <p id="dash-today-meta" class="text-[11px] text-slate-500 mt-0.5">Not Ordered</p>
+        <div class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="dash-today-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 truncate">Today's Tiffin Status</p>
+              <p id="dash-today-meta" class="text-[11px] text-slate-500 mt-0.5 truncate">Not Ordered</p>
             </div>
           </div>
-          <span id="dash-today-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 text-slate-700">
+          <span id="dash-today-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 text-slate-700 shrink-0 ml-2">
             NOT TAKEN
           </span>
         </div>
@@ -469,7 +455,6 @@
     <div id="menu-drawer-backdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 transition-opacity"></div>
     <aside id="menu-drawer" class="fixed top-0 right-0 h-full w-[86%] max-w-[350px] bg-white z-40 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-slate-200">
       <div class="p-5 flex-1 overflow-y-auto">
-        <!-- Drawer Header -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <span class="text-sm font-extrabold text-slate-900">Menu</span>
           <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100">
@@ -479,7 +464,6 @@
           </button>
         </div>
 
-        <!-- Drawer Section Switcher (Profile / My Dashboard) -->
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 my-4">
           <button id="drawer-tab-profile" onclick="switchDrawerTab('profile')" class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition-all">
             Profile
@@ -523,15 +507,12 @@
 
         <!-- Drawer Content 2: Monthly My Dashboard -->
         <div id="drawer-content-dashboard" class="hidden space-y-3.5">
-          <!-- Month Selector -->
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-800">Monthly Summary</span>
             <select id="month-filter" onchange="renderMonthlyDashboard()" class="text-[11px] font-bold bg-slate-100 border border-slate-200 rounded-lg pl-2.5 pr-7 py-1.5 text-slate-800 focus:outline-none">
-              <!-- Populated dynamically with available months -->
             </select>
           </div>
 
-          <!-- Monthly Taken vs Not Taken Cards -->
           <div class="grid grid-cols-2 gap-2.5">
             <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
               <span class="text-[11px] font-semibold text-emerald-700">Tiffin Taken</span>
@@ -543,7 +524,6 @@
             </div>
           </div>
 
-          <!-- Status Filter -->
           <div class="flex items-center justify-between pt-1">
             <span class="text-[11px] font-semibold text-slate-500">Daily Log</span>
             <select id="orders-filter" onchange="renderMonthlyDashboard()" class="text-[11px] font-semibold bg-slate-50 border border-slate-200 rounded-lg pl-2.5 pr-7 py-1 text-slate-700 focus:outline-none">
@@ -553,14 +533,11 @@
             </select>
           </div>
 
-          <!-- Daily Records List for Selected Month -->
           <div id="worker-orders-list" class="space-y-2">
-            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
 
-      <!-- Drawer Footer: Logout -->
       <div class="p-4 border-t border-slate-100">
         <button onclick="logoutWorker()" class="w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition-colors">
           Logout
@@ -570,36 +547,151 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: COUNTER VERIFICATION PASS                                    -->
+  <!-- MODAL 1: ORDER SHIFT & PICKUP MODE SELECTION                          -->
   <!-- ===================================================================== -->
-  <div id="modal-pass" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
-    <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl border border-slate-100 animate-fade-up">
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold uppercase tracking-wider">
-        Counter Pickup Pass
-      </span>
-      <p id="pass-worker-name" class="text-base font-extrabold text-slate-900 mt-3">Worker Name</p>
-      <p id="pass-worker-meta" class="text-xs font-medium text-slate-500">S00323 • Tecno</p>
+  <div id="modal-order-mode" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-slate-100 animate-fade-up">
+      <h3 class="text-base font-extrabold text-slate-900 text-center">Select Tiffin Mode</h3>
+      <p class="text-[11px] text-slate-500 text-center mt-1">Choose your shift delivery or room parcel pickup</p>
 
-      <div class="my-5 py-4 px-3 rounded-2xl bg-slate-900 text-white">
-        <span class="text-[10px] uppercase tracking-widest text-slate-400 block">4-Digit Pickup Token</span>
-        <span id="pass-token-code" class="text-4xl font-extrabold tracking-[0.22em] mt-1 block">4821</span>
+      <div class="mt-4 space-y-2.5">
+        <button onclick="placeOrderWithMode('Company Delivery')" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-900 bg-slate-50/70 text-left transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-900">Company Delivery</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Day / Night Shift</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Vendor company mein tiffin pahunchayega</p>
+        </button>
+
+        <button onclick="placeOrderWithMode('Room / Counter Pickup')" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-900 bg-slate-50/70 text-left transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-900">Room / Counter Pickup</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Group Pickup</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Vendor ke paas jaakar khud ya dost ke liye parcel layein</p>
+        </button>
       </div>
 
-      <p class="text-[11px] text-slate-500 mb-4">Show this token at the canteen counter or tap below once you receive your tiffin.</p>
+      <button onclick="closeModal('modal-order-mode')" class="w-full mt-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+        Cancel
+      </button>
+    </div>
+  </div>
 
-      <div class="space-y-2">
-        <button onclick="confirmReceiveTiffin(); closeModal('modal-pass')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
-          Confirm Tiffin Received
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD FRIEND'S PARCEL (WITH OTP CONSENT SECURITY)              -->
+  <!-- ===================================================================== -->
+  <div id="modal-friend-parcel" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-slate-100 animate-fade-up">
+      <h3 class="text-base font-extrabold text-slate-900 text-center">Collect Friend's Parcel</h3>
+      <p class="text-[11px] text-slate-500 text-center mt-1">Enter friend's Worker ID &amp; their 4-digit Pickup OTP</p>
+
+      <form onsubmit="handleAddFriendParcel(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Friend's Worker ID</label>
+          <input id="friend-id-input" type="text" placeholder="e.g. S00324" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-bold uppercase text-slate-900" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Friend's 4-Digit Pickup OTP</label>
+          <input id="friend-otp-input" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter OTP from friend" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-sm font-extrabold tracking-[0.3em] text-center text-slate-900" />
+        </div>
+
+        <p id="friend-error" class="hidden text-[11px] font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+          Verify &amp; Add Parcel
         </button>
-        <button onclick="closeModal('modal-pass')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-          Close
+      </form>
+
+      <!-- Active Group Pickup List -->
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Parcels You Are Collecting</p>
+        <div id="group-parcel-list" class="space-y-1.5 max-h-28 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-friend-parcel')" class="w-full mt-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: COUNTER QR SCANNER (RECEIVE PARCEL VERIFICATION)             -->
+  <!-- ===================================================================== -->
+  <div id="modal-scanner" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 text-center shadow-2xl border border-slate-100 animate-fade-up">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-wider">
+        Vendor Counter Scanner
+      </span>
+      <h3 class="text-base font-extrabold text-slate-900 mt-2">Scan Vendor Counter QR</h3>
+      <p id="scanner-parcel-summary" class="text-[11px] font-medium text-slate-500 mt-0.5">Verifying 1 Parcel</p>
+
+      <!-- Camera Viewfinder Frame -->
+      <div class="relative w-48 h-48 mx-auto my-4 rounded-2xl bg-slate-950 overflow-hidden border-2 border-slate-800 flex items-center justify-center">
+        <video id="qr-video" class="w-full h-full object-cover opacity-80" autoplay playsinline muted></video>
+        <!-- Corner Brackets & Laser Line -->
+        <div class="absolute inset-4 border-2 border-emerald-400/70 rounded-xl pointer-events-none">
+          <div class="w-full h-0.5 bg-emerald-400 shadow-[0_0_8px_#34d399] animate-scan-line"></div>
+        </div>
+        <span id="camera-status-text" class="absolute bottom-2 text-[10px] font-medium text-slate-300 bg-slate-900/80 px-2 py-0.5 rounded">
+          Point camera at Counter QR
+        </span>
+      </div>
+
+      <!-- Manual Counter Code / Simulation Fallback -->
+      <div class="space-y-2">
+        <button onclick="completeScanVerification()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
+          Simulate Counter QR Scan ✓
+        </button>
+        <button onclick="closeScannerModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+          Cancel
         </button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: CANCEL TIFFIN CONFIRMATION                                   -->
+  <!-- MODAL 4: ANTI-FRAUD LIVE PASS & FRIEND PICKUP OTP                     -->
+  <!-- ===================================================================== -->
+  <div id="modal-pass" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl border border-slate-100 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold uppercase">
+          Live Anti-Fraud Pass
+        </span>
+        <!-- Live Moving Seconds Clock prevents fake screenshots -->
+        <span id="live-pass-clock" class="text-[11px] font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+          00:00:00
+        </span>
+      </div>
+
+      <p id="pass-worker-name" class="text-base font-extrabold text-slate-900 mt-3">Worker Name</p>
+      <p id="pass-worker-meta" class="text-xs font-medium text-slate-500">S00323 • Tecno</p>
+
+      <!-- Shareable Pickup OTP (If friend is collecting your parcel) -->
+      <div class="my-4 p-3.5 rounded-2xl bg-slate-900 text-white">
+        <span class="text-[10px] uppercase tracking-widest text-slate-400 block">Your Pickup OTP (Share with Friend)</span>
+        <span id="pass-pickup-otp" class="text-3xl font-extrabold tracking-[0.25em] mt-1 block text-amber-400">4821</span>
+        <span class="text-[10px] text-slate-400 mt-1 block">Sirf jis dost ko aap yeh OTP denge wahi aapka parcel le sakta hai</span>
+      </div>
+
+      <div id="pass-group-summary" class="text-left p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 mb-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <button onclick="closeModal('modal-pass')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CANCEL TIFFIN CONFIRMATION                                   -->
   <!-- ===================================================================== -->
   <div id="modal-cancel" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl border border-slate-100 animate-fade-up">
@@ -626,7 +718,7 @@
   <!-- JAVASCRIPT APPLICATION LOGIC (WORKER PORTAL ONLY)                     -->
   <!-- ===================================================================== -->
   <script>
-    // 1. INITIAL APPROVED WORKERS IN DATABASE (Worker ID + 4-Digit PIN)
+    // 1. INITIAL APPROVED WORKERS IN DATABASE
     const INITIAL_WORKERS = [
       { id: 'S00323', name: 'Rajesh Patel', phone: '9876543210', dept: 'Tecno', pin: '1234', status: 'APPROVED' },
       { id: 'S00324', name: 'Amit Solanki', phone: '9825011223', dept: 'S1', pin: '1111', status: 'APPROVED' },
@@ -634,14 +726,14 @@
       { id: 'S00326', name: 'Suresh Rathod', phone: '9909876543', dept: 'Tecno', pin: '3333', status: 'APPROVED' }
     ];
 
-    const STORAGE_KEY = 'tecno_gear_worker_portal_v3';
-    const COMPANY_REQUESTS_KEY = 'tecno_gear_worker_requests'; // Shared key for your separate Company Dashboard page
+    const STORAGE_KEY = 'tecno_gear_worker_portal_v4';
+    const COMPANY_REQUESTS_KEY = 'tecno_gear_worker_requests'; // Shared with Company Dashboard
+    const VENDOR_SYNC_KEY = 'tecno_gear_tiffin_orders'; // Shared with Vendor & Company DB
 
-    // Date & Time Helpers
     function getDateOffsetStr(daysAgo = 0) {
       const d = new Date();
       d.setDate(d.getDate() - daysAgo);
-      return d.toISOString().split('T')[0]; // YYYY-MM-DD
+      return d.toISOString().split('T')[0];
     }
 
     function formatReadableDate(dateStr) {
@@ -664,52 +756,87 @@
     const TWO_DAYS_AGO = getDateOffsetStr(2);
     const LAST_MONTH_DATE = getDateOffsetStr(32);
 
-    // 2. SEED DAILY RECORDS FOR A WORKER
-    function generateSeedRecordsForWorker(worker) {
+    // 2. SEED DAILY RECORDS (Includes pre-booked friend orders for testing Group Pickup)
+    function generateSeedRecordsForWorker(worker, idx = 0) {
+      // Pre-book S00324 & S00325 with Room Pickup & known OTPs so user can test collecting friend's parcel immediately
+      let todayStatus = 'Not Taken';
+      let todayMode = '-';
+      let todayOtp = '-';
+      let todayTime = 'Not Ordered';
+
+      if (worker.id === 'S00324') {
+        todayStatus = 'Ordered';
+        todayMode = 'Room / Counter Pickup';
+        todayOtp = '4455';
+        todayTime = 'Ordered 10:10 AM';
+      } else if (worker.id === 'S00325') {
+        todayStatus = 'Ordered';
+        todayMode = 'Room / Counter Pickup';
+        todayOtp = '7788';
+        todayTime = 'Ordered 10:15 AM';
+      }
+
       return [
         {
           date: LAST_MONTH_DATE,
           workerId: worker.id,
           workerName: worker.name,
+          dept: worker.dept,
+          mode: 'Company Delivery',
           status: 'Taken',
-          token: '4120',
+          pickupOtp: '4120',
+          collectedBy: worker.id,
+          groupIds: [worker.id],
           timestamp: '12:30 PM'
         },
         {
           date: TWO_DAYS_AGO,
           workerId: worker.id,
           workerName: worker.name,
+          dept: worker.dept,
+          mode: 'Company Delivery',
           status: 'Taken',
-          token: '3188',
+          pickupOtp: '3188',
+          collectedBy: worker.id,
+          groupIds: [worker.id],
           timestamp: '12:34 PM'
         },
         {
           date: YESTERDAY,
           workerId: worker.id,
           workerName: worker.name,
+          dept: worker.dept,
+          mode: '-',
           status: 'Not Taken',
-          token: '-',
+          pickupOtp: '-',
+          collectedBy: null,
+          groupIds: [],
           timestamp: 'No Order'
         },
         {
           date: TODAY,
           workerId: worker.id,
           workerName: worker.name,
-          status: 'Not Taken',
-          token: '-',
-          timestamp: 'Not Ordered'
+          dept: worker.dept,
+          mode: todayMode,
+          status: todayStatus,
+          pickupOtp: todayOtp,
+          collectedBy: null,
+          groupIds: todayStatus === 'Ordered' ? [worker.id] : [],
+          timestamp: todayTime
         }
       ];
     }
 
     function createInitialState() {
       const records = [];
-      INITIAL_WORKERS.forEach(w => {
-        records.push(...generateSeedRecordsForWorker(w));
+      INITIAL_WORKERS.forEach((w, idx) => {
+        records.push(...generateSeedRecordsForWorker(w, idx));
       });
 
       return {
         currentUser: null,
+        orderWindowOpen: true, // True = Normal Order; False = Late Order Request required
         workers: [...INITIAL_WORKERS],
         records
       };
@@ -722,16 +849,12 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          // Sync any approvals done from separate Company Dashboard page
           const externalRequests = JSON.parse(localStorage.getItem(COMPANY_REQUESTS_KEY) || '[]');
           externalRequests.forEach(ext => {
             const localW = parsed.workers.find(w => w.id === ext.id);
-            if (localW && ext.status === 'APPROVED') {
-              localW.status = 'APPROVED';
-            }
+            if (localW && ext.status === 'APPROVED') localW.status = 'APPROVED';
           });
 
-          // Ensure today's entry exists for every worker
           parsed.workers.forEach(w => {
             const hasToday = parsed.records.some(r => r.date === TODAY && r.workerId === w.id);
             if (!hasToday) {
@@ -739,8 +862,12 @@
                 date: TODAY,
                 workerId: w.id,
                 workerName: w.name,
+                dept: w.dept,
+                mode: '-',
                 status: 'Not Taken',
-                token: '-',
+                pickupOtp: '-',
+                collectedBy: null,
+                groupIds: [],
                 timestamp: 'Not Ordered'
               });
             }
@@ -757,8 +884,8 @@
 
     function saveState(stateToSave = appState) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
-      // Mirror pending/approved workers list for your separate Company Dashboard page
       localStorage.setItem(COMPANY_REQUESTS_KEY, JSON.stringify(stateToSave.workers));
+      localStorage.setItem(VENDOR_SYNC_KEY, JSON.stringify(stateToSave.records));
     }
 
     // 3. UI & NAVIGATION HELPERS
@@ -777,7 +904,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+      }, 2700);
     }
 
     function navigateTo(viewId) {
@@ -796,6 +923,7 @@
       document.getElementById('login-error').classList.add('hidden');
       document.getElementById('reg-error').classList.add('hidden');
 
+      updateWindowBadges();
       if (viewId === 'view-home') renderHomeView();
     }
 
@@ -807,10 +935,41 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    // 4. WORKER PIN LOGIN (Checks Database Worker ID + 4-Digit PIN + Company Approval)
+    // Toggle Order Cutoff Window (On Time vs Late Order Request)
+    function toggleOrderWindowMode() {
+      appState.orderWindowOpen = !appState.orderWindowOpen;
+      saveState();
+      updateWindowBadges();
+      renderHomeView();
+      showToast(
+        appState.orderWindowOpen ? 'Order Window: OPEN (Normal Order)' : 'Order Time Over: Late Request Mode Active',
+        appState.orderWindowOpen ? 'success' : 'warn'
+      );
+    }
+
+    function updateWindowBadges() {
+      const loadingPill = document.getElementById('loading-window-pill');
+      const homeBadge = document.getElementById('home-window-badge');
+
+      if (appState.orderWindowOpen) {
+        loadingPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60';
+        loadingPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Order Window Open</span>`;
+
+        homeBadge.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors';
+        homeBadge.textContent = 'On Time';
+      } else {
+        loadingPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/60';
+        loadingPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Late Request Mode</span>`;
+
+        homeBadge.className = 'px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 transition-colors';
+        homeBadge.textContent = 'Time Over';
+      }
+    }
+
+    // 4. WORKER PIN LOGIN
     function handlePinLogin(e) {
       e.preventDefault();
-      appState = loadState(); // Refresh latest approval status
+      appState = loadState();
 
       const inputId = document.getElementById('pin-login-id').value.trim().toUpperCase();
       const inputPin = document.getElementById('pin-login-code').value.trim();
@@ -845,7 +1004,7 @@
       navigateTo('view-home');
     }
 
-    // 5. WORKER REGISTRATION (Sends Request to Company Dashboard; Locked Until Approved)
+    // 5. WORKER REGISTRATION
     let lastRegisteredId = null;
 
     function handleWorkerRegister(e) {
@@ -906,7 +1065,6 @@
       showToast('Request sent to Company Dashboard', 'warn');
     }
 
-    // Helper for testing approval locally before connecting separate Company Dashboard page
     function simulateCompanyApproveLatest() {
       if (!lastRegisteredId) return;
       const worker = appState.workers.find(w => w.id === lastRegisteredId);
@@ -926,7 +1084,7 @@
       showToast('Logged out', 'warn');
     }
 
-    // 6. WORKER HOME PAGE ACTIONS (ORDER, RECEIVE, CANCEL)
+    // 6. ORDER, LATE REQUEST, FRIEND PARCEL & SCANNER RECEIVE LOGIC
     function getTodayWorkerRecord(workerId) {
       return appState.records.find(r => r.date === TODAY && r.workerId === workerId);
     }
@@ -937,31 +1095,234 @@
       if (!rec) return;
 
       if (rec.status === 'Not Taken') {
-        const randomToken = String(Math.floor(1000 + Math.random() * 9000));
-        rec.status = 'Ordered';
-        rec.token = randomToken;
-        rec.timestamp = `Ordered ${getCurrentTimeStr()}`;
-        saveState();
-        renderHomeView();
-        showToast(`Tiffin Ordered! Token #${randomToken}`);
+        if (appState.orderWindowOpen) {
+          // Open Shift & Delivery Mode selector
+          openModal('modal-order-mode');
+        } else {
+          // Cutoff passed -> Send Late Order Request to Vendor
+          rec.status = 'Late Requested';
+          rec.mode = 'Late Order Request';
+          rec.timestamp = `Late Req ${getCurrentTimeStr()}`;
+          saveState();
+          renderHomeView();
+          showToast('Late Order Request sent to Vendor', 'warn');
+        }
+      } else if (rec.status === 'Late Requested') {
+        showToast('Waiting for Vendor to accept your late request', 'warn');
       } else if (rec.status === 'Ordered') {
-        confirmReceiveTiffin();
+        // Open Vendor Counter QR Scanner to receive parcel(s)
+        openScannerModal();
       } else if (rec.status === 'Taken') {
         showToast('Today’s tiffin is already marked Taken');
       }
     }
 
-    function confirmReceiveTiffin() {
+    function placeOrderWithMode(selectedMode) {
       if (!appState.currentUser) return;
       const rec = getTodayWorkerRecord(appState.currentUser.id);
-      if (!rec || rec.status !== 'Ordered') return;
+      if (!rec) return;
 
-      rec.status = 'Taken';
-      rec.timestamp = `Taken ${getCurrentTimeStr()}`;
+      const otp = String(Math.floor(1000 + Math.random() * 9000));
+      rec.status = 'Ordered';
+      rec.mode = selectedMode;
+      rec.pickupOtp = otp;
+      rec.groupIds = [appState.currentUser.id];
+      rec.timestamp = `Ordered ${getCurrentTimeStr()}`;
+
+      saveState();
+      closeModal('modal-order-mode');
+      renderHomeView();
+      showToast(`Ordered (${selectedMode}) • OTP #${otp}`);
+    }
+
+    function simulateVendorApproveLateOrder() {
+      if (!appState.currentUser) return;
+      const rec = getTodayWorkerRecord(appState.currentUser.id);
+      if (!rec || rec.status !== 'Late Requested') return;
+
+      const otp = String(Math.floor(1000 + Math.random() * 9000));
+      rec.status = 'Ordered';
+      rec.mode = 'Room / Counter Pickup';
+      rec.pickupOtp = otp;
+      rec.groupIds = [appState.currentUser.id];
+      rec.timestamp = `Vendor Accepted ${getCurrentTimeStr()}`;
+
       saveState();
       renderHomeView();
-      showToast('Tiffin Received!');
+      showToast('Vendor Accepted! Scan Counter QR to receive.');
     }
+
+    // Group Pickup: Add Friend's Parcel using Friend's Worker ID + Pickup OTP
+    function openFriendParcelModal() {
+      document.getElementById('friend-error').classList.add('hidden');
+      document.getElementById('friend-id-input').value = '';
+      document.getElementById('friend-otp-input').value = '';
+      renderGroupParcelList();
+      openModal('modal-friend-parcel');
+    }
+
+    function renderGroupParcelList() {
+      if (!appState.currentUser) return;
+      const myRec = getTodayWorkerRecord(appState.currentUser.id);
+      const listEl = document.getElementById('group-parcel-list');
+      const ids = myRec.groupIds && myRec.groupIds.length ? myRec.groupIds : [appState.currentUser.id];
+
+      listEl.innerHTML = ids.map(wId => {
+        const wRec = getTodayWorkerRecord(wId);
+        const isSelf = wId === appState.currentUser.id;
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+            <div>
+              <span class="font-bold text-slate-900">${wRec ? wRec.workerName : wId}</span>
+              <span class="text-[10px] text-slate-500 ml-1">(${wId})</span>
+            </div>
+            ${isSelf
+              ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Self</span>'
+              : `<button type="button" onclick="removeFriendFromGroup('${wId}')" class="text-[10px] font-bold text-rose-600 hover:underline">Remove</button>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddFriendParcel(e) {
+      e.preventDefault();
+      if (!appState.currentUser) return;
+
+      const friendId = document.getElementById('friend-id-input').value.trim().toUpperCase();
+      const friendOtp = document.getElementById('friend-otp-input').value.trim();
+      const errEl = document.getElementById('friend-error');
+
+      if (friendId === appState.currentUser.id) {
+        errEl.textContent = 'Aapka apna parcel pehle se list mein added hai.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const friendRec = getTodayWorkerRecord(friendId);
+      if (!friendRec) {
+        errEl.textContent = 'Friend ki Worker ID database mein nahi mili.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (friendRec.status !== 'Ordered') {
+        errEl.textContent = friendRec.status === 'Taken'
+          ? `${friendRec.workerName} ka tiffin pehle hi receive ho chuka hai.`
+          : `${friendRec.workerName} ne aaj tiffin order nahi kiya hai.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (friendRec.pickupOtp !== friendOtp) {
+        errEl.textContent = 'Galat Pickup OTP! Dost ke phone mein dikh raha 4-digit OTP daalein.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const myRec = getTodayWorkerRecord(appState.currentUser.id);
+      if (!myRec.groupIds) myRec.groupIds = [appState.currentUser.id];
+
+      if (myRec.groupIds.includes(friendId)) {
+        errEl.textContent = `${friendRec.workerName} ka parcel pehle se added hai.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      myRec.groupIds.push(friendId);
+      saveState();
+
+      document.getElementById('friend-id-input').value = '';
+      document.getElementById('friend-otp-input').value = '';
+      renderGroupParcelList();
+      renderHomeView();
+      showToast(`${friendRec.workerName} (${friendId}) ka parcel add ho gaya!`);
+    }
+
+    function removeFriendFromGroup(friendId) {
+      if (!appState.currentUser) return;
+      const myRec = getTodayWorkerRecord(appState.currentUser.id);
+      if (!myRec || !myRec.groupIds) return;
+      myRec.groupIds = myRec.groupIds.filter(id => id !== friendId);
+      saveState();
+      renderGroupParcelList();
+      renderHomeView();
+      showToast('Parcel removed from group', 'warn');
+    }
+
+    // Counter QR Scanner Modal
+    let activeVideoStream = null;
+
+    async function openScannerModal() {
+      if (!appState.currentUser) return;
+      const myRec = getTodayWorkerRecord(appState.currentUser.id);
+      const count = (myRec.groupIds && myRec.groupIds.length) ? myRec.groupIds.length : 1;
+
+      document.getElementById('scanner-parcel-summary').textContent =
+        count > 1
+          ? `Verifying ${count} Parcels (${myRec.groupIds.join(', ')})`
+          : `Verifying 1 Parcel (${appState.currentUser.id})`;
+
+      openModal('modal-scanner');
+
+      const videoEl = document.getElementById('qr-video');
+      const statusText = document.getElementById('camera-status-text');
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          activeVideoStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'environment' }
+          });
+          videoEl.srcObject = activeVideoStream;
+          statusText.textContent = 'Camera Active • Scan Counter QR';
+        } catch (err) {
+          statusText.textContent = 'Camera preview unavailable • Use button below';
+        }
+      } else {
+        statusText.textContent = 'Use button below to verify Counter QR';
+      }
+    }
+
+    function closeScannerModal() {
+      if (activeVideoStream) {
+        activeVideoStream.getTracks().forEach(track => track.stop());
+        activeVideoStream = null;
+      }
+      closeModal('modal-scanner');
+    }
+
+    function completeScanVerification() {
+      if (!appState.currentUser) return;
+      const myRec = getTodayWorkerRecord(appState.currentUser.id);
+      if (!myRec || myRec.status !== 'Ordered') return;
+
+      const timeStr = getCurrentTimeStr();
+      const targetIds = (myRec.groupIds && myRec.groupIds.length) ? myRec.groupIds : [appState.currentUser.id];
+
+      targetIds.forEach(wId => {
+        const rec = getTodayWorkerRecord(wId);
+        if (rec && rec.status === 'Ordered') {
+          rec.status = 'Taken';
+          rec.collectedBy = appState.currentUser.id;
+          rec.timestamp = wId === appState.currentUser.id
+            ? `Taken ${timeStr} (Scanned)`
+            : `Taken ${timeStr} (By ${appState.currentUser.id})`;
+        }
+      });
+
+      saveState();
+      closeScannerModal();
+      renderHomeView();
+      showToast(
+        targetIds.length > 1
+          ? `${targetIds.length} Parcels Verified & Synced!`
+          : 'Counter QR Verified! Tiffin Taken.'
+      );
+    }
+
+    // Live Anti-Fraud Pass Modal
+    let liveClockInterval = null;
 
     function openCounterPassModal() {
       if (!appState.currentUser) return;
@@ -969,8 +1330,23 @@
       if (!rec || rec.status !== 'Ordered') return;
 
       document.getElementById('pass-worker-name').textContent = appState.currentUser.name;
-      document.getElementById('pass-worker-meta').textContent = `${appState.currentUser.id} • ${appState.currentUser.dept}`;
-      document.getElementById('pass-token-code').textContent = rec.token;
+      document.getElementById('pass-worker-meta').textContent = `${appState.currentUser.id} • ${appState.currentUser.dept} • ${rec.mode}`;
+      document.getElementById('pass-pickup-otp').textContent = rec.pickupOtp;
+
+      const ids = (rec.groupIds && rec.groupIds.length) ? rec.groupIds : [appState.currentUser.id];
+      document.getElementById('pass-group-summary').innerHTML = `
+        <p class="font-bold text-slate-900">Active Pickup List (${ids.length} Tiffin${ids.length > 1 ? 's' : ''}):</p>
+        <p class="text-slate-600 mt-0.5">${ids.join(', ')}</p>
+      `;
+
+      const updateClock = () => {
+        const now = new Date();
+        document.getElementById('live-pass-clock').textContent = now.toTimeString().split(' ')[0];
+      };
+      updateClock();
+      clearInterval(liveClockInterval);
+      liveClockInterval = setInterval(updateClock, 1000);
+
       openModal('modal-pass');
     }
 
@@ -984,7 +1360,9 @@
       if (!rec || rec.status !== 'Ordered') return;
 
       rec.status = 'Not Taken';
-      rec.token = '-';
+      rec.mode = '-';
+      rec.pickupOtp = '-';
+      rec.groupIds = [];
       rec.timestamp = `Cancelled ${getCurrentTimeStr()}`;
       saveState();
       renderHomeView();
@@ -1081,7 +1459,7 @@
 
       container.innerHTML = filtered.map(r => {
         const isTaken = r.status === 'Taken';
-        const isOrdered = r.status === 'Ordered';
+        const isOrdered = r.status === 'Ordered' || r.status === 'Late Requested';
         const badgeClass = isTaken
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
           : isOrdered
@@ -1107,6 +1485,7 @@
       const user = appState.currentUser;
       if (!user) return;
 
+      updateWindowBadges();
       document.getElementById('home-date-label').textContent = formatReadableDate(TODAY);
 
       // Profile Drawer Info
@@ -1118,7 +1497,6 @@
       document.getElementById('profile-detail-dept').textContent = user.dept;
       document.getElementById('profile-detail-phone').textContent = `+91 ${user.phone}`;
 
-      // Circular Action Button State
       const rec = getTodayWorkerRecord(user.id);
       const btn = document.getElementById('main-circle-btn');
       const ring = document.getElementById('circle-pulse-ring');
@@ -1126,37 +1504,71 @@
       const titleEl = document.getElementById('circle-title');
       const subEl = document.getElementById('circle-sub');
       const subActions = document.getElementById('ordered-sub-actions');
+      const lateActions = document.getElementById('late-pending-actions');
+      const addFriendBtn = document.getElementById('btn-add-friend-parcel');
+      const groupBadge = document.getElementById('group-count-badge');
 
-      // Home Dashboard: Only Today's Status
       const todayDot = document.getElementById('dash-today-dot');
       const todayMeta = document.getElementById('dash-today-meta');
       const todayBadge = document.getElementById('dash-today-badge');
 
-      if (rec.status === 'Not Taken') {
-        btn.className = 'relative z-10 w-44 h-44 rounded-full bg-slate-900 text-white shadow-lg hover:scale-[1.02] active:scale-[0.97] transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-slate-100';
-        ring.className = 'absolute w-44 h-44 rounded-full bg-slate-900/10 animate-pulse-ring pointer-events-none';
-        iconEl.innerHTML = `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="5" y="6" width="14" height="5" rx="1.5"/><rect x="5" y="11" width="14" height="5" rx="1.5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>`;
-        titleEl.textContent = 'Order';
-        subEl.textContent = 'Tap to book lunch';
-        subEl.className = 'text-[11px] font-medium text-slate-300 mt-0.5';
-        subActions.classList.add('hidden');
+      lateActions.classList.add('hidden');
+      subActions.classList.add('hidden');
+      addFriendBtn.classList.add('hidden');
 
-        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+      if (rec.status === 'Not Taken') {
+        if (appState.orderWindowOpen) {
+          btn.className = 'relative z-10 w-44 h-44 rounded-full bg-slate-900 text-white shadow-lg hover:scale-[1.02] active:scale-[0.97] transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-slate-100';
+          ring.className = 'absolute w-44 h-44 rounded-full bg-slate-900/10 animate-pulse-ring pointer-events-none';
+          iconEl.innerHTML = `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="5" y="6" width="14" height="5" rx="1.5"/><rect x="5" y="11" width="14" height="5" rx="1.5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>`;
+          titleEl.textContent = 'Order';
+          subEl.textContent = 'Tap to book tiffin';
+          subEl.className = 'text-[11px] font-medium text-slate-300 mt-0.5';
+        } else {
+          btn.className = 'relative z-10 w-44 h-44 rounded-full bg-amber-600 text-white shadow-lg hover:scale-[1.02] active:scale-[0.97] transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-amber-100';
+          ring.className = 'absolute w-44 h-44 rounded-full bg-amber-500/20 animate-pulse-ring pointer-events-none';
+          iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          titleEl.textContent = 'Late Request';
+          subEl.textContent = 'Send request to vendor';
+          subEl.className = 'text-[11px] font-medium text-amber-100 mt-0.5';
+        }
+
+        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
         todayMeta.textContent = rec.timestamp;
-        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 text-slate-700';
+        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 text-slate-700 shrink-0 ml-2';
         todayBadge.textContent = 'NOT TAKEN';
+      } else if (rec.status === 'Late Requested') {
+        btn.className = 'relative z-10 w-44 h-44 rounded-full bg-amber-500 text-white shadow-lg transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-amber-100';
+        ring.className = 'absolute w-44 h-44 rounded-full bg-amber-500/20 animate-pulse-ring pointer-events-none';
+        iconEl.innerHTML = `<span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-700/50 px-2.5 py-0.5 rounded-full">Pending</span>`;
+        titleEl.textContent = 'Requested';
+        subEl.textContent = 'Waiting vendor approval';
+        subEl.className = 'text-[11px] font-medium text-amber-50 mt-0.5';
+        lateActions.classList.remove('hidden');
+
+        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0';
+        todayMeta.textContent = 'Waiting for Vendor approval';
+        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 ml-2';
+        todayBadge.textContent = 'PENDING';
       } else if (rec.status === 'Ordered') {
+        const groupCount = (rec.groupIds && rec.groupIds.length) ? rec.groupIds.length : 1;
+
         btn.className = 'relative z-10 w-44 h-44 rounded-full bg-amber-500 text-white shadow-lg hover:scale-[1.02] active:scale-[0.97] transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-amber-100';
         ring.className = 'absolute w-44 h-44 rounded-full bg-amber-500/20 animate-pulse-ring pointer-events-none';
-        iconEl.innerHTML = `<span class="text-xs font-extrabold tracking-widest uppercase bg-amber-600/50 px-2.5 py-0.5 rounded-full">Token #${rec.token}</span>`;
-        titleEl.textContent = 'Receive';
-        subEl.textContent = 'Tap at counter pickup';
+        iconEl.innerHTML = `<span class="text-[11px] font-extrabold tracking-widest uppercase bg-amber-600/60 px-2.5 py-0.5 rounded-full">OTP #${rec.pickupOtp}</span>`;
+        titleEl.textContent = 'Scan & Receive';
+        subEl.textContent = groupCount > 1 ? `Scan QR (${groupCount} Parcels)` : 'Scan vendor counter QR';
         subEl.className = 'text-[11px] font-medium text-amber-50 mt-0.5';
-        subActions.classList.remove('hidden');
 
-        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
-        todayMeta.textContent = `Token #${rec.token} • ${rec.timestamp}`;
-        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        subActions.classList.remove('hidden');
+        if (rec.mode === 'Room / Counter Pickup') {
+          addFriendBtn.classList.remove('hidden');
+          groupBadge.textContent = groupCount;
+        }
+
+        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0';
+        todayMeta.textContent = `${rec.mode}${groupCount > 1 ? ` • ${groupCount} Parcels` : ''}`;
+        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 ml-2';
         todayBadge.textContent = 'ORDERED';
       } else if (rec.status === 'Taken') {
         btn.className = 'relative z-10 w-44 h-44 rounded-full bg-emerald-600 text-white shadow-md transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-emerald-100';
@@ -1165,11 +1577,10 @@
         titleEl.textContent = 'Taken ✓';
         subEl.textContent = rec.timestamp;
         subEl.className = 'text-[11px] font-medium text-emerald-100 mt-0.5';
-        subActions.classList.add('hidden');
 
-        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        todayDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
         todayMeta.textContent = rec.timestamp;
-        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 ml-2';
         todayBadge.textContent = 'TAKEN';
       }
     }
