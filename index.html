@@ -26,14 +26,14 @@
               '100%': { transform: 'scale(1.08)', opacity: '0' },
             },
             fadeSlideUp: {
-              '0%': { opacity: '0', transform: 'translateY(10px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
+              '0%': { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
             }
           },
           animation: {
             'float-slow': 'floatSlow 3s ease-in-out infinite',
             'pulse-ring': 'pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite',
-            'fade-up': 'fadeSlideUp 0.28s ease-out forwards',
+            'fade-up': 'fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           }
         },
       },
@@ -45,11 +45,45 @@
       box-sizing: border-box;
     }
     body {
-      background-color: #f8fafc;
+      background-color: #f1f5f9;
       color: #0f172a;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: 0;
+    }
+    /* Tactile 3D Box Card */
+    .card-3d {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      box-shadow:
+        0 18px 36px -12px rgba(15, 23, 42, 0.14),
+        0 6px 0 #cbd5e1,
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: perspective(1000px) rotateX(1deg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-3d:focus-within {
+      transform: perspective(1000px) rotateX(0deg) translateY(-2px);
+      box-shadow:
+        0 22px 42px -12px rgba(15, 23, 42, 0.18),
+        0 6px 0 #94a3b8,
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .btn-3d-dark {
+      box-shadow: 0 4px 0 #020617, 0 10px 20px -6px rgba(15, 23, 42, 0.35);
+      transition: all 0.15s ease;
+    }
+    .btn-3d-dark:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #020617, 0 4px 10px -4px rgba(15, 23, 42, 0.3);
+    }
+    .btn-3d-light {
+      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px -6px rgba(15, 23, 42, 0.08);
+      transition: all 0.15s ease;
+    }
+    .btn-3d-light:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
     }
     ::-webkit-scrollbar {
       width: 5px;
@@ -71,7 +105,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start bg-slate-50 text-slate-900 selection:bg-slate-900 selection:text-white">
+<body class="min-h-screen flex flex-col items-center justify-start bg-slate-100 text-slate-900 selection:bg-slate-900 selection:text-white">
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
@@ -82,7 +116,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: LOADING / WELCOME SCREEN                                      -->
+  <!-- VIEW 1: LOADING / WELCOME SCREEN (1st Photo Updates)                  -->
   <!-- ===================================================================== -->
   <section id="view-loading" class="w-full max-w-md min-h-screen flex flex-col justify-between px-6 py-8 bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
     <!-- Top Subtle Brand Tag -->
@@ -94,7 +128,7 @@
       </span>
     </div>
 
-    <!-- Center Logo + Title + Login Button -->
+    <!-- Center Logo + Title + Login & Register Buttons -->
     <div class="flex flex-col items-center text-center my-auto py-8 animate-fade-up">
       <div class="relative mb-6">
         <div class="w-24 h-24 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md animate-float-slow">
@@ -112,15 +146,17 @@
       <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">My Tiffin</h1>
       <p class="text-sm text-slate-500 mt-1.5 max-w-[240px]">Daily worker meal booking &amp; counter pickup</p>
 
-      <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
-        <span>Shift Lunch: 12:00 PM – 2:00 PM</span>
-      </div>
-
-      <button onclick="navigateTo('view-login')" class="mt-9 w-full max-w-[240px] py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm tracking-wide shadow-sm transition-all flex items-center justify-center gap-2">
+      <!-- Login Button (Opens Worker ID + 4-Digit PIN Login) -->
+      <button onclick="navigateTo('view-login')" class="btn-3d-dark mt-9 w-full max-w-[240px] py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
         <span>Login</span>
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
         </svg>
+      </button>
+
+      <!-- Register Button (Opens Full Worker Registration Form) -->
+      <button onclick="navigateTo('view-register')" class="btn-3d-light mt-3.5 w-full max-w-[240px] py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
+        <span>Register</span>
       </button>
     </div>
 
@@ -131,102 +167,67 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: WORKER LOGIN PAGE                                             -->
+  <!-- VIEW 2A: WORKER LOGIN PAGE (3D Box - Worker ID + 4-Digit PIN Only)    -->
   <!-- ===================================================================== -->
-  <section id="view-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
+  <section id="view-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80">
     <!-- Top Bar -->
     <div class="flex items-center justify-between">
-      <button onclick="navigateTo('view-loading')" class="p-2 -ml-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors flex items-center gap-1 text-xs font-medium">
+      <button onclick="navigateTo('view-loading')" class="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors flex items-center gap-1 text-xs font-semibold">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
         <span>Back</span>
       </button>
-      <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Worker Login</span>
+      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Worker Login</span>
     </div>
 
-    <!-- Centered Circular Logo + Form -->
+    <!-- 3D Box Container -->
     <div class="my-auto py-4 animate-fade-up">
-      <div class="flex flex-col items-center mb-6">
-        <div class="w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-sm mb-3">
-          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-            <rect x="5" y="6" width="14" height="5" rx="1.5" />
-            <rect x="5" y="11" width="14" height="5" rx="1.5" />
-            <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
-          </svg>
-        </div>
-        <h2 class="text-xl font-bold text-slate-900">My Tiffin</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Verify your worker details to continue</p>
-      </div>
-
-      <!-- Quick-Fill Demo Chips -->
-      <div class="mb-5">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-medium text-slate-400">Quick Auto-Fill</span>
-          <span class="text-[10px] text-slate-400">Tap to test</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="quickFillWorker('S00323')" class="py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors">
-            S00323 • Tecno
-          </button>
-          <button type="button" onclick="quickFillWorker('S00324')" class="py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors">
-            S00324 • S1
-          </button>
-          <button type="button" onclick="quickFillWorker('S00325')" class="py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors">
-            S00325 • S2
-          </button>
-        </div>
-      </div>
-
-      <!-- Login Form -->
-      <form id="login-form" onsubmit="handleWorkerLogin(event)" class="space-y-3.5">
-        <!-- 1. Mobile Number -->
-        <div>
-          <label for="login-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">+91</span>
-            <input id="login-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required
-              class="w-full pl-11 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors" />
+      <div class="card-3d rounded-3xl p-6">
+        <div class="flex flex-col items-center mb-6">
+          <div class="w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md mb-3">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <rect x="5" y="6" width="14" height="5" rx="1.5" />
+              <rect x="5" y="11" width="14" height="5" rx="1.5" />
+              <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+            </svg>
           </div>
+          <h2 class="text-xl font-extrabold text-slate-900">My Tiffin</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Enter your Worker ID &amp; 4-digit PIN</p>
         </div>
 
-        <!-- 2. Name (Dropdown) -->
-        <div>
-          <label for="login-name" class="block text-xs font-semibold text-slate-700 mb-1">Name</label>
-          <select id="login-name" onchange="syncWorkerFields('name')" required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors">
-            <option value="">Select Worker Name</option>
-          </select>
+        <form id="login-form" onsubmit="handlePinLogin(event)" class="space-y-4">
+          <!-- Worker ID -->
+          <div>
+            <label for="pin-login-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Worker ID</label>
+            <input id="pin-login-id" type="text" placeholder="e.g. S00323" autocomplete="off" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-bold uppercase tracking-wider text-slate-900 shadow-2xs transition-colors" />
+          </div>
+
+          <!-- 4-Digit PIN -->
+          <div>
+            <label for="pin-login-code" class="block text-xs font-semibold text-slate-700 mb-1.5">4-Digit PIN</label>
+            <input id="pin-login-code" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="••••" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-base font-extrabold tracking-[0.45em] text-center text-slate-900 shadow-2xs transition-colors" />
+          </div>
+
+          <p id="login-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200/80 rounded-xl px-3.5 py-2.5 leading-relaxed"></p>
+
+          <button type="submit" class="btn-3d-dark w-full mt-2 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm tracking-wide">
+            Login
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-200/70 text-center">
+          <p class="text-xs text-slate-500">
+            New worker?
+            <button type="button" onclick="navigateTo('view-register')" class="font-bold text-slate-900 underline underline-offset-2 ml-1">
+              Register here
+            </button>
+          </p>
         </div>
-
-        <!-- 3. Worker ID (Dropdown) -->
-        <div>
-          <label for="login-id" class="block text-xs font-semibold text-slate-700 mb-1">Worker ID</label>
-          <select id="login-id" onchange="syncWorkerFields('id')" required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors">
-            <option value="">Select Worker ID (ex. S00323)</option>
-          </select>
-        </div>
-
-        <!-- 4. Department (Dropdown: Tecno, S1, S2) -->
-        <div>
-          <label for="login-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
-          <select id="login-dept" required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors">
-            <option value="">Select Department</option>
-            <option value="Tecno">Tecno</option>
-            <option value="S1">S1</option>
-            <option value="S2">S2</option>
-          </select>
-        </div>
-
-        <p id="login-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200/70 rounded-xl px-3 py-2"></p>
-
-        <button type="submit" class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm tracking-wide shadow-sm transition-all">
-          Login
-        </button>
-      </form>
+      </div>
     </div>
 
     <div class="text-center">
@@ -235,15 +236,135 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: WORKER HOME PAGE                                              -->
+  <!-- VIEW 2B: WORKER REGISTER PAGE (3D Box + Company Approval Rule)        -->
+  <!-- ===================================================================== -->
+  <section id="view-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between">
+      <button onclick="navigateTo('view-loading')" class="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors flex items-center gap-1 text-xs font-semibold">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back</span>
+      </button>
+      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Worker Registration</span>
+    </div>
+
+    <!-- 3D Box Container -->
+    <div class="my-auto py-4 animate-fade-up">
+      <div class="card-3d rounded-3xl p-6">
+        <div class="flex flex-col items-center mb-5">
+          <div class="w-14 h-14 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md mb-2.5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <rect x="5" y="6" width="14" height="5" rx="1.5" />
+              <rect x="5" y="11" width="14" height="5" rx="1.5" />
+              <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Register Account</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5 text-center">Company approval required before first login</p>
+        </div>
+
+        <!-- Register Form (No Quick Auto-Fill) -->
+        <form id="register-form" onsubmit="handleWorkerRegister(event)" class="space-y-3">
+          <!-- 1. Mobile Number -->
+          <div>
+            <label for="reg-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">+91</span>
+              <input id="reg-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required
+                class="w-full pl-11 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors" />
+            </div>
+          </div>
+
+          <!-- 2. Name -->
+          <div>
+            <label for="reg-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+            <input id="reg-name" type="text" placeholder="Enter your full name" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors" />
+          </div>
+
+          <!-- 3. Worker ID -->
+          <div>
+            <label for="reg-id" class="block text-xs font-semibold text-slate-700 mb-1">Worker ID</label>
+            <input id="reg-id" type="text" placeholder="e.g. S00331" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-bold uppercase text-slate-900 transition-colors" />
+          </div>
+
+          <!-- 4. Department (Dropdown: Tecno, S1, S2) -->
+          <div>
+            <label for="reg-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department</label>
+            <select id="reg-dept" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-medium text-slate-900 transition-colors">
+              <option value="">Select Department</option>
+              <option value="Tecno">Tecno</option>
+              <option value="S1">S1</option>
+              <option value="S2">S2</option>
+            </select>
+          </div>
+
+          <!-- 5. Create 4-Digit PIN -->
+          <div>
+            <label for="reg-pin" class="block text-xs font-semibold text-slate-700 mb-1">Create 4-Digit Login PIN</label>
+            <input id="reg-pin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="Enter 4-digit PIN" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-bold tracking-[0.3em] text-slate-900 transition-colors" />
+          </div>
+
+          <p id="reg-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200/70 rounded-xl px-3 py-2"></p>
+
+          <!-- Pending Approval Notice Banner -->
+          <div id="reg-pending-box" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2">
+            <div class="flex items-start gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0 animate-pulse"></span>
+              <div>
+                <p class="font-bold">Request Sent to Company Dashboard</p>
+                <p id="reg-pending-text" class="text-[11px] text-amber-800 mt-0.5 leading-relaxed">
+                  Jab company dashboard se aapki request accept hogi, tabhi aap Worker ID aur PIN se login kar payenge.
+                </p>
+              </div>
+            </div>
+            <div class="pt-1 flex items-center justify-between border-t border-amber-200/70">
+              <button type="button" onclick="navigateTo('view-login')" class="text-[11px] font-bold text-slate-900 underline">
+                Go to Login →
+              </button>
+              <button type="button" onclick="simulateCompanyApproveLatest()" class="text-[10px] font-semibold px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-200 text-amber-950">
+                Simulate Company Approve
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-3d-dark w-full mt-2 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm tracking-wide">
+            Send Registration Request
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <p class="text-[11px] text-slate-400">Company Approval Policy Active</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: WORKER HOME PAGE (3rd Photo Updates)                          -->
   <!-- ===================================================================== -->
   <section id="view-home" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white relative overflow-hidden sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
-    <!-- Top Header: "My Tiffin" Left + Hamburger Menu Right -->
+    <!-- Top Header: Logo + "My Tiffin" Left (Subtext Removed) + Hamburger Menu Right -->
     <header class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-slate-100">
-      <div>
-        <h1 class="text-lg font-extrabold tracking-tight text-slate-900">My Tiffin</h1>
-        <p id="home-worker-subtitle" class="text-[11px] font-medium text-slate-500">S00323 • Tecno</p>
+      <div class="flex items-center gap-3">
+        <!-- Logo added before My Tiffin -->
+        <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <rect x="5" y="6" width="14" height="5" rx="1.5" />
+            <rect x="5" y="11" width="14" height="5" rx="1.5" />
+            <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+          </svg>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-900">My Tiffin</h1>
       </div>
+
       <button onclick="toggleDrawer(true)" aria-label="Open Menu" class="p-2.5 -mr-2 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -253,34 +374,45 @@
 
     <!-- Main Body -->
     <main class="flex-1 px-6 py-5 flex flex-col justify-between gap-5">
-      <!-- Today's Menu & Meal Preference Strip -->
-      <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today's Menu • <span id="home-date-label"></span></span>
-          <p class="text-xs font-semibold text-slate-800 mt-0.5">4 Roti, Dal Tadka, Jeera Rice, Aloo Matar, Chaas</p>
+      <!-- Today's Menu Proper List (Meal Type Removed) -->
+      <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Today's Menu</span>
+          <span id="home-date-label" class="text-[11px] font-semibold text-slate-400"></span>
         </div>
-
-        <!-- Meal Preference Selector (Regular / Jain) -->
-        <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between">
-          <span class="text-[11px] font-medium text-slate-500">Meal Type:</span>
-          <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5">
-            <button type="button" id="pref-regular" onclick="setMealPreference('Regular')" class="px-3 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-900 shadow-xs transition-all">
-              Regular
-            </button>
-            <button type="button" id="pref-jain" onclick="setMealPreference('Jain')" class="px-3 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-all">
-              Jain
-            </button>
-          </div>
-        </div>
+        <ul class="grid grid-cols-2 gap-y-1.5 gap-x-3 text-xs font-semibold text-slate-800">
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+            <span>4 Phulka Roti</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+            <span>Dal Tadka</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+            <span>Jeera Rice</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+            <span>Aloo Matar Sabzi</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+            <span>Masala Chaas</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
+            <span>Salad &amp; Pickle</span>
+          </li>
+        </ul>
       </div>
 
       <!-- Center Tactile Circular Action Button -->
       <div class="flex flex-col items-center justify-center my-auto py-2">
         <div class="relative flex items-center justify-center">
-          <!-- Subtle Animated Ring -->
           <div id="circle-pulse-ring" class="absolute w-44 h-44 rounded-full bg-slate-900/10 animate-pulse-ring pointer-events-none"></div>
 
-          <!-- Main 176px Circular Button -->
           <button id="main-circle-btn" onclick="handleMainCircleAction()"
             class="relative z-10 w-44 h-44 rounded-full bg-slate-900 text-white shadow-lg hover:scale-[1.02] active:scale-[0.97] transition-all duration-200 flex flex-col items-center justify-center p-4 text-center border-4 border-slate-100">
             <span id="circle-icon" class="mb-1.5">
@@ -307,54 +439,35 @@
         </div>
       </div>
 
-      <!-- Dashboard Section with Two Horizontal Bars -->
+      <!-- Home Page Dashboard: ONLY Today's Status Shown Here -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-sm font-bold text-slate-900">Dashboard</h2>
-          <button onclick="toggleDrawer(true, 'orders')" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900">
-            My Orders →
+          <button onclick="toggleDrawer(true, 'dashboard')" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900">
+            My Dashboard →
           </button>
         </div>
 
-        <div class="space-y-2.5">
-          <!-- Bar 1: Today's Live Status -->
-          <div class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span id="dash-today-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-              <div>
-                <p class="text-xs font-semibold text-slate-800">Today's Tiffin Status</p>
-                <p id="dash-today-meta" class="text-[11px] text-slate-500">Not ordered yet</p>
-              </div>
-            </div>
-            <span id="dash-today-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 text-slate-700">
-              NOT TAKEN
-            </span>
-          </div>
-
-          <!-- Bar 2: All-Day Taken vs Not Taken Summary -->
-          <div class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
+        <div class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span id="dash-today-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
             <div>
-              <p class="text-xs font-semibold text-slate-800">My Tiffin Summary</p>
-              <p class="text-[11px] text-slate-500">All-day Taken &amp; Not Taken</p>
-            </div>
-            <div class="flex items-center gap-2 text-xs font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-                Taken: <span id="dash-taken-count">0</span>
-              </span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700">
-                Not Taken: <span id="dash-not-taken-count">0</span>
-              </span>
+              <p class="text-xs font-bold text-slate-800">Today's Tiffin Status</p>
+              <p id="dash-today-meta" class="text-[11px] text-slate-500 mt-0.5">Not Ordered</p>
             </div>
           </div>
+          <span id="dash-today-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 text-slate-700">
+            NOT TAKEN
+          </span>
         </div>
       </div>
     </main>
 
     <!-- =================================================================== -->
-    <!-- SLIDE-OVER HAMBURGER MENU DRAWER (Profile & My Orders)              -->
+    <!-- SLIDE-OVER MENU DRAWER (Profile & Monthly My Dashboard)             -->
     <!-- =================================================================== -->
     <div id="menu-drawer-backdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 transition-opacity"></div>
-    <aside id="menu-drawer" class="fixed top-0 right-0 h-full w-[85%] max-w-[340px] bg-white z-40 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-slate-200">
+    <aside id="menu-drawer" class="fixed top-0 right-0 h-full w-[86%] max-w-[350px] bg-white z-40 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-slate-200">
       <div class="p-5 flex-1 overflow-y-auto">
         <!-- Drawer Header -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -366,13 +479,13 @@
           </button>
         </div>
 
-        <!-- Drawer Section Switcher (Profile / My Orders) -->
+        <!-- Drawer Section Switcher (Profile / My Dashboard) -->
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 my-4">
           <button id="drawer-tab-profile" onclick="switchDrawerTab('profile')" class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition-all">
             Profile
           </button>
-          <button id="drawer-tab-orders" onclick="switchDrawerTab('orders')" class="py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 transition-all">
-            My Orders
+          <button id="drawer-tab-dashboard" onclick="switchDrawerTab('dashboard')" class="py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 transition-all">
+            My Dashboard
           </button>
         </div>
 
@@ -402,22 +515,45 @@
               <span id="profile-detail-phone" class="font-bold text-slate-900">+91 9876543210</span>
             </div>
             <div class="px-4 py-3 flex justify-between">
-              <span class="text-slate-500">Meal Preference</span>
-              <span id="profile-detail-pref" class="font-bold text-slate-900">Regular</span>
+              <span class="text-slate-500">Account Status</span>
+              <span class="font-bold text-emerald-600">Approved ✓</span>
             </div>
           </div>
         </div>
 
-        <!-- Drawer Content 2: My Orders -->
-        <div id="drawer-content-orders" class="hidden space-y-3">
+        <!-- Drawer Content 2: Monthly My Dashboard -->
+        <div id="drawer-content-dashboard" class="hidden space-y-3.5">
+          <!-- Month Selector -->
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">All-Day Tiffin History</span>
-            <select id="orders-filter" onchange="renderWorkerOrdersList()" class="text-[11px] font-semibold bg-slate-100 border border-slate-200 rounded-lg pl-2.5 pr-7 py-1 text-slate-700 focus:outline-none">
+            <span class="text-xs font-bold text-slate-800">Monthly Summary</span>
+            <select id="month-filter" onchange="renderMonthlyDashboard()" class="text-[11px] font-bold bg-slate-100 border border-slate-200 rounded-lg pl-2.5 pr-7 py-1.5 text-slate-800 focus:outline-none">
+              <!-- Populated dynamically with available months -->
+            </select>
+          </div>
+
+          <!-- Monthly Taken vs Not Taken Cards -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+              <span class="text-[11px] font-semibold text-emerald-700">Tiffin Taken</span>
+              <p id="month-taken-count" class="text-2xl font-extrabold text-emerald-900 mt-0.5">0</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-100/90 border border-slate-200/80">
+              <span class="text-[11px] font-semibold text-slate-600">Not Taken</span>
+              <p id="month-not-taken-count" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+            </div>
+          </div>
+
+          <!-- Status Filter -->
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] font-semibold text-slate-500">Daily Log</span>
+            <select id="orders-filter" onchange="renderMonthlyDashboard()" class="text-[11px] font-semibold bg-slate-50 border border-slate-200 rounded-lg pl-2.5 pr-7 py-1 text-slate-700 focus:outline-none">
               <option value="ALL">All Days</option>
               <option value="Taken">Taken Only</option>
               <option value="Not Taken">Not Taken Only</option>
             </select>
           </div>
+
+          <!-- Daily Records List for Selected Month -->
           <div id="worker-orders-list" class="space-y-2">
             <!-- Populated dynamically -->
           </div>
@@ -442,7 +578,7 @@
         Counter Pickup Pass
       </span>
       <p id="pass-worker-name" class="text-base font-extrabold text-slate-900 mt-3">Worker Name</p>
-      <p id="pass-worker-meta" class="text-xs font-medium text-slate-500">S00323 • Tecno • Regular</p>
+      <p id="pass-worker-meta" class="text-xs font-medium text-slate-500">S00323 • Tecno</p>
 
       <div class="my-5 py-4 px-3 rounded-2xl bg-slate-900 text-white">
         <span class="text-[10px] uppercase tracking-widest text-slate-400 block">4-Digit Pickup Token</span>
@@ -490,30 +626,33 @@
   <!-- JAVASCRIPT APPLICATION LOGIC (WORKER PORTAL ONLY)                     -->
   <!-- ===================================================================== -->
   <script>
-    // 1. WORKER DIRECTORY (Name, Worker ID, Department)
-    const WORKERS = [
-      { id: 'S00323', name: 'Rajesh Patel', phone: '9876543210', dept: 'Tecno' },
-      { id: 'S00324', name: 'Amit Solanki', phone: '9825011223', dept: 'S1' },
-      { id: 'S00325', name: 'Vikas Parmar', phone: '9712345678', dept: 'S2' },
-      { id: 'S00326', name: 'Suresh Rathod', phone: '9909876543', dept: 'Tecno' },
-      { id: 'S00327', name: 'Mahesh Desai', phone: '9898112233', dept: 'S1' },
-      { id: 'S00328', name: 'Kiran Chauhan', phone: '9687654321', dept: 'S2' },
-      { id: 'S00329', name: 'Nilesh Gohil', phone: '9512398765', dept: 'Tecno' },
-      { id: 'S00330', name: 'Hitesh Makwana', phone: '9426123456', dept: 'S1' }
+    // 1. INITIAL APPROVED WORKERS IN DATABASE (Worker ID + 4-Digit PIN)
+    const INITIAL_WORKERS = [
+      { id: 'S00323', name: 'Rajesh Patel', phone: '9876543210', dept: 'Tecno', pin: '1234', status: 'APPROVED' },
+      { id: 'S00324', name: 'Amit Solanki', phone: '9825011223', dept: 'S1', pin: '1111', status: 'APPROVED' },
+      { id: 'S00325', name: 'Vikas Parmar', phone: '9712345678', dept: 'S2', pin: '2222', status: 'APPROVED' },
+      { id: 'S00326', name: 'Suresh Rathod', phone: '9909876543', dept: 'Tecno', pin: '3333', status: 'APPROVED' }
     ];
 
-    const STORAGE_KEY = 'tecno_gear_worker_tiffin_v1';
+    const STORAGE_KEY = 'tecno_gear_worker_portal_v3';
+    const COMPANY_REQUESTS_KEY = 'tecno_gear_worker_requests'; // Shared key for your separate Company Dashboard page
 
     // Date & Time Helpers
     function getDateOffsetStr(daysAgo = 0) {
       const d = new Date();
       d.setDate(d.getDate() - daysAgo);
-      return d.toISOString().split('T')[0];
+      return d.toISOString().split('T')[0]; // YYYY-MM-DD
     }
 
     function formatReadableDate(dateStr) {
       const d = new Date(dateStr + 'T00:00:00');
       return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function formatMonthLabel(ymStr) {
+      const [year, month] = ymStr.split('-');
+      const d = new Date(Number(year), Number(month) - 1, 1);
+      return d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
     }
 
     function getCurrentTimeStr() {
@@ -523,57 +662,55 @@
     const TODAY = getDateOffsetStr(0);
     const YESTERDAY = getDateOffsetStr(1);
     const TWO_DAYS_AGO = getDateOffsetStr(2);
+    const LAST_MONTH_DATE = getDateOffsetStr(32);
 
-    // 2. INITIAL STATE (Worker's Daily Taken / Not Taken Records)
-    function createInitialState() {
-      const records = [];
-
-      WORKERS.forEach((w, idx) => {
-        // 2 days ago
-        const taken2 = idx % 4 !== 2;
-        records.push({
+    // 2. SEED DAILY RECORDS FOR A WORKER
+    function generateSeedRecordsForWorker(worker) {
+      return [
+        {
+          date: LAST_MONTH_DATE,
+          workerId: worker.id,
+          workerName: worker.name,
+          status: 'Taken',
+          token: '4120',
+          timestamp: '12:30 PM'
+        },
+        {
           date: TWO_DAYS_AGO,
-          workerId: w.id,
-          workerName: w.name,
-          phone: w.phone,
-          dept: w.dept,
-          mealType: 'Regular',
-          status: taken2 ? 'Taken' : 'Not Taken',
-          token: taken2 ? String(3100 + idx * 17) : '-',
-          timestamp: taken2 ? '12:34 PM' : 'No Order'
-        });
-
-        // Yesterday
-        const taken1 = idx % 3 !== 1;
-        records.push({
+          workerId: worker.id,
+          workerName: worker.name,
+          status: 'Taken',
+          token: '3188',
+          timestamp: '12:34 PM'
+        },
+        {
           date: YESTERDAY,
-          workerId: w.id,
-          workerName: w.name,
-          phone: w.phone,
-          dept: w.dept,
-          mealType: 'Regular',
-          status: taken1 ? 'Taken' : 'Not Taken',
-          token: taken1 ? String(5410 + idx * 23) : '-',
-          timestamp: taken1 ? '12:41 PM' : 'Cancelled'
-        });
-
-        // Today (Default: Not Taken until worker taps Order)
-        records.push({
+          workerId: worker.id,
+          workerName: worker.name,
+          status: 'Not Taken',
+          token: '-',
+          timestamp: 'No Order'
+        },
+        {
           date: TODAY,
-          workerId: w.id,
-          workerName: w.name,
-          phone: w.phone,
-          dept: w.dept,
-          mealType: 'Regular',
+          workerId: worker.id,
+          workerName: worker.name,
           status: 'Not Taken',
           token: '-',
           timestamp: 'Not Ordered'
-        });
+        }
+      ];
+    }
+
+    function createInitialState() {
+      const records = [];
+      INITIAL_WORKERS.forEach(w => {
+        records.push(...generateSeedRecordsForWorker(w));
       });
 
       return {
         currentUser: null,
-        mealPreference: 'Regular',
+        workers: [...INITIAL_WORKERS],
         records
       };
     }
@@ -585,8 +722,30 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          const hasToday = parsed.records && parsed.records.some(r => r.date === TODAY);
-          if (hasToday) return parsed;
+          // Sync any approvals done from separate Company Dashboard page
+          const externalRequests = JSON.parse(localStorage.getItem(COMPANY_REQUESTS_KEY) || '[]');
+          externalRequests.forEach(ext => {
+            const localW = parsed.workers.find(w => w.id === ext.id);
+            if (localW && ext.status === 'APPROVED') {
+              localW.status = 'APPROVED';
+            }
+          });
+
+          // Ensure today's entry exists for every worker
+          parsed.workers.forEach(w => {
+            const hasToday = parsed.records.some(r => r.date === TODAY && r.workerId === w.id);
+            if (!hasToday) {
+              parsed.records.push({
+                date: TODAY,
+                workerId: w.id,
+                workerName: w.name,
+                status: 'Not Taken',
+                token: '-',
+                timestamp: 'Not Ordered'
+              });
+            }
+          });
+          return parsed;
         }
       } catch (e) {
         console.warn('Resetting state:', e);
@@ -598,6 +757,8 @@
 
     function saveState(stateToSave = appState) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+      // Mirror pending/approved workers list for your separate Company Dashboard page
+      localStorage.setItem(COMPANY_REQUESTS_KEY, JSON.stringify(stateToSave.workers));
     }
 
     // 3. UI & NAVIGATION HELPERS
@@ -616,11 +777,11 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2500);
+      }, 2600);
     }
 
     function navigateTo(viewId) {
-      const views = ['view-loading', 'view-login', 'view-home'];
+      const views = ['view-loading', 'view-login', 'view-register', 'view-home'];
       views.forEach(id => {
         const el = document.getElementById(id);
         if (id === viewId) {
@@ -631,6 +792,10 @@
           el.classList.remove('flex');
         }
       });
+
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+
       if (viewId === 'view-home') renderHomeView();
     }
 
@@ -642,62 +807,56 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    // 4. LOGIN FORM POPULATION & AUTO-SYNC
-    function initLoginDropdowns() {
-      const nameSelect = document.getElementById('login-name');
-      const idSelect = document.getElementById('login-id');
-
-      WORKERS.forEach(w => {
-        const optName = document.createElement('option');
-        optName.value = w.name;
-        optName.textContent = w.name;
-        nameSelect.appendChild(optName);
-
-        const optId = document.createElement('option');
-        optId.value = w.id;
-        optId.textContent = `${w.id} (${w.dept})`;
-        idSelect.appendChild(optId);
-      });
-    }
-
-    function syncWorkerFields(source) {
-      const nameEl = document.getElementById('login-name');
-      const idEl = document.getElementById('login-id');
-      const deptEl = document.getElementById('login-dept');
-      const phoneEl = document.getElementById('login-phone');
-
-      let match = null;
-      if (source === 'name') {
-        match = WORKERS.find(w => w.name === nameEl.value);
-      } else if (source === 'id') {
-        match = WORKERS.find(w => w.id === idEl.value);
-      }
-
-      if (match) {
-        nameEl.value = match.name;
-        idEl.value = match.id;
-        deptEl.value = match.dept;
-        if (!phoneEl.value) phoneEl.value = match.phone;
-      }
-    }
-
-    function quickFillWorker(workerId) {
-      const w = WORKERS.find(item => item.id === workerId);
-      if (!w) return;
-      document.getElementById('login-phone').value = w.phone;
-      document.getElementById('login-name').value = w.name;
-      document.getElementById('login-id').value = w.id;
-      document.getElementById('login-dept').value = w.dept;
-      document.getElementById('login-error').classList.add('hidden');
-    }
-
-    function handleWorkerLogin(e) {
+    // 4. WORKER PIN LOGIN (Checks Database Worker ID + 4-Digit PIN + Company Approval)
+    function handlePinLogin(e) {
       e.preventDefault();
-      const phone = document.getElementById('login-phone').value.trim();
-      const name = document.getElementById('login-name').value;
-      const id = document.getElementById('login-id').value;
-      const dept = document.getElementById('login-dept').value;
+      appState = loadState(); // Refresh latest approval status
+
+      const inputId = document.getElementById('pin-login-id').value.trim().toUpperCase();
+      const inputPin = document.getElementById('pin-login-code').value.trim();
       const errEl = document.getElementById('login-error');
+
+      const worker = appState.workers.find(w => w.id.toUpperCase() === inputId);
+
+      if (!worker) {
+        errEl.textContent = 'Worker ID database mein nahi mili. Pehle Register karein.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (worker.status !== 'APPROVED') {
+        errEl.textContent = 'Aapki registration request abhi Company Dashboard par PENDING hai. Company accept karegi tabhi login hoga.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (worker.pin !== inputPin) {
+        errEl.textContent = 'Galat 4-digit PIN. Dobara check karein.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      appState.currentUser = worker;
+      saveState();
+
+      document.getElementById('pin-login-code').value = '';
+      showToast(`Welcome, ${worker.name}`);
+      navigateTo('view-home');
+    }
+
+    // 5. WORKER REGISTRATION (Sends Request to Company Dashboard; Locked Until Approved)
+    let lastRegisteredId = null;
+
+    function handleWorkerRegister(e) {
+      e.preventDefault();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const name = document.getElementById('reg-name').value.trim();
+      const id = document.getElementById('reg-id').value.trim().toUpperCase();
+      const dept = document.getElementById('reg-dept').value;
+      const pin = document.getElementById('reg-pin').value.trim();
+      const errEl = document.getElementById('reg-error');
+      const pendingBox = document.getElementById('reg-pending-box');
 
       if (!/^\d{10}$/.test(phone)) {
         errEl.textContent = 'Please enter a valid 10-digit mobile number.';
@@ -705,17 +864,58 @@
         return;
       }
       if (!name || !id || !dept) {
-        errEl.textContent = 'Please select your Name, Worker ID, and Department.';
+        errEl.textContent = 'Please fill all fields properly.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = 'Please create a 4-digit numeric PIN.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const existing = appState.workers.find(w => w.id.toUpperCase() === id);
+      if (existing) {
+        errEl.textContent = existing.status === 'PENDING'
+          ? `Worker ID ${id} ki request pehle se Company Dashboard par pending hai.`
+          : `Worker ID ${id} pehle se registered hai. Seedha Login karein.`;
         errEl.classList.remove('hidden');
         return;
       }
 
       errEl.classList.add('hidden');
-      appState.currentUser = { id, name, phone, dept };
+
+      const newWorker = {
+        id,
+        name,
+        phone,
+        dept,
+        pin,
+        status: 'PENDING',
+        requestedAt: `${formatReadableDate(TODAY)} • ${getCurrentTimeStr()}`
+      };
+
+      appState.workers.push(newWorker);
+      appState.records.push(...generateSeedRecordsForWorker(newWorker));
       saveState();
 
-      showToast(`Welcome, ${name}`);
-      navigateTo('view-home');
+      lastRegisteredId = id;
+      document.getElementById('reg-pending-text').textContent =
+        `Worker ID ${id} (${name}) ki request Company Dashboard ko bhej di gayi hai. Company accept karegi tabhi login ho payega.`;
+      pendingBox.classList.remove('hidden');
+      showToast('Request sent to Company Dashboard', 'warn');
+    }
+
+    // Helper for testing approval locally before connecting separate Company Dashboard page
+    function simulateCompanyApproveLatest() {
+      if (!lastRegisteredId) return;
+      const worker = appState.workers.find(w => w.id === lastRegisteredId);
+      if (!worker) return;
+      worker.status = 'APPROVED';
+      saveState();
+      showToast(`${worker.id} Approved! Ab Login karein.`);
+      document.getElementById('pin-login-id').value = worker.id;
+      navigateTo('view-login');
     }
 
     function logoutWorker() {
@@ -726,22 +926,9 @@
       showToast('Logged out', 'warn');
     }
 
-    // 5. WORKER HOME PAGE ACTIONS (ORDER, RECEIVE, CANCEL)
+    // 6. WORKER HOME PAGE ACTIONS (ORDER, RECEIVE, CANCEL)
     function getTodayWorkerRecord(workerId) {
       return appState.records.find(r => r.date === TODAY && r.workerId === workerId);
-    }
-
-    function setMealPreference(pref) {
-      appState.mealPreference = pref;
-      if (appState.currentUser) {
-        const rec = getTodayWorkerRecord(appState.currentUser.id);
-        if (rec && rec.status !== 'Taken') {
-          rec.mealType = pref;
-        }
-      }
-      saveState();
-      renderHomeView();
-      showToast(`Meal preference set to ${pref}`);
     }
 
     function handleMainCircleAction() {
@@ -752,7 +939,6 @@
       if (rec.status === 'Not Taken') {
         const randomToken = String(Math.floor(1000 + Math.random() * 9000));
         rec.status = 'Ordered';
-        rec.mealType = appState.mealPreference;
         rec.token = randomToken;
         rec.timestamp = `Ordered ${getCurrentTimeStr()}`;
         saveState();
@@ -782,8 +968,8 @@
       const rec = getTodayWorkerRecord(appState.currentUser.id);
       if (!rec || rec.status !== 'Ordered') return;
 
-      document.getElementById('pass-worker-name').textContent = rec.workerName;
-      document.getElementById('pass-worker-meta').textContent = `${rec.workerId} • ${rec.dept} • ${rec.mealType}`;
+      document.getElementById('pass-worker-name').textContent = appState.currentUser.name;
+      document.getElementById('pass-worker-meta').textContent = `${appState.currentUser.id} • ${appState.currentUser.dept}`;
       document.getElementById('pass-token-code').textContent = rec.token;
       openModal('modal-pass');
     }
@@ -805,7 +991,7 @@
       showToast('Tiffin order cancelled', 'warn');
     }
 
-    // 6. HAMBURGER DRAWER (PROFILE & MY ORDERS)
+    // 7. MENU DRAWER (PROFILE & MONTHLY MY DASHBOARD)
     function toggleDrawer(open, defaultTab = 'profile') {
       const backdrop = document.getElementById('menu-drawer-backdrop');
       const drawer = document.getElementById('menu-drawer');
@@ -826,38 +1012,74 @@
 
     function switchDrawerTab(tab) {
       const btnProfile = document.getElementById('drawer-tab-profile');
-      const btnOrders = document.getElementById('drawer-tab-orders');
+      const btnDash = document.getElementById('drawer-tab-dashboard');
       const contentProfile = document.getElementById('drawer-content-profile');
-      const contentOrders = document.getElementById('drawer-content-orders');
+      const contentDash = document.getElementById('drawer-content-dashboard');
 
       if (tab === 'profile') {
         btnProfile.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition-all';
-        btnOrders.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 transition-all';
+        btnDash.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 transition-all';
         contentProfile.classList.remove('hidden');
-        contentOrders.classList.add('hidden');
+        contentDash.classList.add('hidden');
       } else {
-        btnOrders.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition-all';
+        btnDash.className = 'py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition-all';
         btnProfile.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900 transition-all';
-        contentOrders.classList.remove('hidden');
+        contentDash.classList.remove('hidden');
         contentProfile.classList.add('hidden');
-        renderWorkerOrdersList();
+        populateMonthDropdown();
+        renderMonthlyDashboard();
       }
     }
 
-    function renderWorkerOrdersList() {
+    function populateMonthDropdown() {
       if (!appState.currentUser) return;
-      const filter = document.getElementById('orders-filter').value;
+      const monthSelect = document.getElementById('month-filter');
+      const currentSelected = monthSelect.value;
+
+      const userRecords = appState.records.filter(r => r.workerId === appState.currentUser.id);
+      const months = [...new Set(userRecords.map(r => r.date.slice(0, 7)))].sort((a, b) => b.localeCompare(a));
+
+      monthSelect.innerHTML = '';
+      months.forEach(ym => {
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = formatMonthLabel(ym);
+        monthSelect.appendChild(opt);
+      });
+
+      if (months.includes(currentSelected)) {
+        monthSelect.value = currentSelected;
+      } else if (months.length > 0) {
+        monthSelect.value = months[0];
+      }
+    }
+
+    function renderMonthlyDashboard() {
+      if (!appState.currentUser) return;
+      const selectedMonth = document.getElementById('month-filter').value;
+      const statusFilter = document.getElementById('orders-filter').value;
       const container = document.getElementById('worker-orders-list');
 
-      let myRecords = appState.records
-        .filter(r => r.workerId === appState.currentUser.id)
+      const monthRecords = appState.records
+        .filter(r => r.workerId === appState.currentUser.id && r.date.startsWith(selectedMonth))
         .sort((a, b) => b.date.localeCompare(a.date));
 
-      if (filter !== 'ALL') {
-        myRecords = myRecords.filter(r => r.status === filter);
+      const takenCount = monthRecords.filter(r => r.status === 'Taken').length;
+      const notTakenCount = monthRecords.filter(r => r.status !== 'Taken').length;
+
+      document.getElementById('month-taken-count').textContent = takenCount;
+      document.getElementById('month-not-taken-count').textContent = notTakenCount;
+
+      const filtered = statusFilter === 'ALL'
+        ? monthRecords
+        : monthRecords.filter(r => r.status === statusFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No records found for this filter.</p>`;
+        return;
       }
 
-      container.innerHTML = myRecords.map(r => {
+      container.innerHTML = filtered.map(r => {
         const isTaken = r.status === 'Taken';
         const isOrdered = r.status === 'Ordered';
         const badgeClass = isTaken
@@ -870,7 +1092,7 @@
           <div class="p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 flex items-center justify-between">
             <div>
               <p class="text-xs font-bold text-slate-900">${formatReadableDate(r.date)} ${r.date === TODAY ? '<span class="text-[10px] text-slate-400">(Today)</span>' : ''}</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">${r.mealType} • ${r.timestamp}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${r.timestamp}</p>
             </div>
             <span class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${badgeClass}">
               ${r.status}
@@ -880,15 +1102,14 @@
       }).join('');
     }
 
-    // 7. RENDER WORKER HOME VIEW
+    // 8. RENDER WORKER HOME VIEW
     function renderHomeView() {
       const user = appState.currentUser;
       if (!user) return;
 
       document.getElementById('home-date-label').textContent = formatReadableDate(TODAY);
-      document.getElementById('home-worker-subtitle').textContent = `${user.id} • ${user.dept} Dept`;
 
-      // Profile Drawer info
+      // Profile Drawer Info
       const initials = user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
       document.getElementById('profile-avatar').textContent = initials;
       document.getElementById('profile-name').textContent = user.name;
@@ -896,18 +1117,6 @@
       document.getElementById('profile-detail-id').textContent = user.id;
       document.getElementById('profile-detail-dept').textContent = user.dept;
       document.getElementById('profile-detail-phone').textContent = `+91 ${user.phone}`;
-      document.getElementById('profile-detail-pref').textContent = appState.mealPreference;
-
-      // Meal preference toggle pills
-      const prefReg = document.getElementById('pref-regular');
-      const prefJain = document.getElementById('pref-jain');
-      if (appState.mealPreference === 'Regular') {
-        prefReg.className = 'px-3 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-900 shadow-xs transition-all';
-        prefJain.className = 'px-3 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-all';
-      } else {
-        prefJain.className = 'px-3 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-900 shadow-xs transition-all';
-        prefReg.className = 'px-3 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-all';
-      }
 
       // Circular Action Button State
       const rec = getTodayWorkerRecord(user.id);
@@ -918,7 +1127,7 @@
       const subEl = document.getElementById('circle-sub');
       const subActions = document.getElementById('ordered-sub-actions');
 
-      // Dashboard Bar 1
+      // Home Dashboard: Only Today's Status
       const todayDot = document.getElementById('dash-today-dot');
       const todayMeta = document.getElementById('dash-today-meta');
       const todayBadge = document.getElementById('dash-today-badge');
@@ -946,7 +1155,7 @@
         subActions.classList.remove('hidden');
 
         todayDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
-        todayMeta.textContent = `Token #${rec.token} • ${rec.mealType}`;
+        todayMeta.textContent = `Token #${rec.token} • ${rec.timestamp}`;
         todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
         todayBadge.textContent = 'ORDERED';
       } else if (rec.status === 'Taken') {
@@ -959,24 +1168,13 @@
         subActions.classList.add('hidden');
 
         todayDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
-        todayMeta.textContent = `${rec.timestamp} • ${rec.mealType}`;
+        todayMeta.textContent = rec.timestamp;
         todayBadge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
         todayBadge.textContent = 'TAKEN';
       }
-
-      // Dashboard Bar 2: All-day Taken vs Not Taken counts for this worker
-      const myAllRecords = appState.records.filter(r => r.workerId === user.id);
-      const takenCount = myAllRecords.filter(r => r.status === 'Taken').length;
-      const notTakenCount = myAllRecords.filter(r => r.status !== 'Taken').length;
-
-      document.getElementById('dash-taken-count').textContent = takenCount;
-      document.getElementById('dash-not-taken-count').textContent = notTakenCount;
-      renderWorkerOrdersList();
     }
 
-    // 8. INITIALIZE APP
-    initLoginDropdowns();
-
+    // 9. INITIALIZE APP
     if (appState.currentUser) {
       navigateTo('view-home');
     } else {
