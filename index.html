@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>My Tiffin — Tecno Gear Canteen</title>
+  <title>My Tiffin — Worker Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +51,6 @@
       margin: 0;
       padding: 0;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -83,13 +82,13 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: LOADING / WELCOME SCREEN (Sketch 1 - Top)                     -->
+  <!-- VIEW 1: LOADING / WELCOME SCREEN                                      -->
   <!-- ===================================================================== -->
   <section id="view-loading" class="w-full max-w-md min-h-screen flex flex-col justify-between px-6 py-8 bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
     <!-- Top Subtle Brand Tag -->
     <div class="flex items-center justify-between">
       <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Tecno Gear</span>
-      <span id="loading-window-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
         Lunch Window Open
       </span>
@@ -99,7 +98,6 @@
     <div class="flex flex-col items-center text-center my-auto py-8 animate-fade-up">
       <div class="relative mb-6">
         <div class="w-24 h-24 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md animate-float-slow">
-          <!-- Clean Tiffin Box SVG Icon -->
           <svg class="w-11 h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
             <rect x="5" y="6" width="14" height="5" rx="1.5" />
@@ -112,7 +110,7 @@
       </div>
 
       <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">My Tiffin</h1>
-      <p class="text-sm text-slate-500 mt-1.5 max-w-[240px]">Daily worker meal booking &amp; counter pickup system</p>
+      <p class="text-sm text-slate-500 mt-1.5 max-w-[240px]">Daily worker meal booking &amp; counter pickup</p>
 
       <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
         <span>Shift Lunch: 12:00 PM – 2:00 PM</span>
@@ -126,28 +124,14 @@
       </button>
     </div>
 
-    <!-- Bottom Portal Switcher Pills -->
-    <div class="pt-4 border-t border-slate-100 flex flex-col items-center gap-2.5">
-      <span class="text-[11px] font-medium text-slate-400">Staff &amp; Admin Portals</span>
-      <div class="flex items-center gap-2 w-full">
-        <button onclick="navigateTo('view-canteen')" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h18M5 17h14a2 2 0 002-2v-2H3v2a2 2 0 002 2zm3-9h8l1 5H7l1-5z" />
-          </svg>
-          <span>Canteen Provider</span>
-        </button>
-        <button onclick="navigateTo('view-company')" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7M4 7c0-2 1-3 3-3h10c2 0 3 1 3 3M4 7h16M9 12h6m-6 4h4" />
-          </svg>
-          <span>Company DB</span>
-        </button>
-      </div>
+    <!-- Clean Bottom Footer -->
+    <div class="pt-4 border-t border-slate-100 text-center">
+      <p class="text-[11px] font-medium text-slate-400">Tecno Gear Workers Canteen</p>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: WORKER LOGIN PAGE (Sketch 1 - Bottom)                         -->
+  <!-- VIEW 2: WORKER LOGIN PAGE                                             -->
   <!-- ===================================================================== -->
   <section id="view-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
     <!-- Top Bar -->
@@ -246,12 +230,12 @@
     </div>
 
     <div class="text-center">
-      <p class="text-[11px] text-slate-400">Tecno Gear Manufacturing • Canteen System</p>
+      <p class="text-[11px] text-slate-400">Tecno Gear Manufacturing • Worker Portal</p>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: WORKER HOME PAGE (Sketch 2)                                   -->
+  <!-- VIEW 3: WORKER HOME PAGE                                              -->
   <!-- ===================================================================== -->
   <section id="view-home" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white relative overflow-hidden sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
     <!-- Top Header: "My Tiffin" Left + Hamburger Menu Right -->
@@ -271,12 +255,11 @@
     <main class="flex-1 px-6 py-5 flex flex-col justify-between gap-5">
       <!-- Today's Menu & Meal Preference Strip -->
       <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today's Menu • <span id="home-date-label"></span></span>
-            <p class="text-xs font-semibold text-slate-800 mt-0.5">4 Roti, Dal Tadka, Jeera Rice, Aloo Matar, Chaas</p>
-          </div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Today's Menu • <span id="home-date-label"></span></span>
+          <p class="text-xs font-semibold text-slate-800 mt-0.5">4 Roti, Dal Tadka, Jeera Rice, Aloo Matar, Chaas</p>
         </div>
+
         <!-- Meal Preference Selector (Regular / Jain) -->
         <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between">
           <span class="text-[11px] font-medium text-slate-500">Meal Type:</span>
@@ -291,7 +274,7 @@
         </div>
       </div>
 
-      <!-- Center Tactile Circular Action Button (Sketch 2 Center Circle) -->
+      <!-- Center Tactile Circular Action Button -->
       <div class="flex flex-col items-center justify-center my-auto py-2">
         <div class="relative flex items-center justify-center">
           <!-- Subtle Animated Ring -->
@@ -324,12 +307,12 @@
         </div>
       </div>
 
-      <!-- Dashboard Section with Two Horizontal Bars (Sketch 2 Bottom) -->
+      <!-- Dashboard Section with Two Horizontal Bars -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-sm font-bold text-slate-900">Dashboard</h2>
           <button onclick="toggleDrawer(true, 'orders')" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900">
-            Full Log →
+            My Orders →
           </button>
         </div>
 
@@ -351,8 +334,8 @@
           <!-- Bar 2: All-Day Taken vs Not Taken Summary -->
           <div class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
             <div>
-              <p class="text-xs font-semibold text-slate-800">Monthly Tiffin Record</p>
-              <p id="dash-record-sub" class="text-[11px] text-slate-500">All-day attendance sync</p>
+              <p class="text-xs font-semibold text-slate-800">My Tiffin Summary</p>
+              <p class="text-[11px] text-slate-500">All-day Taken &amp; Not Taken</p>
             </div>
             <div class="flex items-center gap-2 text-xs font-bold">
               <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">
@@ -397,7 +380,7 @@
         <div id="drawer-content-profile" class="space-y-4">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
             <div id="profile-avatar" class="w-12 h-12 rounded-full bg-slate-900 text-white font-bold text-base flex items-center justify-center shrink-0">
-              AP
+              RP
             </div>
             <div class="min-w-0">
               <h3 id="profile-name" class="text-sm font-bold text-slate-900 truncate">Worker Name</h3>
@@ -422,19 +405,6 @@
               <span class="text-slate-500">Meal Preference</span>
               <span id="profile-detail-pref" class="font-bold text-slate-900">Regular</span>
             </div>
-          </div>
-
-          <!-- Switch Portal Shortcuts -->
-          <div class="pt-2 space-y-2">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Switch View</p>
-            <button onclick="toggleDrawer(false); navigateTo('view-canteen')" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 flex items-center justify-between">
-              <span>Canteen Provider Dashboard</span>
-              <span class="text-slate-400">→</span>
-            </button>
-            <button onclick="toggleDrawer(false); navigateTo('view-company')" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 flex items-center justify-between">
-              <span>Company Database</span>
-              <span class="text-slate-400">→</span>
-            </button>
           </div>
         </div>
 
@@ -461,232 +431,6 @@
         </button>
       </div>
     </aside>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 4: CANTEEN SERVICE PROVIDER DASHBOARD                            -->
-  <!-- ===================================================================== -->
-  <section id="view-canteen" class="hidden w-full max-w-4xl min-h-screen flex-col bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
-    <!-- Top Nav -->
-    <header class="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button onclick="navigateTo('view-loading')" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold">
-          ← Home
-        </button>
-        <div>
-          <h1 class="text-lg font-extrabold text-slate-900">Canteen Service Provider</h1>
-          <p class="text-xs text-slate-500">Live kitchen packing &amp; counter handover • <span id="canteen-date-label"></span></p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <!-- Kitchen Cutoff Toggle -->
-        <button id="kitchen-cutoff-btn" onclick="toggleKitchenCutoff()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 transition-colors">
-          Orders: OPEN
-        </button>
-        <button onclick="navigateTo('view-company')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">
-          Company DB →
-        </button>
-      </div>
-    </header>
-
-    <main class="p-6 space-y-6 flex-1">
-      <!-- Kitchen Summary Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/70">
-          <span class="text-[11px] font-semibold text-slate-500">Total Booked</span>
-          <p id="canteen-total-booked" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-          <p id="canteen-meal-split" class="text-[11px] text-slate-500 mt-0.5">0 Regular • 0 Jain</p>
-        </div>
-        <div class="p-4 rounded-2xl border border-emerald-200/70 bg-emerald-50/50">
-          <span class="text-[11px] font-semibold text-emerald-700">Tiffin Taken</span>
-          <p id="canteen-total-taken" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
-          <p class="text-[11px] text-emerald-600 mt-0.5">Handed over</p>
-        </div>
-        <div class="p-4 rounded-2xl border border-amber-200/70 bg-amber-50/50">
-          <span class="text-[11px] font-semibold text-amber-700">Pending Pickup</span>
-          <p id="canteen-total-pending" class="text-2xl font-extrabold text-amber-800 mt-1">0</p>
-          <p class="text-[11px] text-amber-600 mt-0.5">Waiting at counter</p>
-        </div>
-        <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/70">
-          <span class="text-[11px] font-semibold text-slate-500">Not Taken / Cancelled</span>
-          <p id="canteen-total-not-taken" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">No meal prepared</p>
-        </div>
-      </div>
-
-      <!-- Department Breakdown + Quick Token Handover -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Department Packing Count -->
-        <div class="p-4 rounded-2xl border border-slate-200/80 bg-white">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Department Packing Count</h2>
-          <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-              <span class="text-xs font-bold text-slate-600">Tecno</span>
-              <p id="dept-count-tecno" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-              <span class="text-xs font-bold text-slate-600">S1</span>
-              <p id="dept-count-s1" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-              <span class="text-xs font-bold text-slate-600">S2</span>
-              <p id="dept-count-s2" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fast Token / Worker ID Counter Verification -->
-        <div class="p-4 rounded-2xl border border-slate-200/80 bg-white">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Fast Counter Handover</h2>
-          <form onsubmit="handleQuickTokenVerify(event)" class="flex gap-2">
-            <input id="quick-token-input" type="text" placeholder="Enter 4-digit Token or ID (S00323)"
-              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-semibold text-slate-900" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap">
-              Verify &amp; Give
-            </button>
-          </form>
-          <p class="text-[11px] text-slate-400 mt-2">Instantly marks tiffin as <strong>Taken</strong> in worker &amp; company records.</p>
-        </div>
-      </div>
-
-      <!-- Today's Live Worker Queue Table -->
-      <div class="rounded-2xl border border-slate-200/80 overflow-hidden">
-        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xs font-bold text-slate-800">Today's Worker Tiffin List</h2>
-          <div class="flex items-center gap-2">
-            <select id="canteen-dept-filter" onchange="renderCanteenTable()" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg pl-2.5 pr-7 py-1.5 text-slate-700 focus:outline-none">
-              <option value="ALL">All Depts</option>
-              <option value="Tecno">Tecno</option>
-              <option value="S1">S1</option>
-              <option value="S2">S2</option>
-            </select>
-            <select id="canteen-status-filter" onchange="renderCanteenTable()" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg pl-2.5 pr-7 py-1.5 text-slate-700 focus:outline-none">
-              <option value="ALL">All Status</option>
-              <option value="Ordered">Pending Pickup</option>
-              <option value="Taken">Taken</option>
-              <option value="Not Taken">Not Taken</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-white">
-                <th class="py-3 px-4">Worker</th>
-                <th class="py-3 px-4">Dept</th>
-                <th class="py-3 px-4">Meal / Token</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4 text-right">Counter Action</th>
-              </tr>
-            </thead>
-            <tbody id="canteen-table-body" class="divide-y divide-slate-100 text-xs">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </main>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 5: COMPANY DATABASE (ALL-DAY TAKEN / NOT TAKEN AUDIT LOG)        -->
-  <!-- ===================================================================== -->
-  <section id="view-company" class="hidden w-full max-w-5xl min-h-screen flex-col bg-white sm:my-6 sm:min-h-[760px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
-    <!-- Top Header -->
-    <header class="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button onclick="navigateTo('view-loading')" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold">
-          ← Home
-        </button>
-        <div>
-          <h1 class="text-lg font-extrabold text-slate-900">Tecno Gear — Company Tiffin Database</h1>
-          <p class="text-xs text-slate-500">Complete daily record of Tiffin Taken vs. Not Taken across all departments</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button onclick="navigateTo('view-canteen')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50 text-slate-700">
-          Canteen View
-        </button>
-        <button onclick="exportCompanyCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          <span>Export CSV</span>
-        </button>
-      </div>
-    </header>
-
-    <main class="p-6 space-y-6 flex-1">
-      <!-- Top Metrics -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/70">
-          <span class="text-[11px] font-semibold text-slate-500">Total Logged Entries</span>
-          <p id="db-total-records" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-        </div>
-        <div class="p-4 rounded-2xl border border-emerald-200/70 bg-emerald-50/50">
-          <span class="text-[11px] font-semibold text-emerald-700">Tiffin Taken</span>
-          <p id="db-taken-records" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
-        </div>
-        <div class="p-4 rounded-2xl border border-rose-200/70 bg-rose-50/40">
-          <span class="text-[11px] font-semibold text-rose-700">Tiffin Not Taken</span>
-          <p id="db-not-taken-records" class="text-2xl font-extrabold text-rose-800 mt-1">0</p>
-        </div>
-        <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/70">
-          <span class="text-[11px] font-semibold text-slate-500">Utilization Rate</span>
-          <p id="db-utilization-rate" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
-        </div>
-      </div>
-
-      <!-- Filters Bar -->
-      <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex flex-wrap items-center gap-2.5">
-        <input id="db-search-input" oninput="renderCompanyDB()" type="text" placeholder="Search Name, Worker ID, Phone..."
-          class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-900" />
-
-        <select id="db-date-filter" onchange="renderCompanyDB()" class="px-3 py-2 pr-8 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none">
-          <option value="ALL">All Dates</option>
-        </select>
-
-        <select id="db-dept-filter" onchange="renderCompanyDB()" class="px-3 py-2 pr-8 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none">
-          <option value="ALL">All Departments</option>
-          <option value="Tecno">Tecno</option>
-          <option value="S1">S1</option>
-          <option value="S2">S2</option>
-        </select>
-
-        <select id="db-status-filter" onchange="renderCompanyDB()" class="px-3 py-2 pr-8 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none">
-          <option value="ALL">All Status (Taken &amp; Not Taken)</option>
-          <option value="Taken">Tiffin Taken</option>
-          <option value="Not Taken">Tiffin Not Taken</option>
-          <option value="Ordered">Ordered (Pending Pickup)</option>
-        </select>
-      </div>
-
-      <!-- Full Company Audit Table -->
-      <div class="rounded-2xl border border-slate-200/80 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200/80 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <th class="py-3 px-4">Date</th>
-                <th class="py-3 px-4">Worker ID</th>
-                <th class="py-3 px-4">Worker Name</th>
-                <th class="py-3 px-4">Phone</th>
-                <th class="py-3 px-4">Department</th>
-                <th class="py-3 px-4">Meal Type</th>
-                <th class="py-3 px-4">Daily Status</th>
-                <th class="py-3 px-4">Timestamp</th>
-              </tr>
-            </thead>
-            <tbody id="company-db-body" class="divide-y divide-slate-100 text-xs">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </main>
   </section>
 
   <!-- ===================================================================== -->
@@ -729,7 +473,7 @@
         </svg>
       </div>
       <h3 class="text-base font-extrabold text-slate-900">Cancel Today's Tiffin?</h3>
-      <p class="text-xs text-slate-500 mt-1.5">Your order will be removed from the canteen list and marked as <strong>Not Taken</strong> for today.</p>
+      <p class="text-xs text-slate-500 mt-1.5">Your order will be cancelled and marked as <strong>Not Taken</strong> for today.</p>
 
       <div class="mt-5 grid grid-cols-2 gap-2">
         <button onclick="closeModal('modal-cancel')" class="py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">
@@ -743,10 +487,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC & REAL-TIME SYNC                         -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (WORKER PORTAL ONLY)                     -->
   <!-- ===================================================================== -->
   <script>
-    // 1. MASTER WORKER DIRECTORY (Matches requested IDs & Departments)
+    // 1. WORKER DIRECTORY (Name, Worker ID, Department)
     const WORKERS = [
       { id: 'S00323', name: 'Rajesh Patel', phone: '9876543210', dept: 'Tecno' },
       { id: 'S00324', name: 'Amit Solanki', phone: '9825011223', dept: 'S1' },
@@ -758,13 +502,13 @@
       { id: 'S00330', name: 'Hitesh Makwana', phone: '9426123456', dept: 'S1' }
     ];
 
-    const STORAGE_KEY = 'tecno_gear_my_tiffin_v2';
+    const STORAGE_KEY = 'tecno_gear_worker_tiffin_v1';
 
-    // Date Helpers
+    // Date & Time Helpers
     function getDateOffsetStr(daysAgo = 0) {
       const d = new Date();
       d.setDate(d.getDate() - daysAgo);
-      return d.toISOString().split('T')[0]; // YYYY-MM-DD
+      return d.toISOString().split('T')[0];
     }
 
     function formatReadableDate(dateStr) {
@@ -780,91 +524,60 @@
     const YESTERDAY = getDateOffsetStr(1);
     const TWO_DAYS_AGO = getDateOffsetStr(2);
 
-    // 2. INITIAL SEED DATABASE (All-day Taken / Not Taken history + Live Today entries)
+    // 2. INITIAL STATE (Worker's Daily Taken / Not Taken Records)
     function createInitialState() {
       const records = [];
 
-      // Historical Day -2
       WORKERS.forEach((w, idx) => {
-        const taken = idx % 4 !== 2;
+        // 2 days ago
+        const taken2 = idx % 4 !== 2;
         records.push({
-          id: `${TWO_DAYS_AGO}_${w.id}`,
           date: TWO_DAYS_AGO,
           workerId: w.id,
           workerName: w.name,
           phone: w.phone,
           dept: w.dept,
-          mealType: idx === 3 ? 'Jain' : 'Regular',
-          status: taken ? 'Taken' : 'Not Taken',
-          token: taken ? String(3100 + idx * 17) : '-',
-          timestamp: taken ? '12:34 PM' : 'No Order'
+          mealType: 'Regular',
+          status: taken2 ? 'Taken' : 'Not Taken',
+          token: taken2 ? String(3100 + idx * 17) : '-',
+          timestamp: taken2 ? '12:34 PM' : 'No Order'
         });
-      });
 
-      // Historical Day -1
-      WORKERS.forEach((w, idx) => {
-        const taken = idx % 3 !== 1;
+        // Yesterday
+        const taken1 = idx % 3 !== 1;
         records.push({
-          id: `${YESTERDAY}_${w.id}`,
           date: YESTERDAY,
           workerId: w.id,
           workerName: w.name,
           phone: w.phone,
           dept: w.dept,
-          mealType: idx === 3 ? 'Jain' : 'Regular',
-          status: taken ? 'Taken' : 'Not Taken',
-          token: taken ? String(5410 + idx * 23) : '-',
-          timestamp: taken ? '12:41 PM' : 'Cancelled'
+          mealType: 'Regular',
+          status: taken1 ? 'Taken' : 'Not Taken',
+          token: taken1 ? String(5410 + idx * 23) : '-',
+          timestamp: taken1 ? '12:41 PM' : 'Cancelled'
         });
-      });
 
-      // Today's Live Entries (Mix of Ordered, Taken, and Not Taken)
-      WORKERS.forEach((w, idx) => {
-        let status = 'Not Taken';
-        let token = '-';
-        let timestamp = 'Not Ordered';
-
-        if (idx === 1) {
-          status = 'Ordered';
-          token = '4821';
-          timestamp = 'Ordered 10:15 AM';
-        } else if (idx === 2) {
-          status = 'Taken';
-          token = '7390';
-          timestamp = 'Taken 12:22 PM';
-        } else if (idx === 3) {
-          status = 'Ordered';
-          token = '6154';
-          timestamp = 'Ordered 10:40 AM';
-        } else if (idx === 5) {
-          status = 'Taken';
-          token = '9042';
-          timestamp = 'Taken 12:18 PM';
-        }
-
+        // Today (Default: Not Taken until worker taps Order)
         records.push({
-          id: `${TODAY}_${w.id}`,
           date: TODAY,
           workerId: w.id,
           workerName: w.name,
           phone: w.phone,
           dept: w.dept,
-          mealType: idx === 3 ? 'Jain' : 'Regular',
-          status,
-          token,
-          timestamp
+          mealType: 'Regular',
+          status: 'Not Taken',
+          token: '-',
+          timestamp: 'Not Ordered'
         });
       });
 
       return {
         currentUser: null,
         mealPreference: 'Regular',
-        kitchenOpen: true,
         records
       };
     }
 
-    // Load or initialize state
     let appState = loadState();
 
     function loadState() {
@@ -872,7 +585,6 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          // Ensure today's records exist even if opened on a new calendar date
           const hasToday = parsed.records && parsed.records.some(r => r.date === TODAY);
           if (hasToday) return parsed;
         }
@@ -887,14 +599,6 @@
     function saveState(stateToSave = appState) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
     }
-
-    // Sync across multiple browser tabs in real time
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) {
-        appState = loadState();
-        refreshAllViews();
-      }
-    });
 
     // 3. UI & NAVIGATION HELPERS
     function showToast(message, type = 'success') {
@@ -912,11 +616,11 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+      }, 2500);
     }
 
     function navigateTo(viewId) {
-      const views = ['view-loading', 'view-login', 'view-home', 'view-canteen', 'view-company'];
+      const views = ['view-loading', 'view-login', 'view-home'];
       views.forEach(id => {
         const el = document.getElementById(id);
         if (id === viewId) {
@@ -927,7 +631,7 @@
           el.classList.remove('flex');
         }
       });
-      refreshAllViews();
+      if (viewId === 'view-home') renderHomeView();
     }
 
     function openModal(id) {
@@ -1046,21 +750,15 @@
       if (!rec) return;
 
       if (rec.status === 'Not Taken') {
-        // ORDER TIFFIN
-        if (!appState.kitchenOpen) {
-          showToast('Kitchen order window is currently closed', 'error');
-          return;
-        }
         const randomToken = String(Math.floor(1000 + Math.random() * 9000));
         rec.status = 'Ordered';
         rec.mealType = appState.mealPreference;
         rec.token = randomToken;
         rec.timestamp = `Ordered ${getCurrentTimeStr()}`;
         saveState();
-        refreshAllViews();
+        renderHomeView();
         showToast(`Tiffin Ordered! Token #${randomToken}`);
       } else if (rec.status === 'Ordered') {
-        // RECEIVE TIFFIN
         confirmReceiveTiffin();
       } else if (rec.status === 'Taken') {
         showToast('Today’s tiffin is already marked Taken');
@@ -1075,8 +773,8 @@
       rec.status = 'Taken';
       rec.timestamp = `Taken ${getCurrentTimeStr()}`;
       saveState();
-      refreshAllViews();
-      showToast('Tiffin Received & Synced to Company DB');
+      renderHomeView();
+      showToast('Tiffin Received!');
     }
 
     function openCounterPassModal() {
@@ -1103,7 +801,7 @@
       rec.token = '-';
       rec.timestamp = `Cancelled ${getCurrentTimeStr()}`;
       saveState();
-      refreshAllViews();
+      renderHomeView();
       showToast('Tiffin order cancelled', 'warn');
     }
 
@@ -1156,10 +854,7 @@
         .sort((a, b) => b.date.localeCompare(a.date));
 
       if (filter !== 'ALL') {
-        myRecords = myRecords.filter(r => {
-          if (filter === 'Not Taken') return r.status === 'Not Taken';
-          return r.status === filter;
-        });
+        myRecords = myRecords.filter(r => r.status === filter);
       }
 
       container.innerHTML = myRecords.map(r => {
@@ -1233,7 +928,7 @@
         ring.className = 'absolute w-44 h-44 rounded-full bg-slate-900/10 animate-pulse-ring pointer-events-none';
         iconEl.innerHTML = `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="5" y="6" width="14" height="5" rx="1.5"/><rect x="5" y="11" width="14" height="5" rx="1.5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>`;
         titleEl.textContent = 'Order';
-        subEl.textContent = appState.kitchenOpen ? 'Tap to book lunch' : 'Orders locked';
+        subEl.textContent = 'Tap to book lunch';
         subEl.className = 'text-[11px] font-medium text-slate-300 mt-0.5';
         subActions.classList.add('hidden');
 
@@ -1279,246 +974,9 @@
       renderWorkerOrdersList();
     }
 
-    // 8. CANTEEN PROVIDER DASHBOARD
-    function toggleKitchenCutoff() {
-      appState.kitchenOpen = !appState.kitchenOpen;
-      saveState();
-      refreshAllViews();
-      showToast(appState.kitchenOpen ? 'Kitchen orders are now OPEN' : 'Kitchen orders LOCKED', appState.kitchenOpen ? 'success' : 'warn');
-    }
-
-    function canteenMarkTaken(workerId) {
-      const rec = getTodayWorkerRecord(workerId);
-      if (!rec) return;
-      rec.status = 'Taken';
-      if (rec.token === '-') rec.token = String(Math.floor(1000 + Math.random() * 9000));
-      rec.timestamp = `Taken ${getCurrentTimeStr()} (Counter)`;
-      saveState();
-      refreshAllViews();
-      showToast(`${rec.workerName} (${rec.workerId}) marked Taken`);
-    }
-
-    function handleQuickTokenVerify(e) {
-      e.preventDefault();
-      const input = document.getElementById('quick-token-input');
-      const query = input.value.trim().toUpperCase();
-      if (!query) return;
-
-      const rec = appState.records.find(r =>
-        r.date === TODAY && (r.token === query || r.workerId.toUpperCase() === query)
-      );
-
-      if (!rec) {
-        showToast('No matching Worker ID or Token found today', 'error');
-        return;
-      }
-      if (rec.status === 'Taken') {
-        showToast(`${rec.workerName} already took tiffin`, 'warn');
-        input.value = '';
-        return;
-      }
-      if (rec.status === 'Not Taken') {
-        showToast(`${rec.workerName} has not ordered a tiffin today`, 'error');
-        return;
-      }
-
-      canteenMarkTaken(rec.workerId);
-      input.value = '';
-    }
-
-    function renderCanteenTable() {
-      document.getElementById('canteen-date-label').textContent = formatReadableDate(TODAY);
-
-      const cutoffBtn = document.getElementById('kitchen-cutoff-btn');
-      const loadingPill = document.getElementById('loading-window-pill');
-      if (appState.kitchenOpen) {
-        cutoffBtn.textContent = 'Orders: OPEN';
-        cutoffBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 transition-colors';
-        loadingPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Lunch Window Open`;
-        loadingPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60';
-      } else {
-        cutoffBtn.textContent = 'Orders: LOCKED';
-        cutoffBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-200 bg-amber-50 text-amber-800 transition-colors';
-        loadingPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Kitchen Cutoff Locked`;
-        loadingPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/60';
-      }
-
-      const todayRecords = appState.records.filter(r => r.date === TODAY);
-      const booked = todayRecords.filter(r => r.status === 'Ordered' || r.status === 'Taken');
-      const taken = todayRecords.filter(r => r.status === 'Taken');
-      const pending = todayRecords.filter(r => r.status === 'Ordered');
-      const notTaken = todayRecords.filter(r => r.status === 'Not Taken');
-
-      const regCount = booked.filter(r => r.mealType === 'Regular').length;
-      const jainCount = booked.filter(r => r.mealType === 'Jain').length;
-
-      document.getElementById('canteen-total-booked').textContent = booked.length;
-      document.getElementById('canteen-meal-split').textContent = `${regCount} Regular • ${jainCount} Jain`;
-      document.getElementById('canteen-total-taken').textContent = taken.length;
-      document.getElementById('canteen-total-pending').textContent = pending.length;
-      document.getElementById('canteen-total-not-taken').textContent = notTaken.length;
-
-      document.getElementById('dept-count-tecno').textContent = booked.filter(r => r.dept === 'Tecno').length;
-      document.getElementById('dept-count-s1').textContent = booked.filter(r => r.dept === 'S1').length;
-      document.getElementById('dept-count-s2').textContent = booked.filter(r => r.dept === 'S2').length;
-
-      const deptFilter = document.getElementById('canteen-dept-filter').value;
-      const statusFilter = document.getElementById('canteen-status-filter').value;
-
-      let filtered = todayRecords;
-      if (deptFilter !== 'ALL') filtered = filtered.filter(r => r.dept === deptFilter);
-      if (statusFilter !== 'ALL') filtered = filtered.filter(r => r.status === statusFilter);
-
-      const tbody = document.getElementById('canteen-table-body');
-      tbody.innerHTML = filtered.map(r => {
-        const badge = r.status === 'Taken'
-          ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">Taken</span>'
-          : r.status === 'Ordered'
-            ? '<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold">Pending Pickup</span>'
-            : '<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold">Not Taken</span>';
-
-        const actionBtn = r.status === 'Ordered'
-          ? `<button onclick="canteenMarkTaken('${r.workerId}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px]">Mark Received</button>`
-          : r.status === 'Taken'
-            ? `<span class="text-[11px] font-medium text-emerald-600">✓ ${r.timestamp}</span>`
-            : `<span class="text-[11px] text-slate-400">—</span>`;
-
-        return `
-          <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="py-3 px-4">
-              <p class="font-bold text-slate-900">${r.workerName}</p>
-              <p class="text-[11px] text-slate-500">${r.workerId} • ${r.phone}</p>
-            </td>
-            <td class="py-3 px-4 font-semibold text-slate-700">${r.dept}</td>
-            <td class="py-3 px-4">
-              <span class="font-semibold text-slate-800">${r.mealType}</span>
-              ${r.token !== '-' ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold">#${r.token}</span>` : ''}
-            </td>
-            <td class="py-3 px-4">${badge}</td>
-            <td class="py-3 px-4 text-right">${actionBtn}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // 9. COMPANY DATABASE VIEW & CSV EXPORT
-    function populateCompanyDateDropdown() {
-      const select = document.getElementById('db-date-filter');
-      const currentVal = select.value;
-      const uniqueDates = [...new Set(appState.records.map(r => r.date))].sort((a, b) => b.localeCompare(a));
-
-      select.innerHTML = '<option value="ALL">All Dates</option>';
-      uniqueDates.forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d;
-        opt.textContent = d === TODAY ? `${formatReadableDate(d)} (Today)` : formatReadableDate(d);
-        select.appendChild(opt);
-      });
-      if (uniqueDates.includes(currentVal)) select.value = currentVal;
-    }
-
-    function renderCompanyDB() {
-      populateCompanyDateDropdown();
-
-      const total = appState.records.length;
-      const taken = appState.records.filter(r => r.status === 'Taken').length;
-      const notTaken = appState.records.filter(r => r.status === 'Not Taken').length;
-      const rate = total > 0 ? Math.round((taken / total) * 100) : 0;
-
-      document.getElementById('db-total-records').textContent = total;
-      document.getElementById('db-taken-records').textContent = taken;
-      document.getElementById('db-not-taken-records').textContent = notTaken;
-      document.getElementById('db-utilization-rate').textContent = `${rate}%`;
-
-      const search = document.getElementById('db-search-input').value.trim().toLowerCase();
-      const dateFilter = document.getElementById('db-date-filter').value;
-      const deptFilter = document.getElementById('db-dept-filter').value;
-      const statusFilter = document.getElementById('db-status-filter').value;
-
-      let rows = [...appState.records].sort((a, b) => b.date.localeCompare(a.date) || a.workerId.localeCompare(b.workerId));
-
-      if (dateFilter !== 'ALL') rows = rows.filter(r => r.date === dateFilter);
-      if (deptFilter !== 'ALL') rows = rows.filter(r => r.dept === deptFilter);
-      if (statusFilter !== 'ALL') rows = rows.filter(r => r.status === statusFilter);
-      if (search) {
-        rows = rows.filter(r =>
-          r.workerName.toLowerCase().includes(search) ||
-          r.workerId.toLowerCase().includes(search) ||
-          r.phone.includes(search)
-        );
-      }
-
-      const tbody = document.getElementById('company-db-body');
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No matching tiffin records found.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map(r => {
-        const statusPill = r.status === 'Taken'
-          ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">Tiffin Taken</span>'
-          : r.status === 'Ordered'
-            ? '<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold">Ordered (Pending)</span>'
-            : '<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200/70 font-bold">Not Taken</span>';
-
-        return `
-          <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="py-3 px-4 font-medium text-slate-700 whitespace-nowrap">${formatReadableDate(r.date)}</td>
-            <td class="py-3 px-4 font-bold text-slate-900">${r.workerId}</td>
-            <td class="py-3 px-4 font-semibold text-slate-800">${r.workerName}</td>
-            <td class="py-3 px-4 text-slate-500">${r.phone}</td>
-            <td class="py-3 px-4 font-semibold text-slate-700">${r.dept}</td>
-            <td class="py-3 px-4 text-slate-600">${r.mealType}</td>
-            <td class="py-3 px-4 whitespace-nowrap">${statusPill}</td>
-            <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${r.timestamp}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function exportCompanyCSV() {
-      const headers = ['Date', 'Worker ID', 'Worker Name', 'Phone', 'Department', 'Meal Type', 'Status', 'Token', 'Timestamp'];
-      const lines = [headers.join(',')];
-
-      appState.records
-        .sort((a, b) => b.date.localeCompare(a.date) || a.workerId.localeCompare(b.workerId))
-        .forEach(r => {
-          lines.push([
-            r.date,
-            r.workerId,
-            `"${r.workerName}"`,
-            r.phone,
-            r.dept,
-            r.mealType,
-            `"${r.status}"`,
-            r.token,
-            `"${r.timestamp}"`
-          ].join(','));
-        });
-
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Tecno_Gear_Tiffin_Report_${TODAY}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Company Tiffin CSV exported');
-    }
-
-    // 10. INITIALIZE APP
-    function refreshAllViews() {
-      renderHomeView();
-      renderCanteenTable();
-      renderCompanyDB();
-    }
-
+    // 8. INITIALIZE APP
     initLoginDropdowns();
-    refreshAllViews();
 
-    // Restore logged-in worker session if active
     if (appState.currentUser) {
       navigateTo('view-home');
     } else {
