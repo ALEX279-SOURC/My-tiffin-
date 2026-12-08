@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TiffinMate — Vendor &amp; Customer Portal</title>
+  <title>TiffinMate — Vendor &amp; Regular Customer Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Real QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Real Camera QR Scanner Library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
@@ -26,6 +30,7 @@
     .btn-3d-light:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #real-qr-container img, #real-qr-container canvas { margin: 0 auto; border-radius: 8px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center bg-slate-100 text-slate-900">
@@ -39,17 +44,25 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: PORTAL GATEWAY (Separate Vendor vs Regular Customer Access)   -->
+  <!-- VIEW 1: PORTAL GATEWAY (Vendor vs Regular Customer)                   -->
   <!-- ===================================================================== -->
   <section id="view-gateway" class="w-full max-w-md min-h-screen flex flex-col justify-between px-6 py-8 bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
-      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">TiffinMate</span>
-      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">WhatsApp Bot Ready</span>
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="5" y="6" width="14" height="5" rx="1.5" />
+            <rect x="5" y="11" width="14" height="5" rx="1.5" />
+          </svg>
+        </div>
+        <span class="text-sm font-extrabold tracking-tight text-slate-900">TiffinMate</span>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SMS Auto-ID</span>
     </div>
 
-    <div class="my-auto py-4 space-y-6">
+    <div class="my-auto py-4 space-y-5">
       <div class="text-center">
-        <div class="w-20 h-20 mx-auto rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md mb-4">
+        <div class="w-20 h-20 mx-auto rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md mb-3.5">
           <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
             <rect x="5" y="6" width="14" height="5" rx="1.5" />
@@ -61,7 +74,7 @@
         <p class="text-xs text-slate-500 mt-1">Select your portal to Login or Register</p>
       </div>
 
-      <!-- 1. VENDOR PORTAL CARD -->
+      <!-- Vendor Portal Box -->
       <div class="card-3d rounded-3xl p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -71,16 +84,12 @@
           <span class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">VND ID</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="navigateTo('view-vendor-login')" class="btn-3d-dark py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
-            Vendor Login
-          </button>
-          <button onclick="navigateTo('view-vendor-register')" class="btn-3d-light py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-bold">
-            New Vendor Register
-          </button>
+          <button onclick="navigateTo('view-vendor-login')" class="btn-3d-dark py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Vendor Login</button>
+          <button onclick="navigateTo('view-vendor-register')" class="btn-3d-light py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-bold">New Register</button>
         </div>
       </div>
 
-      <!-- 2. REGULAR CUSTOMER PORTAL CARD -->
+      <!-- Regular Customer Portal Box -->
       <div class="card-3d rounded-3xl p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -90,25 +99,21 @@
           <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">TM ID</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="navigateTo('view-cust-login')" class="btn-3d-dark py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
-            Customer Login
-          </button>
-          <button onclick="navigateTo('view-cust-register')" class="btn-3d-light py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-bold">
-            Customer Register
-          </button>
+          <button onclick="navigateTo('view-cust-login')" class="btn-3d-dark py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Customer Login</button>
+          <button onclick="navigateTo('view-cust-register')" class="btn-3d-light py-3 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs font-bold">New Register</button>
         </div>
       </div>
     </div>
 
-    <p class="text-[11px] text-center text-slate-400">Company Workers use the separate <strong>My Tiffin Worker App</strong></p>
+    <p class="text-[11px] text-center text-slate-400">Company Workers use the separate Worker App</p>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2A: VENDOR LOGIN (Separate Page)                                 -->
+  <!-- VIEW 2A: VENDOR LOGIN                                                 -->
   <!-- ===================================================================== -->
   <section id="view-vendor-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
-      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600 flex items-center gap-1">← Back</button>
+      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600">← Back</button>
       <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Vendor Login</span>
     </div>
 
@@ -116,13 +121,13 @@
       <div class="card-3d rounded-3xl p-6 space-y-4">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Vendor Login</h2>
-          <p class="text-xs text-slate-500 mt-0.5">WhatsApp par mili Unique Vendor ID &amp; Password daalein</p>
+          <p class="text-xs text-slate-500 mt-0.5">SMS par mili Unique Vendor ID &amp; Password daalein</p>
         </div>
 
         <form onsubmit="handleVendorLogin(event)" class="space-y-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Unique Vendor ID</label>
-            <input id="vl-id" type="text" placeholder="e.g. VND-101" value="VND-101" required
+            <input id="vl-id" type="text" value="VND-101" required
               class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-extrabold uppercase tracking-wider focus:outline-none focus:border-slate-900" />
           </div>
           <div>
@@ -132,15 +137,12 @@
           </div>
           <p id="vl-err" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
           <button type="submit" class="btn-3d-dark w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm">
-            Login to Vendor Dashboard
+            Login to Vendor Portal
           </button>
         </form>
 
         <div class="pt-3 border-t border-slate-200/70 text-center">
-          <p class="text-xs text-slate-500">
-            First time using TiffinMate?
-            <button onclick="navigateTo('view-vendor-register')" class="font-extrabold text-slate-900 underline ml-1">Register Kitchen</button>
-          </p>
+          <p class="text-xs text-slate-500">New vendor? <button onclick="navigateTo('view-vendor-register')" class="font-extrabold text-slate-900 underline ml-1">Register Kitchen</button></p>
         </div>
       </div>
     </div>
@@ -149,19 +151,19 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2B: NEW VENDOR REGISTRATION + WHATSAPP BOT CREDENTIALS SENDER    -->
+  <!-- VIEW 2B: VENDOR REGISTRATION (Direct SMS Dispatch — No WhatsApp)      -->
   <!-- ===================================================================== -->
   <section id="view-vendor-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
-      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600 flex items-center gap-1">← Back</button>
-      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">New Vendor Registration</span>
+      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600">← Back</button>
+      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Vendor Registration</span>
     </div>
 
     <div class="my-auto py-4">
       <div class="card-3d rounded-3xl p-6 space-y-4">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Vendor Registration</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Register hote hi aapke WhatsApp par Unique ID, Password &amp; Registration No. send ho jayega</p>
+          <p class="text-xs text-slate-500 mt-0.5">Register hote hi aapke mobile number par SMS se Unique ID, Password &amp; Registration No. send ho jayega</p>
         </div>
 
         <form onsubmit="handleVendorRegister(event)" class="space-y-3">
@@ -176,32 +178,32 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Mobile Number</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (SMS ke liye)</label>
             <input id="vr-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">City / Delivery Area</label>
-            <input id="vr-city" type="text" placeholder="e.g. Valsad / Dharampur" required
+            <input id="vr-city" type="text" placeholder="e.g. Valsad" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
 
           <button type="submit" class="btn-3d-dark w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm">
-            Register &amp; Send WhatsApp ID
+            Register &amp; Send SMS
           </button>
         </form>
       </div>
     </div>
 
-    <p class="text-[11px] text-center text-slate-400">Auto-generated ID &amp; Password via TiffinMate WhatsApp Bot</p>
+    <p class="text-[11px] text-center text-slate-400">Auto-generated ID &amp; Password via SMS</p>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3A: REGULAR CUSTOMER LOGIN (Separate Page)                       -->
+  <!-- VIEW 3A: REGULAR CUSTOMER LOGIN                                       -->
   <!-- ===================================================================== -->
   <section id="view-cust-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
-      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600 flex items-center gap-1">← Back</button>
+      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600">← Back</button>
       <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Customer Login</span>
     </div>
 
@@ -209,13 +211,13 @@
       <div class="card-3d rounded-3xl p-6 space-y-4">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Regular Customer Login</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Apni Customer ID (TM-101) aur 4-Digit Password daalein</p>
+          <p class="text-xs text-slate-500 mt-0.5">Apni Unique Customer ID &amp; 4-Digit Password daalein</p>
         </div>
 
         <form onsubmit="handleCustomerLogin(event)" class="space-y-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Unique Customer ID</label>
-            <input id="cl-id" type="text" placeholder="e.g. TM-101" value="TM-101" required
+            <input id="cl-id" type="text" value="TM-101" required
               class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-extrabold uppercase tracking-wider focus:outline-none focus:border-slate-900" />
           </div>
           <div>
@@ -225,15 +227,12 @@
           </div>
           <p id="cl-err" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
           <button type="submit" class="btn-3d-dark w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm">
-            Login to My Tiffin Account
+            Login
           </button>
         </form>
 
         <div class="pt-3 border-t border-slate-200/70 text-center">
-          <p class="text-xs text-slate-500">
-            New regular customer?
-            <button onclick="navigateTo('view-cust-register')" class="font-extrabold text-slate-900 underline ml-1">Register Here</button>
-          </p>
+          <p class="text-xs text-slate-500">New customer? <button onclick="navigateTo('view-cust-register')" class="font-extrabold text-slate-900 underline ml-1">Register Here</button></p>
         </div>
       </div>
     </div>
@@ -242,11 +241,11 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3B: REGULAR CUSTOMER REGISTRATION + WHATSAPP BOT CREDENTIALS     -->
+  <!-- VIEW 3B: REGULAR CUSTOMER REGISTRATION (Direct SMS Dispatch)          -->
   <!-- ===================================================================== -->
   <section id="view-cust-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
-      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600 flex items-center gap-1">← Back</button>
+      <button onclick="navigateTo('view-gateway')" class="text-xs font-bold text-slate-600">← Back</button>
       <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Customer Registration</span>
     </div>
 
@@ -254,7 +253,7 @@
       <div class="card-3d rounded-3xl p-6 space-y-3.5">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Customer Registration</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Register hote hi aapke WhatsApp par Unique ID, Password &amp; Registration No. send ho jayega</p>
+          <p class="text-xs text-slate-500 mt-0.5">Register hote hi aapke mobile number par SMS se Unique ID, Password &amp; Registration No. send ho jayega</p>
         </div>
 
         <form onsubmit="handleCustomerSelfRegister(event)" class="space-y-3">
@@ -264,17 +263,17 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Mobile Number</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (SMS ke liye)</label>
             <input id="cr-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Address / Flat / Office</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Address / Room</label>
             <input id="cr-addr" type="text" placeholder="e.g. Flat 402, Royal Residency" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Select Tiffin Plan</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tiffin Plan</label>
             <select id="cr-plan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none">
               <option value="Full Tiffin|70">Full Tiffin (₹70 / tiffin)</option>
               <option value="Mini Tiffin|55">Mini Tiffin (₹55 / tiffin)</option>
@@ -282,60 +281,77 @@
           </div>
 
           <button type="submit" class="btn-3d-dark w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm">
-            Register &amp; Send WhatsApp ID
+            Register &amp; Send SMS
           </button>
         </form>
       </div>
     </div>
 
-    <p class="text-[11px] text-center text-slate-400">Auto-generated ID &amp; Password via TiffinMate WhatsApp Bot</p>
+    <p class="text-[11px] text-center text-slate-400">Auto-generated ID &amp; Password via SMS</p>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 4: VENDOR MAIN DASHBOARD                                         -->
+  <!-- VIEW 4: VENDOR DASHBOARD (Clean Top Bar: Logo + Name + 3-Dot Menu)    -->
   <!-- ===================================================================== -->
-  <section id="view-vendor-dashboard" class="hidden w-full max-w-md min-h-screen flex-col bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200 sm:shadow-sm overflow-hidden">
+  <section id="view-vendor-dashboard" class="hidden w-full max-w-md min-h-screen flex-col bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200 sm:shadow-sm overflow-hidden relative">
     
-    <!-- Top Header -->
-    <header class="px-4 pt-4 pb-3 border-b border-slate-100 bg-white sticky top-0 z-20 flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5">
-          <span id="vd-id-pill" class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold">VND-101</span>
-          <h1 id="vd-kitchen-name" class="text-sm font-extrabold text-slate-900 truncate">TiffinMate Kitchen</h1>
+    <!-- Clean Top Bar: ONLY TiffinMate Logo + Name Left, 3-Dot Menu Right -->
+    <header class="px-5 pt-4 pb-3.5 border-b border-slate-100 bg-white sticky top-0 z-20 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <rect x="5" y="6" width="14" height="5" rx="1.5" />
+            <rect x="5" y="11" width="14" height="5" rx="1.5" />
+            <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+          </svg>
         </div>
-        <p id="vd-reg-no" class="text-[10px] font-semibold text-slate-400 mt-0.5">Reg: REG-2026-1001</p>
+        <h1 class="text-lg font-extrabold tracking-tight text-slate-900">TiffinMate</h1>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="downloadCounterQrPoster()" class="px-2.5 py-2 rounded-xl bg-slate-900 text-white text-[10px] font-bold">
-          Download QR
+      <!-- 3-Dot Menu Button -->
+      <div class="relative">
+        <button onclick="toggleThreeDotMenu('vendor-3dot')" aria-label="Menu" class="p-2 rounded-xl hover:bg-slate-100 text-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
         </button>
-        <button onclick="openModal('modal-otp')" class="px-2.5 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-extrabold">
-          OTP
-        </button>
-        <button onclick="logoutSession()" class="px-2.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-bold">
-          Exit
-        </button>
+
+        <!-- Vendor 3-Dot Dropdown: My QR, Vendor Profile, Logout -->
+        <div id="vendor-3dot" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white shadow-xl border border-slate-200 py-1.5 z-40">
+          <button onclick="closeThreeDotMenus(); openVendorQrModal();" class="w-full px-4 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 flex items-center gap-2.5">
+            <span>My QR (Real Scan QR)</span>
+          </button>
+          <button onclick="closeThreeDotMenus(); openVendorProfileModal();" class="w-full px-4 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 flex items-center gap-2.5">
+            <span>Vendor Profile</span>
+          </button>
+          <div class="my-1 border-t border-slate-100"></div>
+          <button onclick="closeThreeDotMenus(); logoutSession();" class="w-full px-4 py-2.5 text-left text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5">
+            <span>Logout</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="flex-1 px-4 py-3.5 overflow-y-auto space-y-3.5 pb-12">
+    <main class="flex-1 px-4 py-3.5 overflow-y-auto space-y-3.5 pb-12" onclick="closeThreeDotMenus()">
 
-      <!-- 1. BULK COMPANY ORDERS CONNECT BANNER (Contact Team) -->
+      <!-- Bulk Company Orders Connect Banner -->
       <div class="rounded-2xl bg-slate-900 text-white p-3.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Company Bulk Orders</span>
-          <p class="text-xs font-bold mt-0.5">Apni company ke bulk orders portal se connect karein</p>
+          <p class="text-xs font-bold mt-0.5">Company ke bulk orders portal se connect karein</p>
         </div>
         <button onclick="openModal('modal-bulk-contact')" class="px-3 py-2 rounded-xl bg-white text-slate-900 text-[11px] font-extrabold shrink-0">
           Contact Us
         </button>
       </div>
 
-      <!-- 2. TODAY'S KITCHEN COUNT -->
+      <!-- Kitchen Load Summary -->
       <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Today's Total Kitchen Load</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Today's Kitchen Load</span>
           <span id="total-load-badge" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-extrabold">0 Tiffins</span>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center">
@@ -354,7 +370,7 @@
         </div>
       </div>
 
-      <!-- 3. SAVED MENU PRESETS + DIRECT EDIT -->
+      <!-- Saved Menu Presets + Direct Edit -->
       <div class="rounded-2xl border border-slate-200 bg-white p-3 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Today's Menu (1-Tap Saved List)</span>
@@ -367,7 +383,7 @@
         </div>
       </div>
 
-      <!-- 4. TABS: REGULAR CUSTOMERS vs CONNECTED COMPANY BULK ORDERS -->
+      <!-- Tabs: Regular Customers vs Company Bulk -->
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
         <button id="tab-regular" onclick="switchVendorTab('regular')" class="py-2.5 px-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-xs">
           Regular Customers (<span id="count-regular-tab">0</span>)
@@ -377,7 +393,7 @@
         </button>
       </div>
 
-      <!-- PANEL A: REGULAR CUSTOMERS -->
+      <!-- Panel A: Regular Customers -->
       <div id="panel-regular" class="space-y-3">
         <div class="flex gap-2">
           <input id="reg-search" type="text" oninput="renderRegularList()" placeholder="Search TM-101, name, flat..."
@@ -390,7 +406,7 @@
         <div class="flex items-center justify-between">
           <div class="flex gap-1.5">
             <button onclick="setRegFilter('ALL', this)" class="r-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-white">All</button>
-            <button onclick="setRegFilter('Pending', this)" class="r-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Pending</button>
+            <button onclick="setRegFilter('Ordered', this)" class="r-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Ordered</button>
             <button onclick="setRegFilter('Delivered', this)" class="r-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Delivered</button>
             <button onclick="setRegFilter('NO_PHONE', this)" class="r-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">No-Phone</button>
           </div>
@@ -400,55 +416,83 @@
         <div id="regular-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- PANEL B: CONNECTED COMPANY BULK ORDERS -->
+      <!-- Panel B: Company Bulk Orders -->
       <div id="panel-company" class="hidden space-y-3">
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-extrabold text-slate-900">Connected Company: Tecno Gear</p>
-            <p class="text-[11px] text-slate-500">Live sync from Worker Portal</p>
-          </div>
-          <button onclick="openModal('modal-bulk-contact')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[10px] font-bold">
-            + Add Company
-          </button>
-        </div>
         <div id="company-list" class="space-y-2.5"></div>
       </div>
-
     </main>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 5: REGULAR CUSTOMER DASHBOARD (For Regular Customers Only)       -->
+  <!-- VIEW 5: REGULAR CUSTOMER DASHBOARD (Same Clean Top Bar + QR Scan + Order/Cancel) -->
   <!-- ===================================================================== -->
-  <section id="view-cust-dashboard" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200 sm:shadow-sm overflow-hidden">
-    <header class="px-5 pt-5 pb-3.5 border-b border-slate-100 flex items-center justify-between">
-      <div>
-        <div class="flex items-center gap-1.5">
-          <span id="cd-id" class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold">TM-101</span>
-          <h1 id="cd-name" class="text-base font-extrabold text-slate-900">Rohan Sharma</h1>
+  <section id="view-cust-dashboard" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200 sm:shadow-sm overflow-hidden relative">
+    
+    <!-- Clean Top Bar: Same as Vendor Portal (Logo + TiffinMate + 3-Dot Menu) -->
+    <header class="px-5 pt-4 pb-3.5 border-b border-slate-100 bg-white sticky top-0 z-20 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <rect x="5" y="6" width="14" height="5" rx="1.5" />
+            <rect x="5" y="11" width="14" height="5" rx="1.5" />
+            <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+          </svg>
         </div>
-        <p id="cd-reg" class="text-[10px] font-semibold text-slate-400 mt-1">Reg: REG-2026-501 • Full Tiffin</p>
+        <h1 class="text-lg font-extrabold tracking-tight text-slate-900">TiffinMate</h1>
       </div>
-      <button onclick="logoutSession()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Logout</button>
+
+      <!-- 3-Dot Menu Button -->
+      <div class="relative">
+        <button onclick="toggleThreeDotMenu('cust-3dot')" aria-label="Menu" class="p-2 rounded-xl hover:bg-slate-100 text-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+
+        <!-- Customer 3-Dot Dropdown: Scan QR, Customer Profile, Logout -->
+        <div id="cust-3dot" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white shadow-xl border border-slate-200 py-1.5 z-40">
+          <button onclick="closeThreeDotMenus(); openCustomerScannerModal();" class="w-full px-4 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 flex items-center gap-2.5">
+            <span>Scan Counter QR</span>
+          </button>
+          <button onclick="closeThreeDotMenus(); openCustomerProfileModal();" class="w-full px-4 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 flex items-center gap-2.5">
+            <span>My Profile</span>
+          </button>
+          <div class="my-1 border-t border-slate-100"></div>
+          <button onclick="closeThreeDotMenus(); logoutSession();" class="w-full px-4 py-2.5 text-left text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5">
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main class="flex-1 px-5 py-4 space-y-4 overflow-y-auto">
-      <!-- Today's Delivery Status -->
-      <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-extrabold text-slate-900">Today's Tiffin Status</p>
-          <p id="cd-today-time" class="text-[11px] text-slate-500 mt-0.5">Preparing in kitchen</p>
-        </div>
-        <span id="cd-today-badge" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-800">PENDING</span>
-      </div>
+    <main class="flex-1 px-5 py-4 space-y-4 overflow-y-auto" onclick="closeThreeDotMenus()">
 
       <!-- Today's Menu (Live Synced from Vendor) -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Today's Kitchen Menu</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Today's Kitchen Menu</span>
           <span id="cd-menu-title" class="text-xs font-extrabold text-slate-900">Gujarati Thali</span>
         </div>
         <ul id="cd-menu-items" class="grid grid-cols-2 gap-1 text-xs font-semibold text-slate-800"></ul>
+      </div>
+
+      <!-- ORDER TIFFIN / SCAN QR / CANCEL TIFFIN ACTION CARD -->
+      <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-3 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">Today's Tiffin Status</p>
+            <p id="cd-today-time" class="text-[11px] text-slate-500 mt-0.5">Not Ordered yet</p>
+          </div>
+          <span id="cd-today-badge" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 text-slate-700">NOT ORDERED</span>
+        </div>
+
+        <!-- Action Buttons: Order Tiffin | Scan QR to Receive | Cancel Tiffin -->
+        <div id="cd-action-buttons" class="grid grid-cols-2 gap-2 pt-1">
+          <!-- Populated dynamically based on status -->
+        </div>
       </div>
 
       <!-- Monthly Hisab & Jama (Partial Payment) Card -->
@@ -475,7 +519,7 @@
         </div>
       </div>
 
-      <!-- Customer's Jama History -->
+      <!-- Jama History -->
       <div>
         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Your Jama (Payment) History</p>
         <div id="cd-jama-list" class="space-y-1.5"></div>
@@ -484,68 +528,93 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: WHATSAPP BOT AUTO-GENERATED MESSAGE RECEIPT                    -->
+  <!-- MODAL 1: REAL VENDOR QR CODE + DOWNLOAD PRINTABLE POSTER              -->
   <!-- ===================================================================== -->
-  <div id="modal-whatsapp-bot" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-5">
+  <div id="modal-vendor-qr" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl space-y-3">
+      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase">
+        Real Scannable Counter QR
+      </span>
+      <h3 id="qr-modal-kitchen" class="text-base font-extrabold text-slate-900">TiffinMate Counter QR</h3>
+      <p class="text-[11px] text-slate-500">Customer apne phone se is QR ko scan karke parcel receive karega</p>
+
+      <!-- Real QR Code Rendered Here by QRCode.js -->
+      <div class="p-3.5 rounded-2xl bg-white border-2 border-slate-900 inline-block mx-auto">
+        <div id="real-qr-container"></div>
+      </div>
+
+      <p id="qr-payload-label" class="text-[10px] font-mono text-slate-400">TIFFINMATE|VENDOR|VND-101</p>
+
+      <button onclick="downloadRealQrPoster()" class="btn-3d-dark w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
+        Download Printable QR Poster (PNG)
+      </button>
+      <button onclick="closeModal('modal-vendor-qr')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: REAL CAMERA QR SCANNER (For Regular Customer Parcel Receive) -->
+  <!-- ===================================================================== -->
+  <div id="modal-cust-scanner" class="hidden fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 text-center shadow-2xl space-y-3">
+      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase">
+        Parcel Receive Scanner
+      </span>
+      <h3 class="text-base font-extrabold text-slate-900">Scan Vendor Counter QR</h3>
+      <p class="text-[11px] text-slate-500">Vendor ke counter par lage QR code par camera point karein</p>
+
+      <!-- Live Camera Scanner Box -->
+      <div id="qr-reader" class="w-full rounded-2xl overflow-hidden border-2 border-slate-900 bg-slate-950 min-h-[220px]"></div>
+      <p id="scanner-feedback" class="text-[11px] font-semibold text-slate-600">Starting camera...</p>
+
+      <button onclick="stopCustomerScanner()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">
+        Cancel Scanner
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SMS SENT CONFIRMATION RECEIPT (No WhatsApp Redirect)         -->
+  <!-- ===================================================================== -->
+  <div id="modal-sms-receipt" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3">
       <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-        <h3 class="text-sm font-extrabold text-slate-900">WhatsApp Bot Auto-Message Sent!</h3>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+        <h3 class="text-sm font-extrabold text-slate-900">SMS Sent Automatically!</h3>
       </div>
-      <p id="wa-recipient-line" class="text-[11px] text-slate-500">Sent to +91 9876543210</p>
+      <p id="sms-recipient-line" class="text-[11px] text-slate-500">Sent to Mobile: +91 9876543210</p>
 
-      <!-- WhatsApp Message Bubble Preview -->
-      <div id="wa-message-preview" class="p-3.5 rounded-2xl bg-[#dcf8c6] border border-emerald-300 text-slate-900 text-xs font-medium whitespace-pre-line leading-relaxed shadow-xs">
+      <!-- SMS Message Bubble -->
+      <div id="sms-message-preview" class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-slate-900 text-xs font-medium whitespace-pre-line leading-relaxed">
       </div>
 
-      <div class="space-y-2 pt-1">
-        <a id="wa-direct-link" href="#" target="_blank" class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-center text-xs font-extrabold">
-          Open in WhatsApp App ↗
-        </a>
-        <button id="wa-continue-btn" onclick="closeModal('modal-whatsapp-bot')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
-          Proceed to Login →
-        </button>
-      </div>
+      <button id="sms-continue-btn" class="btn-3d-dark w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
+        Continue to Login →
+      </button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: BULK COMPANY ORDERS CONTACT FORM                               -->
+  <!-- MODAL 4: VENDOR PROFILE & CUSTOMER PROFILE                            -->
   <!-- ===================================================================== -->
-  <div id="modal-bulk-contact" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
+  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3">
-      <h3 class="text-base font-extrabold text-slate-900">Connect Bulk Company Orders</h3>
-      <p class="text-[11px] text-slate-500">Company ke daily bulk tiffin orders ko apne TiffinMate portal se link karne ke liye details bhejein:</p>
-
-      <form onsubmit="submitBulkCompanyRequest(event)" class="space-y-2.5">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Company / Factory Name</label>
-          <input id="bc-company" type="text" placeholder="e.g. Tecno Gear / GIDC Unit" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Approx Daily Bulk Tiffins</label>
-          <input id="bc-count" type="number" placeholder="e.g. 50" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Contact Mobile Number</label>
-          <input id="bc-phone" type="tel" maxlength="10" placeholder="9876543210" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
-          Send Request to TiffinMate Team
-        </button>
-      </form>
-      <button onclick="closeModal('modal-bulk-contact')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Close</button>
+      <h3 id="prof-title" class="text-base font-extrabold text-slate-900">Profile Details</h3>
+      <div id="prof-body" class="rounded-2xl border border-slate-200 divide-y divide-slate-100 text-xs"></div>
+      <button onclick="closeModal('modal-profile')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: ADD OFFLINE / NO-PHONE REGULAR CUSTOMER BY VENDOR              -->
+  <!-- MODAL 5: ADD OFFLINE CUSTOMER, JAMA LEDGER, MENU & BULK CONTACT       -->
   <!-- ===================================================================== -->
   <div id="modal-add-cust" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">Add Offline Customer</h3>
-        <span id="next-id-badge" class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold">TM-104</span>
+        <span id="next-id-badge" class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold">TM-103</span>
       </div>
       <form onsubmit="saveOfflineCustomer(event)" class="space-y-2.5">
         <input id="c-name" type="text" placeholder="Full Name" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
@@ -554,7 +623,7 @@
           <span class="text-[11px] font-bold text-slate-900">Phone use nahi karta (No-Phone ID)</span>
         </label>
         <div id="c-phone-box" class="hidden">
-          <input id="c-phone" type="tel" maxlength="10" placeholder="WhatsApp Number (Optional)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
+          <input id="c-phone" type="tel" maxlength="10" placeholder="Mobile Number (Optional)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
         </div>
         <input id="c-addr" type="text" placeholder="Address / Room" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
         <div class="grid grid-cols-2 gap-2">
@@ -564,15 +633,12 @@
           </select>
           <input id="c-rate" type="number" value="70" required class="px-2.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Create Unique ID</button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Generate Unique ID</button>
       </form>
       <button onclick="closeModal('modal-add-cust')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Cancel</button>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: PARTIAL JAMA & CUSTOMER HISAB LEDGER                           -->
-  <!-- ===================================================================== -->
   <div id="modal-jama" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between">
@@ -583,10 +649,6 @@
         </div>
         <button onclick="deleteCustomer()" class="text-[11px] font-bold text-rose-600">Delete</button>
       </div>
-
-      <button onclick="downloadCustomerIdCard()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-[11px] font-extrabold">
-        Download Offline ID Card (PNG)
-      </button>
 
       <div class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-1.5 text-xs">
         <div class="flex justify-between"><span class="text-slate-400">Tiffins Taken (<span id="j-rate">₹70</span>)</span><span id="j-count" class="font-bold">0</span></div>
@@ -614,9 +676,6 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: EDIT MENU & OTP VERIFY                                         -->
-  <!-- ===================================================================== -->
   <div id="modal-menu" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3">
       <h3 class="text-base font-extrabold text-slate-900">Edit Today's Menu</h3>
@@ -632,37 +691,25 @@
     </div>
   </div>
 
-  <div id="modal-otp" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
-    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3 text-center">
-      <h3 class="text-base font-extrabold text-slate-900">Verify Worker Pickup OTP</h3>
-      <form onsubmit="verifyWorkerOtp(event)" class="space-y-2.5">
-        <input id="otp-val" type="tel" maxlength="4" placeholder="4-Digit OTP" required class="w-full px-3 py-3 rounded-xl border border-slate-200 bg-slate-50 text-base font-extrabold tracking-[0.4em] text-center" />
-        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Confirm Delivery ✓</button>
+  <div id="modal-bulk-contact" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">Connect Bulk Company Orders</h3>
+      <form onsubmit="submitBulkCompanyRequest(event)" class="space-y-2.5">
+        <input id="bc-company" type="text" placeholder="Company / Factory Name" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
+        <input id="bc-count" type="number" placeholder="Daily Bulk Tiffins (e.g. 50)" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
+        <input id="bc-phone" type="tel" maxlength="10" placeholder="Contact Mobile Number" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">Send Request</button>
       </form>
-      <button onclick="closeModal('modal-otp')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Close</button>
+      <button onclick="closeModal('modal-bulk-contact')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Close</button>
     </div>
   </div>
 
-  <!-- Hidden QR SVG for Poster Download -->
-  <svg id="hidden-qr-svg" class="hidden" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect width="100" height="100" fill="#ffffff"/>
-    <g fill="#0f172a">
-      <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
-      <rect x="13" y="13" width="12" height="12" rx="1"/>
-      <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
-      <rect x="75" y="13" width="12" height="12" rx="1"/>
-      <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
-      <rect x="13" y="75" width="12" height="12" rx="1"/>
-      <rect x="40" y="38" width="20" height="20" rx="3"/>
-    </g>
-  </svg>
-
   <script>
-    const VENDORS_KEY = 'tiffinmate_vendors_db_v1';
-    const CUSTOMERS_KEY = 'tiffinmate_regular_customers_v4';
+    const VENDORS_KEY = 'tiffinmate_vendors_db_v2';
+    const CUSTOMERS_KEY = 'tiffinmate_regular_customers_v5';
     const COMPANY_ORDERS_KEY = 'tecno_gear_tiffin_orders';
-    const MENU_KEY = 'tiffinmate_active_menu_v1';
-    const SESSION_KEY = 'tiffinmate_portal_session_v1';
+    const MENU_KEY = 'tiffinmate_active_menu_v2';
+    const SESSION_KEY = 'tiffinmate_portal_session_v2';
     const TODAY = new Date().toISOString().split('T')[0];
 
     const DEFAULT_VENDORS = [
@@ -673,13 +720,13 @@
       {
         id: 'TM-101', pass: '1122', regNo: 'REG-2026-5001', name: 'Rohan Sharma', hasPhone: true, phone: '9825112233',
         address: 'Flat 402, Royal Residency', plan: 'Full Tiffin', rate: 70,
-        todayStatus: 'Delivered', deliveredTime: '12:15 PM', monthCount: 20, paidAmount: 1000,
+        todayStatus: 'Ordered', orderTime: '10:30 AM', deliveredTime: '', monthCount: 20, paidAmount: 1000,
         paymentHistory: [{ date: '02 Dec', amount: 500, note: 'UPI' }, { date: '06 Dec', amount: 500, note: 'Cash' }]
       },
       {
         id: 'TM-102', pass: '3344', regNo: 'REG-2026-5002', name: 'Rameshbhai Joshi', hasPhone: false, phone: '',
         address: 'Room 4, Shanti Niwas', plan: 'Full Tiffin', rate: 70,
-        todayStatus: 'Pending', deliveredTime: '', monthCount: 15, paidAmount: 500,
+        todayStatus: 'Ordered', orderTime: '09:45 AM', deliveredTime: '', monthCount: 15, paidAmount: 500,
         paymentHistory: [{ date: '04 Dec', amount: 500, note: 'Cash Jama' }]
       }
     ];
@@ -705,6 +752,7 @@
     let menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
     let regFilter = 'ALL';
     let activeCustId = null;
+    let html5QrScanner = null;
 
     function loadAll() {
       vendors = JSON.parse(localStorage.getItem(VENDORS_KEY) || 'null') || DEFAULT_VENDORS;
@@ -735,6 +783,16 @@
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
+    function toggleThreeDotMenu(menuId) {
+      const el = document.getElementById(menuId);
+      el.classList.toggle('hidden');
+    }
+
+    function closeThreeDotMenus() {
+      document.getElementById('vendor-3dot')?.classList.add('hidden');
+      document.getElementById('cust-3dot')?.classList.add('hidden');
+    }
+
     function navigateTo(viewId) {
       ['view-gateway', 'view-vendor-login', 'view-vendor-register', 'view-cust-login', 'view-cust-register', 'view-vendor-dashboard', 'view-cust-dashboard'].forEach(id => {
         const el = document.getElementById(id);
@@ -744,8 +802,25 @@
     }
 
     // =========================================================================
-    // 1. VENDOR REGISTRATION & WHATSAPP BOT CREDENTIALS AUTO-MESSAGE
+    // 1. DIRECT SMS REGISTRATION DISPATCH (NO WHATSAPP REDIRECT)
     // =========================================================================
+    function sendAutoSmsNotification(phone, smsBody, onContinue) {
+      document.getElementById('sms-recipient-line').textContent = `SMS Dispatched to: +91 ${phone}`;
+      document.getElementById('sms-message-preview').textContent = smsBody;
+      document.getElementById('sms-continue-btn').onclick = () => {
+        closeModal('modal-sms-receipt');
+        onContinue();
+      };
+      openModal('modal-sms-receipt');
+
+      // Trigger native SMS intent on mobile devices automatically without opening WhatsApp
+      try {
+        const smsLink = document.createElement('a');
+        smsLink.href = `sms:+91${phone}?body=${encodeURIComponent(smsBody)}`;
+        smsLink.click();
+      } catch (e) {}
+    }
+
     function handleVendorRegister(e) {
       e.preventDefault();
       loadAll();
@@ -754,20 +829,47 @@
       const phone = document.getElementById('vr-phone').value.trim();
       const city = document.getElementById('vr-city').value.trim();
 
-      const nextNum = 101 + vendors.length;
-      const vndId = `VND-${nextNum}`;
+      const vndId = `VND-${101 + vendors.length}`;
       const pass = String(Math.floor(1000 + Math.random() * 9000));
       const regNo = `REG-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
       vendors.push({ id: vndId, pass, regNo, kitchen, owner, phone, city });
       saveVendors();
 
-      const waMsg = `🍱 *Welcome to TiffinMate Vendor Portal!*\n\nNamaste *${owner}* (${kitchen}),\nAapka Vendor Registration safaltapoorvak ho gaya hai.\n\n🆔 *Unique Vendor ID:* ${vndId}\n🔐 *Password / PIN:* ${pass}\n📄 *Registration No:* ${regNo}\n\nIs ID aur Password se aap Vendor Portal par login kar sakte hain.`;
+      const smsText = `TiffinMate Vendor Registration Confirmed!\nKitchen: ${kitchen}\nVendor ID: ${vndId}\nPassword: ${pass}\nReg No: ${regNo}`;
 
-      showWhatsAppReceipt(phone, waMsg, () => {
+      sendAutoSmsNotification(phone, smsText, () => {
         document.getElementById('vl-id').value = vndId;
         document.getElementById('vl-pass').value = pass;
         navigateTo('view-vendor-login');
+      });
+    }
+
+    function handleCustomerSelfRegister(e) {
+      e.preventDefault();
+      loadAll();
+      const name = document.getElementById('cr-name').value.trim();
+      const phone = document.getElementById('cr-phone').value.trim();
+      const addr = document.getElementById('cr-addr').value.trim();
+      const [plan, rateStr] = document.getElementById('cr-plan').value.split('|');
+
+      const custId = getNextCustId();
+      const pass = String(Math.floor(1000 + Math.random() * 9000));
+      const regNo = `REG-2026-${Math.floor(5000 + Math.random() * 4999)}`;
+
+      customers.unshift({
+        id: custId, pass, regNo, name, hasPhone: true, phone,
+        address: addr, plan, rate: Number(rateStr),
+        todayStatus: 'Not Ordered', orderTime: '', deliveredTime: '', monthCount: 0, paidAmount: 0, paymentHistory: []
+      });
+      saveCustomers();
+
+      const smsText = `TiffinMate Customer Account Active!\nName: ${name}\nCustomer ID: ${custId}\nPassword: ${pass}\nReg No: ${regNo}`;
+
+      sendAutoSmsNotification(phone, smsText, () => {
+        document.getElementById('cl-id').value = custId;
+        document.getElementById('cl-pass').value = pass;
+        navigateTo('view-cust-login');
       });
     }
 
@@ -787,37 +889,6 @@
       openVendorDashboard(v);
     }
 
-    // =========================================================================
-    // 2. REGULAR CUSTOMER SELF-REGISTRATION & WHATSAPP BOT CREDENTIALS
-    // =========================================================================
-    function handleCustomerSelfRegister(e) {
-      e.preventDefault();
-      loadAll();
-      const name = document.getElementById('cr-name').value.trim();
-      const phone = document.getElementById('cr-phone').value.trim();
-      const addr = document.getElementById('cr-addr').value.trim();
-      const [plan, rateStr] = document.getElementById('cr-plan').value.split('|');
-
-      const custId = getNextCustId();
-      const pass = String(Math.floor(1000 + Math.random() * 9000));
-      const regNo = `REG-2026-${Math.floor(5000 + Math.random() * 4999)}`;
-
-      customers.unshift({
-        id: custId, pass, regNo, name, hasPhone: true, phone,
-        address: addr, plan, rate: Number(rateStr),
-        todayStatus: 'Pending', deliveredTime: '', monthCount: 0, paidAmount: 0, paymentHistory: []
-      });
-      saveCustomers();
-
-      const waMsg = `🍱 *Welcome to TiffinMate!*\n\nNamaste *${name}*,\nAapka Regular Tiffin Account ban gaya hai.\n\n🆔 *Unique Customer ID:* ${custId}\n🔐 *Password / PIN:* ${pass}\n📄 *Registration No:* ${regNo}\n📦 *Plan:* ${plan} (₹${rateStr}/tiffin)\n\nIs ID aur Password se aap apna daily status aur hisab dekh sakte hain.`;
-
-      showWhatsAppReceipt(phone, waMsg, () => {
-        document.getElementById('cl-id').value = custId;
-        document.getElementById('cl-pass').value = pass;
-        navigateTo('view-cust-login');
-      });
-    }
-
     function handleCustomerLogin(e) {
       e.preventDefault();
       loadAll();
@@ -834,29 +905,260 @@
       openCustomerDashboard(c);
     }
 
-    function showWhatsAppReceipt(phone, message, onContinue) {
-      document.getElementById('wa-recipient-line').textContent = `Auto-sent to WhatsApp: +91 ${phone}`;
-      document.getElementById('wa-message-preview').textContent = message;
-      document.getElementById('wa-direct-link').href = `https://wa.me/91${phone}?text=${encodeURIComponent(message)}`;
-      document.getElementById('wa-continue-btn').onclick = () => {
-        closeModal('modal-whatsapp-bot');
-        onContinue();
-      };
-      openModal('modal-whatsapp-bot');
-    }
-
     function logoutSession() {
       localStorage.removeItem(SESSION_KEY);
       navigateTo('view-gateway');
     }
 
     // =========================================================================
-    // 3. VENDOR DASHBOARD LOGIC
+    // 2. REAL QR GENERATOR FOR VENDOR + REAL QR SCANNER FOR CUSTOMER
+    // =========================================================================
+    function getCurrentVendor() {
+      const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (!sess || sess.role !== 'vendor') return vendors[0];
+      return vendors.find(v => v.id === sess.id) || vendors[0];
+    }
+
+    function openVendorQrModal() {
+      const v = getCurrentVendor();
+      const payload = `TIFFINMATE|VENDOR|${v.id}|${v.regNo}`;
+      document.getElementById('qr-modal-kitchen').textContent = `${v.kitchen} (${v.id})`;
+      document.getElementById('qr-payload-label').textContent = payload;
+
+      const container = document.getElementById('real-qr-container');
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: payload,
+        width: 190,
+        height: 190,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      openModal('modal-vendor-qr');
+    }
+
+    function downloadRealQrPoster() {
+      const v = getCurrentVendor();
+      const qrCanvas = document.querySelector('#real-qr-container canvas');
+      if (!qrCanvas) return;
+
+      const poster = document.createElement('canvas');
+      poster.width = 700;
+      poster.height = 920;
+      const ctx = poster.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 700, 920);
+
+      // Header
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 700, 190);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 46px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('TiffinMate', 350, 92);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillText(`${v.kitchen.toUpperCase()} • ${v.id}`, 350, 142);
+
+      // Real QR Code Image
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(155, 245, 390, 390);
+      ctx.drawImage(qrCanvas, 175, 265, 350, 350);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 28px Inter, sans-serif';
+      ctx.fillText('Scan Counter QR to Receive Tiffin', 350, 715);
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 20px Inter, sans-serif';
+      ctx.fillText(`Reg No: ${v.regNo}`, 350, 760);
+
+      const a = document.createElement('a');
+      a.download = `TiffinMate-Real-QR-${v.id}.png`;
+      a.href = poster.toDataURL('image/png');
+      a.click();
+      showToast('Real Scannable QR Poster Downloaded!');
+    }
+
+    // Real Camera QR Scanner for Regular Customers
+    function openCustomerScannerModal() {
+      openModal('modal-cust-scanner');
+      const feedback = document.getElementById('scanner-feedback');
+      feedback.textContent = 'Camera open ho raha hai... Vendor QR scan karein';
+
+      if (typeof Html5Qrcode === 'undefined') {
+        feedback.textContent = 'Scanner library offline.';
+        return;
+      }
+
+      html5QrScanner = new Html5Qrcode('qr-reader');
+      html5QrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 200, height: 200 } },
+        (decodedText) => {
+          // Verify scanned QR belongs to TiffinMate Vendor
+          if (decodedText.startsWith('TIFFINMATE|VENDOR|')) {
+            stopCustomerScanner();
+            completeCustomerParcelReceive(decodedText);
+          } else {
+            feedback.textContent = 'Invalid QR! Sirf TiffinMate Vendor Counter QR scan karein.';
+          }
+        },
+        () => {}
+      ).catch(() => {
+        feedback.textContent = 'Camera permission denied ya unavailable.';
+      });
+    }
+
+    function stopCustomerScanner() {
+      if (html5QrScanner) {
+        html5QrScanner.stop().then(() => {
+          html5QrScanner.clear();
+          html5QrScanner = null;
+        }).catch(() => {});
+      }
+      closeModal('modal-cust-scanner');
+    }
+
+    function completeCustomerParcelReceive(qrData) {
+      loadAll();
+      const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (!sess || sess.role !== 'customer') return;
+      const c = customers.find(x => x.id === sess.id);
+      if (!c) return;
+
+      if (c.todayStatus !== 'Delivered') {
+        c.todayStatus = 'Delivered';
+        c.deliveredTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        c.monthCount += 1;
+        saveCustomers();
+      }
+      openCustomerDashboard(c);
+      showToast('QR Verified! Parcel Received ✓');
+    }
+
+    // =========================================================================
+    // 3. VENDOR PROFILE & CUSTOMER PROFILE MODALS (Inside 3-Dot Menu)
+    // =========================================================================
+    function openVendorProfileModal() {
+      const v = getCurrentVendor();
+      document.getElementById('prof-title').textContent = 'Vendor Profile';
+      document.getElementById('prof-body').innerHTML = `
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Vendor ID</span><span class="font-extrabold text-slate-900">${v.id}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Kitchen Name</span><span class="font-bold text-slate-900">${v.kitchen}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Owner</span><span class="font-bold text-slate-900">${v.owner}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Mobile</span><span class="font-bold text-slate-900">+91 ${v.phone}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Reg No</span><span class="font-bold text-slate-900">${v.regNo}</span></div>
+      `;
+      openModal('modal-profile');
+    }
+
+    function openCustomerProfileModal() {
+      const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      const c = customers.find(x => x.id === sess?.id);
+      if (!c) return;
+      document.getElementById('prof-title').textContent = 'Customer Profile';
+      document.getElementById('prof-body').innerHTML = `
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Customer ID</span><span class="font-extrabold text-slate-900">${c.id}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Name</span><span class="font-bold text-slate-900">${c.name}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Address</span><span class="font-bold text-slate-900">${c.address}</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Plan</span><span class="font-bold text-slate-900">${c.plan} (₹${c.rate})</span></div>
+        <div class="px-3.5 py-2.5 flex justify-between"><span class="text-slate-500">Reg No</span><span class="font-bold text-slate-900">${c.regNo}</span></div>
+      `;
+      openModal('modal-profile');
+    }
+
+    // =========================================================================
+    // 4. REGULAR CUSTOMER ORDER TIFFIN & CANCEL TIFFIN LOGIC
+    // =========================================================================
+    function customerOrderTiffin() {
+      loadAll();
+      const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      const c = customers.find(x => x.id === sess?.id);
+      if (!c) return;
+
+      c.todayStatus = 'Ordered';
+      c.orderTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      saveCustomers();
+      openCustomerDashboard(c);
+      showToast('Today’s Tiffin Ordered ✓');
+    }
+
+    function customerCancelTiffin() {
+      loadAll();
+      const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      const c = customers.find(x => x.id === sess?.id);
+      if (!c) return;
+
+      c.todayStatus = 'Cancelled';
+      c.orderTime = '';
+      saveCustomers();
+      openCustomerDashboard(c);
+      showToast('Today’s Tiffin Cancelled');
+    }
+
+    function openCustomerDashboard(cust) {
+      navigateTo('view-cust-dashboard');
+
+      document.getElementById('cd-menu-title').textContent = menuData.activeTitle;
+      document.getElementById('cd-menu-items').innerHTML = menuData.activeItems.map(i => `<li>• ${i}</li>`).join('');
+
+      const timeEl = document.getElementById('cd-today-time');
+      const badge = document.getElementById('cd-today-badge');
+      const btnBox = document.getElementById('cd-action-buttons');
+
+      if (cust.todayStatus === 'Delivered') {
+        timeEl.textContent = `Received at ${cust.deliveredTime}`;
+        badge.textContent = 'DELIVERED ✓';
+        badge.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-800';
+        btnBox.innerHTML = `<div class="col-span-2 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-extrabold text-emerald-800">Today's Parcel Received ✓</div>`;
+      } else if (cust.todayStatus === 'Ordered') {
+        timeEl.textContent = `Ordered at ${cust.orderTime || 'Today'}`;
+        badge.textContent = 'ORDERED';
+        badge.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-800';
+        btnBox.innerHTML = `
+          <button onclick="openCustomerScannerModal()" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+            Scan QR Receive
+          </button>
+          <button onclick="customerCancelTiffin()" class="py-2.5 px-3 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-extrabold">
+            Cancel Tiffin
+          </button>
+        `;
+      } else {
+        timeEl.textContent = cust.todayStatus === 'Cancelled' ? 'Order Cancelled for today' : 'Book your tiffin for today';
+        badge.textContent = cust.todayStatus === 'Cancelled' ? 'CANCELLED' : 'NOT ORDERED';
+        badge.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 text-slate-700';
+        btnBox.innerHTML = `
+          <button onclick="customerOrderTiffin()" class="col-span-2 btn-3d-dark py-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+            Order Today's Tiffin
+          </button>
+        `;
+      }
+
+      const gross = cust.monthCount * cust.rate;
+      const paid = cust.paidAmount || 0;
+      document.getElementById('cd-rate').textContent = `₹${cust.rate} / tiffin`;
+      document.getElementById('cd-count').textContent = `${cust.monthCount} Tiffins`;
+      document.getElementById('cd-gross').textContent = `₹${gross}`;
+      document.getElementById('cd-paid').textContent = `- ₹${paid}`;
+      document.getElementById('cd-baki').textContent = `₹${Math.max(0, gross - paid)}`;
+
+      document.getElementById('cd-jama-list').innerHTML = (cust.paymentHistory || []).length
+        ? cust.paymentHistory.map(h => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-xs">
+              <span class="font-bold text-emerald-700">+ ₹${h.amount} Jama</span>
+              <span class="text-slate-500">${h.date} • ${h.note}</span>
+            </div>`).join('')
+        : `<p class="text-xs text-slate-400">Abhi tak koi partial payment entry nahi hai.</p>`;
+    }
+
+    // =========================================================================
+    // 5. VENDOR DASHBOARD LOGIC
     // =========================================================================
     function openVendorDashboard(vendor) {
-      document.getElementById('vd-id-pill').textContent = vendor.id;
-      document.getElementById('vd-kitchen-name').textContent = vendor.kitchen;
-      document.getElementById('vd-reg-no').textContent = `Reg: ${vendor.regNo} • ${vendor.city}`;
       navigateTo('view-vendor-dashboard');
       renderVendorAll();
     }
@@ -953,7 +1255,7 @@
         address: document.getElementById('c-addr').value.trim(),
         plan: document.getElementById('c-plan').value,
         rate: Number(document.getElementById('c-rate').value) || 70,
-        todayStatus: 'Pending', deliveredTime: '', monthCount: 0, paidAmount: 0, paymentHistory: []
+        todayStatus: 'Ordered', orderTime: 'Offline', deliveredTime: '', monthCount: 0, paidAmount: 0, paymentHistory: []
       });
       saveCustomers();
       closeModal('modal-add-cust');
@@ -972,13 +1274,14 @@
       const q = document.getElementById('reg-search').value.trim().toLowerCase();
       const filtered = customers.filter(c => {
         if (regFilter === 'NO_PHONE' && c.hasPhone) return false;
-        if ((regFilter === 'Pending' || regFilter === 'Delivered') && c.todayStatus !== regFilter) return false;
+        if ((regFilter === 'Ordered' || regFilter === 'Delivered') && c.todayStatus !== regFilter) return false;
         if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q) && !c.address.toLowerCase().includes(q)) return false;
         return true;
       });
 
       document.getElementById('regular-list').innerHTML = filtered.map(c => {
         const isDel = c.todayStatus === 'Delivered';
+        const isCancelled = c.todayStatus === 'Cancelled' || c.todayStatus === 'Not Ordered';
         const gross = c.monthCount * c.rate;
         const paid = c.paidAmount || 0;
         const baki = Math.max(0, gross - paid);
@@ -994,8 +1297,8 @@
                 </div>
                 <p class="text-[11px] text-slate-500 mt-0.5 truncate">${c.address} • ${c.plan} (₹${c.rate})</p>
               </div>
-              <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${isDel ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                ${isDel ? `Delivered ${c.deliveredTime}` : 'Pending'}
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${isDel ? 'bg-emerald-100 text-emerald-800' : isCancelled ? 'bg-rose-50 text-rose-700' : 'bg-amber-100 text-amber-800'}">
+                ${isDel ? `Delivered ${c.deliveredTime}` : c.todayStatus}
               </span>
             </div>
 
@@ -1007,7 +1310,7 @@
 
             <div class="flex items-center justify-between gap-1.5">
               <button onclick="openJamaModal('${c.id}')" class="flex-1 py-2 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">
-                + ₹ Jama / ID Card
+                + ₹ Jama / Hisab
               </button>
               ${isDel
                 ? `<button onclick="toggleDeliver('${c.id}')" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-500 text-[11px] font-bold">Undo</button>`
@@ -1022,19 +1325,19 @@
     function toggleDeliver(id) {
       const c = customers.find(x => x.id === id);
       if (!c) return;
-      if (c.todayStatus === 'Pending') {
+      if (c.todayStatus !== 'Delivered') {
         c.todayStatus = 'Delivered';
         c.deliveredTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
         c.monthCount += 1;
       } else {
-        c.todayStatus = 'Pending'; c.deliveredTime = ''; c.monthCount = Math.max(0, c.monthCount - 1);
+        c.todayStatus = 'Ordered'; c.deliveredTime = ''; c.monthCount = Math.max(0, c.monthCount - 1);
       }
       saveCustomers();
       renderVendorAll();
     }
 
     function resetNewDayRegular() {
-      customers.forEach(c => { c.todayStatus = 'Pending'; c.deliveredTime = ''; });
+      customers.forEach(c => { c.todayStatus = 'Ordered'; c.deliveredTime = ''; });
       saveCustomers();
       renderVendorAll();
       showToast('Reset for new day!');
@@ -1110,59 +1413,6 @@
       renderVendorAll();
     }
 
-    function downloadCustomerIdCard() {
-      const c = customers.find(x => x.id === activeCustId);
-      if (!c) return;
-      const canvas = document.createElement('canvas');
-      canvas.width = 680; canvas.height = 400;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 680, 400);
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, 670, 390);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 680, 105);
-      ctx.fillStyle = '#ffffff'; ctx.font = '800 32px Inter, sans-serif'; ctx.fillText('TiffinMate Member Card', 32, 65);
-      ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'right'; ctx.fillText(c.id, 645, 65);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#0f172a'; ctx.font = '800 34px Inter, sans-serif'; ctx.fillText(c.name, 32, 170);
-      ctx.fillStyle = '#475569'; ctx.font = '600 20px Inter, sans-serif';
-      ctx.fillText(`Reg No: ${c.regNo} • ${c.address}`, 32, 215);
-      ctx.fillText(`Plan: ${c.plan} (₹${c.rate}/tiffin)`, 32, 255);
-      ctx.fillStyle = '#f1f5f9'; ctx.fillRect(32, 285, 616, 75);
-      ctx.fillStyle = '#0f172a'; ctx.font = '700 20px Inter, sans-serif';
-      ctx.fillText(`Customer ID: ${c.id}   |   Password: ${c.pass}`, 52, 330);
-
-      const a = document.createElement('a');
-      a.download = `TiffinMate-Card-${c.id}.png`;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      showToast(`Downloaded ID Card for ${c.id}!`);
-    }
-
-    function downloadCounterQrPoster() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 700; canvas.height = 900;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 700, 900);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 700, 180);
-      ctx.fillStyle = '#ffffff'; ctx.font = '800 44px Inter, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('TiffinMate Counter QR', 350, 105);
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 8; ctx.strokeRect(150, 240, 400, 400);
-
-      const svgData = new XMLSerializer().serializeToString(document.getElementById('hidden-qr-svg'));
-      const img = new Image();
-      const url = URL.createObjectURL(new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' }));
-      img.onload = () => {
-        ctx.drawImage(img, 175, 265, 350, 350);
-        URL.revokeObjectURL(url);
-        ctx.fillStyle = '#0f172a'; ctx.font = '800 28px Inter, sans-serif';
-        ctx.fillText('Scan QR to Receive Tiffin', 350, 720);
-        const a = document.createElement('a');
-        a.download = 'TiffinMate-Counter-QR-Poster.png';
-        a.href = canvas.toDataURL('image/png');
-        a.click();
-        showToast('Counter QR Poster downloaded!');
-      };
-      img.src = url;
-    }
-
     function renderCompanyList() {
       const active = companyOrders.filter(r => r.date === TODAY && (r.status === 'Ordered' || r.status === 'Taken'));
       document.getElementById('company-list').innerHTML = active.map(r => {
@@ -1190,27 +1440,13 @@
       renderVendorAll();
     }
 
-    function verifyWorkerOtp(e) {
-      e.preventDefault();
-      const otp = document.getElementById('otp-val').value.trim();
-      const r = companyOrders.find(x => x.date === TODAY && x.status === 'Ordered' && x.pickupOtp === otp);
-      if (!r) { showToast('Invalid OTP'); return; }
-      r.status = 'Taken'; r.timestamp = 'Taken (OTP)';
-      saveCompany();
-      document.getElementById('otp-val').value = '';
-      closeModal('modal-otp');
-      renderVendorAll();
-      showToast(`Verified ${r.workerName} ✓`);
-    }
-
     function submitBulkCompanyRequest(e) {
       e.preventDefault();
       const comp = document.getElementById('bc-company').value.trim();
       const cnt = document.getElementById('bc-count').value.trim();
       const ph = document.getElementById('bc-phone').value.trim();
       closeModal('modal-bulk-contact');
-      const msg = `Hello TiffinMate Team, I want to connect bulk orders for *${comp}* (~${cnt} tiffins/day). Contact: ${ph}`;
-      showWhatsAppReceipt('9876543210', msg, () => {});
+      sendAutoSmsNotification(ph, `TiffinMate Bulk Request Received for ${comp} (${cnt} tiffins/day). Our team will call you shortly.`, () => {});
     }
 
     function renderVendorAll() {
@@ -1220,53 +1456,26 @@
 
       const compActive = companyOrders.filter(r => r.date === TODAY && (r.status === 'Ordered' || r.status === 'Taken'));
       const compDel = compActive.filter(r => r.status === 'Taken').length;
+      const regActive = customers.filter(c => c.todayStatus === 'Ordered' || c.todayStatus === 'Delivered');
       const regDel = customers.filter(c => c.todayStatus === 'Delivered').length;
 
       document.getElementById('stat-company').textContent = compActive.length;
-      document.getElementById('stat-regular').textContent = customers.length;
+      document.getElementById('stat-regular').textContent = regActive.length;
       document.getElementById('stat-delivered').textContent = compDel + regDel;
-      document.getElementById('total-load-badge').textContent = `${compActive.length + customers.length} Tiffins Total`;
+      document.getElementById('total-load-badge').textContent = `${compActive.length + regActive.length} Tiffins Total`;
       document.getElementById('count-regular-tab').textContent = customers.length;
       document.getElementById('count-company-tab').textContent = compActive.length;
     }
 
-    // =========================================================================
-    // 4. REGULAR CUSTOMER DASHBOARD LOGIC
-    // =========================================================================
-    function openCustomerDashboard(cust) {
-      navigateTo('view-cust-dashboard');
-      document.getElementById('cd-id').textContent = cust.id;
-      document.getElementById('cd-name').textContent = cust.name;
-      document.getElementById('cd-reg').textContent = `Reg: ${cust.regNo} • ${cust.plan}`;
-
-      const isDel = cust.todayStatus === 'Delivered';
-      document.getElementById('cd-today-time').textContent = isDel ? `Delivered at ${cust.deliveredTime}` : 'Preparing in kitchen';
-      const badge = document.getElementById('cd-today-badge');
-      badge.textContent = isDel ? 'DELIVERED ✓' : 'PENDING';
-      badge.className = isDel
-        ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800'
-        : 'px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-800';
-
-      document.getElementById('cd-menu-title').textContent = menuData.activeTitle;
-      document.getElementById('cd-menu-items').innerHTML = menuData.activeItems.map(i => `<li>• ${i}</li>`).join('');
-
-      const gross = cust.monthCount * cust.rate;
-      const paid = cust.paidAmount || 0;
-      document.getElementById('cd-rate').textContent = `₹${cust.rate} / tiffin`;
-      document.getElementById('cd-count').textContent = `${cust.monthCount} Tiffins`;
-      document.getElementById('cd-gross').textContent = `₹${gross}`;
-      document.getElementById('cd-paid').textContent = `- ₹${paid}`;
-      document.getElementById('cd-baki').textContent = `₹${Math.max(0, gross - paid)}`;
-
-      const jList = document.getElementById('cd-jama-list');
-      jList.innerHTML = (cust.paymentHistory || []).length
-        ? cust.paymentHistory.map(h => `
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-xs">
-              <span class="font-bold text-emerald-700">+ ₹${h.amount} Jama</span>
-              <span class="text-slate-500">${h.date} • ${h.note}</span>
-            </div>`).join('')
-        : `<p class="text-xs text-slate-400">Abhi tak koi partial payment entry nahi hai.</p>`;
-    }
+    window.addEventListener('storage', () => {
+      loadAll();
+      const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (sess?.role === 'vendor') renderVendorAll();
+      if (sess?.role === 'customer') {
+        const c = customers.find(x => x.id === sess.id);
+        if (c) openCustomerDashboard(c);
+      }
+    });
 
     // Initialize
     loadAll();
