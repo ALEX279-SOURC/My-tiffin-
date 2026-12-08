@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TiffinMate — Vendor Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            }
+          },
+          animation: {
+            'float-slow': 'floatSlow 3s ease-in-out infinite',
+            'fade-up': 'fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .card-3d {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      box-shadow:
+        0 18px 36px -12px rgba(15, 23, 42, 0.14),
+        0 6px 0 #cbd5e1,
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: perspective(1000px) rotateX(1deg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-3d-dark {
+      box-shadow: 0 4px 0 #020617, 0 10px 20px -6px rgba(15, 23, 42, 0.35);
+      transition: all 0.15s ease;
+    }
+    .btn-3d-dark:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #020617, 0 4px 10px -4px rgba(15, 23, 42, 0.3);
+    }
+    .btn-3d-light {
+      box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px -6px rgba(15, 23, 42, 0.08);
+      transition: all 0.15s ease;
+    }
+    .btn-3d-light:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 0.95rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start bg-slate-100 text-slate-900 selection:bg-slate-900 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: VENDOR WELCOME SCREEN                                         -->
+  <!-- ===================================================================== -->
+  <section id="view-welcome" class="w-full max-w-md min-h-screen flex flex-col justify-between px-6 py-8 bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
+    <div class="flex items-center justify-between">
+      <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Vendor Edition</span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Kitchen Active</span>
+      </span>
+    </div>
+
+    <div class="flex flex-col items-center text-center my-auto py-8 animate-fade-up">
+      <div class="relative mb-6">
+        <div class="w-24 h-24 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md animate-float-slow">
+          <svg class="w-11 h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <rect x="5" y="6" width="14" height="5" rx="1.5" />
+            <rect x="5" y="11" width="14" height="5" rx="1.5" />
+            <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+            <path d="M3 9v8" />
+            <path d="M21 9v8" />
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">TiffinMate</h1>
+      <p class="text-sm text-slate-500 mt-1.5 max-w-[260px]">Unique ID System for Company Workers &amp; Regular Customers</p>
+
+      <button onclick="navigateTo('view-login')" class="btn-3d-dark mt-9 w-full max-w-[240px] py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2">
+        <span>Vendor Login</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+
+      <button onclick="quickEnterDemo()" class="btn-3d-light mt-3.5 w-full max-w-[240px] py-3 px-6 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs tracking-wide">
+        Quick Open Dashboard (Demo)
+      </button>
+    </div>
+
+    <div class="pt-4 border-t border-slate-100 text-center">
+      <p class="text-[11px] font-medium text-slate-400">Zero-Phone &amp; ID-Based Tiffin Management</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: VENDOR ID + PIN LOGIN (No Phone / No Email Required)          -->
+  <!-- ===================================================================== -->
+  <section id="view-login" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80">
+    <div class="flex items-center justify-between">
+      <button onclick="navigateTo('view-welcome')" class="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-colors flex items-center gap-1 text-xs font-semibold">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back</span>
+      </button>
+      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">ID + PIN Access</span>
+    </div>
+
+    <div class="my-auto py-4 animate-fade-up">
+      <div class="card-3d rounded-3xl p-6">
+        <div class="flex flex-col items-center mb-6">
+          <div class="w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md mb-3">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <rect x="5" y="6" width="14" height="5" rx="1.5" />
+              <rect x="5" y="11" width="14" height="5" rx="1.5" />
+              <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">TiffinMate</h2>
+          <p class="text-xs text-slate-500 mt-0.5 text-center">Login with Unique ID &amp; 4-digit PIN<br/>(No mobile number or email needed)</p>
+        </div>
+
+        <form onsubmit="handleVendorLogin(event)" class="space-y-4">
+          <div>
+            <label for="vendor-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Vendor ID</label>
+            <input id="vendor-id" type="text" value="V01" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-sm font-bold uppercase tracking-wider text-slate-900" />
+          </div>
+
+          <div>
+            <label for="vendor-pin" class="block text-xs font-semibold text-slate-700 mb-1.5">4-Digit PIN</label>
+            <input id="vendor-pin" type="password" inputmode="numeric" maxlength="4" value="0000" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-slate-900 focus:outline-none text-base font-extrabold tracking-[0.45em] text-center text-slate-900" />
+          </div>
+
+          <p id="vendor-login-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200/80 rounded-xl px-3.5 py-2.5"></p>
+
+          <button type="submit" class="btn-3d-dark w-full mt-2 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm tracking-wide">
+            Open Vendor Hub
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <p class="text-[11px] text-slate-400">Default Vendor ID: V01 • PIN: 0000</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: VENDOR MAIN DASHBOARD                                         -->
+  <!-- ===================================================================== -->
+  <section id="view-dashboard" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white relative overflow-hidden sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-sm">
+    
+    <!-- Top Header -->
+    <header class="px-5 pt-5 pb-3.5 flex items-center justify-between border-b border-slate-100 bg-white sticky top-0 z-20">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <rect x="5" y="6" width="14" height="5" rx="1.5" />
+            <rect x="5" y="11" width="14" height="5" rx="1.5" />
+            <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">TiffinMate</h1>
+          <p id="header-date" class="text-[11px] font-medium text-slate-400 mt-1"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Counter QR Button -->
+        <button onclick="openModal('modal-counter-qr')" class="px-2.5 py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold flex items-center gap-1.5 hover:bg-slate-800 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h6v6H3V4zm12 0h6v6h-6V4zM3 14h6v6H3v-6zm12 2h2v2h-2v-2zm4-2h2v6h-6v-2h4v-4z" />
+          </svg>
+          <span>Counter QR</span>
+        </button>
+
+        <!-- Menu Drawer Button -->
+        <button onclick="toggleDrawer(true)" aria-label="Open Menu" class="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Area -->
+    <main class="flex-1 px-5 py-4 overflow-y-auto space-y-4 pb-24">
+      
+      <!-- Combined Kitchen Summary Card -->
+      <div class="rounded-2xl border border-slate-200/90 bg-slate-50/80 p-3.5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Today's Kitchen Load</span>
+          <span id="kitchen-total-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-900 text-white">0 Tiffins</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-[10px] font-semibold text-slate-400 block">Company</span>
+            <span id="stat-company-count" class="text-base font-extrabold text-slate-900">0</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-[10px] font-semibold text-slate-400 block">Regular</span>
+            <span id="stat-regular-count" class="text-base font-extrabold text-slate-900">0</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-[10px] font-semibold text-emerald-600 block">Delivered</span>
+            <span id="stat-delivered-count" class="text-base font-extrabold text-emerald-700">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Live Today's Menu Strip -->
+      <div class="rounded-2xl border border-slate-200/80 bg-white px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="active-menu-title" class="text-[11px] font-extrabold text-slate-900">Gujarati Regular Thali</span>
+          </div>
+          <p id="active-menu-summary" class="text-[11px] text-slate-500 truncate mt-0.5">4 Phulka Roti, Dal Tadka, Jeera Rice, Aloo Matar, Chaas</p>
+        </div>
+        <button onclick="openMenuModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold shrink-0">
+          Menu
+        </button>
+      </div>
+
+      <!-- Mode Switcher: Company Orders vs Regular Customers -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/70">
+        <button id="tab-company" onclick="switchPortalSection('company')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-xs transition-all flex items-center justify-center gap-1.5">
+          <span>Company Orders</span>
+          <span id="badge-company-tab" class="px-1.5 py-0.2 rounded-md text-[10px] bg-slate-900 text-white">0</span>
+        </button>
+        <button id="tab-regular" onclick="switchPortalSection('regular')" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5">
+          <span>Regular Customers</span>
+          <span id="badge-regular-tab" class="px-1.5 py-0.2 rounded-md text-[10px] bg-slate-200 text-slate-700">0</span>
+        </button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION A: COMPANY ORDERS (Synced with Worker Portal)             -->
+      <!-- ================================================================= -->
+      <div id="section-company" class="space-y-3">
+        <!-- Late Order Requests Alert Box -->
+        <div id="late-requests-container" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Late Order Requests</span>
+          </div>
+          <div id="late-requests-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Search & Dept Filter -->
+        <div class="flex gap-2">
+          <input id="company-search" type="text" oninput="renderCompanyOrders()" placeholder="Search worker name or ID..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-medium" />
+          <select id="company-dept-filter" onchange="renderCompanyOrders()" class="px-3 py-2.5 pr-7 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 focus:outline-none">
+            <option value="ALL">All Dept</option>
+            <option value="Tecno">Tecno</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+          </select>
+        </div>
+
+        <!-- Status Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="setCompanyStatusFilter('ALL', this)" class="comp-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap">
+            Active Orders
+          </button>
+          <button onclick="setCompanyStatusFilter('Ordered', this)" class="comp-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">
+            To Pack / Pickup
+          </button>
+          <button onclick="setCompanyStatusFilter('Taken', this)" class="comp-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">
+            Delivered / Taken
+          </button>
+        </div>
+
+        <!-- Company Orders List -->
+        <div id="company-orders-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION B: REGULAR CUSTOMERS (Unique ID + Phone / No-Phone Mode)  -->
+      <!-- ================================================================= -->
+      <div id="section-regular" class="hidden space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <input id="regular-search" type="text" oninput="renderRegularCustomers()" placeholder="Search ID (TM-101), name, flat..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-medium" />
+          <button onclick="openAddCustomerModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold whitespace-nowrap shrink-0">
+            + Customer
+          </button>
+        </div>
+
+        <!-- Regular Filter Pills -->
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button onclick="setRegularFilter('ALL', this)" class="reg-pill px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap">
+              All
+            </button>
+            <button onclick="setRegularFilter('Pending', this)" class="reg-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">
+              Pending
+            </button>
+            <button onclick="setRegularFilter('Delivered', this)" class="reg-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">
+              Delivered
+            </button>
+            <button onclick="setRegularFilter('NO_PHONE', this)" class="reg-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">
+              No-Phone ID
+            </button>
+          </div>
+
+          <button onclick="resetAllRegularToday()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-900 underline shrink-0 ml-1">
+            New Day
+          </button>
+        </div>
+
+        <!-- Regular Customers List -->
+        <div id="regular-customers-list" class="space-y-2.5"></div>
+      </div>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE-OVER DRAWER (Kitchen Tally & Billing Summary)                 -->
+    <!-- =================================================================== -->
+    <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30"></div>
+    <aside id="vendor-drawer" class="fixed top-0 right-0 h-full w-[86%] max-w-[350px] bg-white z-40 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-slate-200">
+      <div class="p-5 flex-1 overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <span class="text-sm font-extrabold text-slate-900">Vendor Tools</span>
+          <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Kitchen Prep Breakdown -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Prep Breakdown (Today)</h3>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-600">Tecno Dept</span>
+            <span id="prep-tecno" class="font-bold text-slate-900">0</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-600">S1 Dept</span>
+            <span id="prep-s1" class="font-bold text-slate-900">0</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-600">S2 Dept</span>
+            <span id="prep-s2" class="font-bold text-slate-900">0</span>
+          </div>
+          <div class="flex justify-between text-xs pt-2 border-t border-slate-200/80">
+            <span class="text-slate-600">Outside Regular Customers</span>
+            <span id="prep-regular" class="font-bold text-slate-900">0</span>
+          </div>
+          <div class="flex justify-between text-xs pt-2 border-t border-slate-200 font-extrabold text-slate-900">
+            <span>Total Roti Count (x4/tiffin)</span>
+            <span id="prep-rotis">0 Rotis</span>
+          </div>
+        </div>
+
+        <!-- Monthly Regular Customer Hisab Summary -->
+        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Regular Customers Ledger</h3>
+          <div class="flex justify-between text-xs">
+            <span class="text-emerald-900/80">Total Clients (Phone / Offline)</span>
+            <span id="bill-clients-count" class="font-bold text-emerald-950">0</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-emerald-900/80">Total Billed (Month)</span>
+            <span id="bill-total-gross" class="font-bold text-emerald-950">₹0</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-emerald-900/80">Advance / Partial Received</span>
+            <span id="bill-total-paid" class="font-bold text-emerald-700">- ₹0</span>
+          </div>
+          <div class="flex justify-between text-xs pt-1.5 border-t border-emerald-200/70">
+            <span class="font-bold text-emerald-900">Net Balance Due</span>
+            <span id="bill-total-due" class="font-extrabold text-slate-950">₹0</span>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="space-y-2">
+          <button onclick="toggleDrawer(false); openMenuModal();" class="w-full py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold">
+            Edit Today's Menu &amp; Presets
+          </button>
+          <button onclick="syncFromStorage(); toggleDrawer(false); showToast('Synced latest worker orders!');" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            Refresh Worker Portal Sync
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100">
+        <button onclick="logoutVendor()" class="w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition-colors">
+          Logout Vendor
+        </button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: COUNTER QR CODE (DOWNLOADABLE PRINT POSTER + OTP HANDOVER)   -->
+  <!-- ===================================================================== -->
+  <div id="modal-counter-qr" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl border border-slate-100 animate-fade-up">
+      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase">
+        Vendor Counter QR
+      </span>
+      <h3 class="text-base font-extrabold text-slate-900 mt-2">Worker Scan Code</h3>
+      <p class="text-[11px] text-slate-500 mt-0.5">Print karke counter par lagayein — bar-bar phone nikalne ki zarurat nahi</p>
+
+      <!-- Crisp SVG Counter QR -->
+      <div id="counter-qr-box" class="w-40 h-40 mx-auto my-3.5 p-2.5 rounded-2xl bg-white border-2 border-slate-900 flex items-center justify-center shadow-xs">
+        <svg id="counter-qr-svg" class="w-full h-full text-slate-900" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#ffffff"/>
+          <g fill="#0f172a">
+            <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+            <rect x="13" y="13" width="12" height="12" rx="1"/>
+            <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+            <rect x="75" y="13" width="12" height="12" rx="1"/>
+            <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+            <rect x="13" y="75" width="12" height="12" rx="1"/>
+            <rect x="42" y="8" width="6" height="6"/><rect x="52" y="14" width="6" height="12"/>
+            <rect x="40" y="38" width="20" height="20" rx="3"/>
+            <rect x="10" y="44" width="12" height="6"/><rect x="26" y="48" width="8" height="10"/>
+            <rect x="68" y="44" width="10" height="6"/><rect x="84" y="48" width="10" height="12"/>
+            <rect x="44" y="68" width="8" height="12"/><rect x="58" y="74" width="12" height="8"/>
+            <rect x="76" y="68" width="18" height="6"/><rect x="76" y="82" width="10" height="12"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Download Printable QR Poster Button -->
+      <button type="button" onclick="downloadCounterQrPoster()" class="btn-3d-dark w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+        </svg>
+        <span>Download Counter QR Poster (PNG)</span>
+      </button>
+
+      <!-- Manual OTP Verification Input -->
+      <form onsubmit="verifyWorkerByOtp(event)" class="mt-3.5 pt-3 border-t border-slate-100 space-y-2 text-left">
+        <label class="block text-[11px] font-bold text-slate-700">Or Enter Worker Pickup OTP:</label>
+        <div class="flex gap-2">
+          <input id="manual-otp-input" type="tel" inputmode="numeric" maxlength="4" placeholder="4-digit OTP" required
+            class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold tracking-widest text-center focus:outline-none focus:border-slate-900" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">
+            Verify
+          </button>
+        </div>
+      </form>
+
+      <button onclick="closeModal('modal-counter-qr')" class="w-full mt-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD REGULAR CUSTOMER (AUTO UNIQUE ID + NO-PHONE SUPPORT)     -->
+  <!-- ===================================================================== -->
+  <div id="modal-add-customer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-slate-100 animate-fade-up max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">New Customer</span>
+        <span id="preview-new-cust-id" class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold">ID: TM-104</span>
+      </div>
+      <h3 class="text-base font-extrabold text-slate-900 mt-1">Assign Unique Customer ID</h3>
+      <p class="text-[11px] text-slate-500 mt-0.5">Har customer ki apni ID &amp; PIN hogi — bina phone wale bhi manage honge</p>
+
+      <form onsubmit="handleAddRegularCustomer(event)" class="mt-3.5 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Customer Full Name</label>
+          <input id="cust-name" type="text" placeholder="e.g. Rameshbhai Joshi" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-semibold" />
+        </div>
+
+        <!-- No-Phone / Offline Customer Checkbox -->
+        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 cursor-pointer">
+          <input id="cust-no-phone" type="checkbox" onchange="toggleCustomerPhoneField()" class="w-4 h-4 rounded accent-slate-900" />
+          <div class="text-left">
+            <span class="block text-[11px] font-extrabold text-slate-900">Customer phone use nahi karta (Offline)</span>
+            <span class="block text-[10px] text-slate-500">Bina mobile number ke sirf Unique ID se chalega</span>
+          </div>
+        </label>
+
+        <div id="cust-phone-wrapper">
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Mobile Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+          <input id="cust-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210 (optional)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-semibold" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Delivery Address / Room</label>
+          <input id="cust-address" type="text" placeholder="e.g. Room 4, Shanti Niwas" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tiffin Type</label>
+            <select id="cust-plan" class="w-full px-3 py-2.5 pr-7 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none">
+              <option value="Full Tiffin">Full Tiffin</option>
+              <option value="Mini Tiffin">Mini Tiffin</option>
+              <option value="Roti-Sabzi">Roti-Sabzi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Per Tiffin (₹)</label>
+            <input id="cust-rate" type="number" value="70" min="10" required
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-3d-dark w-full mt-2 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
+          Generate ID &amp; Save Customer
+        </button>
+      </form>
+
+      <button onclick="closeModal('modal-add-customer')" class="w-full mt-2.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CUSTOMER UNIQUE ID CARD, PARTIAL PAYMENT & HISAB LEDGER      -->
+  <!-- ===================================================================== -->
+  <div id="modal-customer-hisab" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl border border-slate-100 animate-fade-up max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span id="hisab-unique-id" class="px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold">TM-101</span>
+            <span id="hisab-pin-badge" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">PIN: 1234</span>
+          </div>
+          <h3 id="hisab-name" class="text-base font-extrabold text-slate-900 mt-1">Customer Name</h3>
+          <p id="hisab-meta" class="text-[11px] text-slate-500">Address • ₹70/tiffin</p>
+        </div>
+        <button onclick="deleteRegularCustomer()" class="text-[11px] font-bold text-rose-600 hover:underline">
+          Delete
+        </button>
+      </div>
+
+      <!-- Download Offline Customer ID Card (Helpful for No-Phone Customers) -->
+      <button type="button" onclick="downloadCustomerIdCard()" class="w-full mt-3 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+        </svg>
+        <span>Download Customer ID Card (PNG)</span>
+      </button>
+
+      <!-- Complete Breakdown: Gross Bill - Paid Advance = Net Balance Due -->
+      <div class="my-3 p-3.5 rounded-2xl bg-slate-900 text-white space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-400">Tiffins Taken (<span id="hisab-rate">₹70</span>/ea)</span>
+          <span id="hisab-count" class="font-bold text-white">0 Tiffins</span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-400">Total Bill Amount</span>
+          <span id="hisab-gross" class="font-bold text-slate-200">₹0</span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="text-emerald-400">Paid / Jama (Partial)</span>
+          <span id="hisab-paid" class="font-bold text-emerald-400">- ₹0</span>
+        </div>
+        <div class="flex justify-between text-sm pt-2 border-t border-slate-700 font-extrabold">
+          <span>Balance Due (Baki)</span>
+          <span id="hisab-balance" class="text-amber-400">₹0</span>
+        </div>
+      </div>
+
+      <!-- Adjust Tiffin Count -->
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button onclick="adjustHisabCount(-1)" class="py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50">
+          -1 Tiffin
+        </button>
+        <button onclick="adjustHisabCount(1)" class="py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50">
+          +1 Tiffin
+        </button>
+      </div>
+
+      <!-- Record Partial / Beech Mein Payment -->
+      <form onsubmit="recordPartialPayment(event)" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2">
+        <label class="block text-[11px] font-extrabold text-slate-800">Record Partial / Advance Payment (₹)</label>
+        <div class="flex gap-1.5">
+          <input id="partial-pay-amount" type="number" min="1" placeholder="e.g. 500" required
+            class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-slate-900 focus:outline-none focus:border-slate-900" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+            + Jama
+          </button>
+        </div>
+        <input id="partial-pay-note" type="text" placeholder="Note (optional: Cash / UPI)"
+          class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] text-slate-700 focus:outline-none" />
+      </form>
+
+      <!-- Recent Partial Payment History Log -->
+      <div class="mt-3">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Payment History (Jama Log)</p>
+        <div id="hisab-payment-log" class="space-y-1.5 max-h-24 overflow-y-auto"></div>
+      </div>
+
+      <!-- Full Settle & Close -->
+      <button onclick="markFullMonthSettled()" class="w-full mt-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+        Full Clear &amp; Start New Month ✓
+      </button>
+
+      <button onclick="closeModal('modal-customer-hisab')" class="w-full mt-2 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: SAVED MENU PRESETS & TODAY'S MENU EDITOR                     -->
+  <!-- ===================================================================== -->
+  <div id="modal-menu-editor" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl border border-slate-100 animate-fade-up max-h-[90vh] overflow-y-auto">
+      <h3 class="text-base font-extrabold text-slate-900 text-center">Today's Menu Manager</h3>
+      <p class="text-[11px] text-slate-500 text-center mt-0.5">Saved menu pehle se set rehta hai — zarurat ho tabhi edit karein</p>
+
+      <div class="mt-3.5">
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Saved Menu Presets (Tap to Load)</label>
+        <div id="menu-presets-list" class="grid grid-cols-2 gap-1.5"></div>
+      </div>
+
+      <form onsubmit="saveActiveMenu(event)" class="mt-3.5 pt-3 border-t border-slate-100 space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Menu Title</label>
+          <input id="edit-menu-title" type="text" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-bold text-slate-900" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Items (Comma separated — edit only if changed)</label>
+          <textarea id="edit-menu-items" rows="3" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-900 focus:outline-none text-xs font-medium text-slate-800"></textarea>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="saveCurrentAsNewPreset()" class="flex-1 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-[11px] font-bold">
+            + Save Preset
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold">
+            Update &amp; Sync ✓
+          </button>
+        </div>
+      </form>
+
+      <button onclick="closeModal('modal-menu-editor')" class="w-full mt-2.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    const VENDOR_SYNC_KEY = 'tecno_gear_tiffin_orders'; // Shared with Worker Portal
+    const REGULAR_CUSTOMERS_KEY = 'tiffinmate_regular_customers_v3'; // Shared for TM-xxx ID+PIN Login
+    const VENDOR_MENU_KEY = 'tiffinmate_active_menu_v1';
+    const VENDOR_SESSION_KEY = 'tiffinmate_vendor_logged_in';
+
+    function getTodayStr() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function getCurrentTimeStr() {
+      return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
+    function formatShortDate() {
+      return new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+    }
+
+    function formatReadableDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    const TODAY = getTodayStr();
+
+    // 1. DEFAULT SAVED MENU PRESETS
+    const DEFAULT_MENU_STATE = {
+      activeTitle: 'Gujarati Regular Thali',
+      activeItems: ['4 Phulka Roti', 'Dal Tadka', 'Jeera Rice', 'Aloo Matar Sabzi', 'Masala Chaas', 'Salad & Pickle'],
+      presets: [
+        {
+          title: 'Gujarati Regular Thali',
+          items: ['4 Phulka Roti', 'Dal Tadka', 'Jeera Rice', 'Aloo Matar Sabzi', 'Masala Chaas', 'Salad & Pickle']
+        },
+        {
+          title: 'Punjabi Special',
+          items: ['4 Butter Roti', 'Paneer Masala', 'Jeera Rice', 'Dal Fry', 'Roasted Papad', 'Buttermilk']
+        },
+        {
+          title: 'Kathiyawadi Meal',
+          items: ['3 Bajra/Wheat Rotla', 'Sev Tameta', 'Ringan Bharta', 'Vaghareli Khichdi', 'Kadhi', 'Jaggery & Chaas']
+        },
+        {
+          title: 'Light Dinner Box',
+          items: ['4 Soft Roti', 'Mix Veg Sabzi', 'Moong Dal Khichdi', 'Curd / Chaas', 'Pickle']
+        }
+      ]
+    };
+
+    // 2. DEFAULT REGULAR CUSTOMERS (Each has Unique ID TM-101, PIN, & Optional Phone)
+    const DEFAULT_REGULAR_CUSTOMERS = [
+      {
+        id: 'TM-101',
+        pin: '1122',
+        name: 'Rohan Sharma',
+        hasPhone: true,
+        phone: '9825112233',
+        address: 'Flat 402, Royal Residency',
+        plan: 'Full Tiffin',
+        rate: 70,
+        todayStatus: 'Delivered',
+        deliveredTime: '12:15 PM',
+        monthCount: 20,
+        paidAmount: 1000,
+        paymentHistory: [
+          { date: '01 Dec', amount: 500, note: 'UPI Advance' },
+          { date: '05 Dec', amount: 500, note: 'Cash Jama' }
+        ],
+        activeToday: true
+      },
+      {
+        id: 'TM-102',
+        pin: '3344',
+        name: 'Rameshbhai Joshi',
+        hasPhone: false, // Example of customer who does NOT use a phone
+        phone: '',
+        address: 'Room 4, Shanti Niwas',
+        plan: 'Full Tiffin',
+        rate: 70,
+        todayStatus: 'Pending',
+        deliveredTime: '',
+        monthCount: 15,
+        paidAmount: 500,
+        paymentHistory: [
+          { date: '03 Dec', amount: 500, note: 'Cash Jama' }
+        ],
+        activeToday: true
+      },
+      {
+        id: 'TM-103',
+        pin: '5566',
+        name: 'Priya Mehta',
+        hasPhone: true,
+        phone: '9723488990',
+        address: 'A-14, Greenwoods Society',
+        plan: 'Mini Tiffin',
+        rate: 55,
+        todayStatus: 'Pending',
+        deliveredTime: '',
+        monthCount: 18,
+        paidAmount: 0,
+        paymentHistory: [],
+        activeToday: true
+      }
+    ];
+
+    const FALLBACK_COMPANY_RECORDS = [
+      {
+        date: TODAY,
+        workerId: 'S00324',
+        workerName: 'Amit Solanki',
+        dept: 'S1',
+        mode: 'Room / Counter Pickup',
+        status: 'Ordered',
+        pickupOtp: '4455',
+        groupIds: ['S00324'],
+        timestamp: 'Ordered 10:10 AM'
+      },
+      {
+        date: TODAY,
+        workerId: 'S00325',
+        workerName: 'Vikas Parmar',
+        dept: 'S2',
+        mode: 'Room / Counter Pickup',
+        status: 'Ordered',
+        pickupOtp: '7788',
+        groupIds: ['S00325'],
+        timestamp: 'Ordered 10:15 AM'
+      },
+      {
+        date: TODAY,
+        workerId: 'S00323',
+        workerName: 'Rajesh Patel',
+        dept: 'Tecno',
+        mode: 'Company Delivery',
+        status: 'Taken',
+        pickupOtp: '1290',
+        groupIds: ['S00323'],
+        timestamp: 'Taken 12:25 PM'
+      }
+    ];
+
+    let companyRecords = [];
+    let regularCustomers = [];
+    let menuState = JSON.parse(JSON.stringify(DEFAULT_MENU_STATE));
+    let currentSection = 'company';
+    let companyStatusFilter = 'ALL';
+    let regularStatusFilter = 'ALL';
+    let selectedHisabCustomerId = null;
+
+    function loadAllData() {
+      try {
+        const rawCompany = localStorage.getItem(VENDOR_SYNC_KEY);
+        if (rawCompany) {
+          companyRecords = JSON.parse(rawCompany);
+        } else {
+          companyRecords = [...FALLBACK_COMPANY_RECORDS];
+          localStorage.setItem(VENDOR_SYNC_KEY, JSON.stringify(companyRecords));
+        }
+      } catch (e) {
+        companyRecords = [...FALLBACK_COMPANY_RECORDS];
+      }
+
+      try {
+        const rawReg = localStorage.getItem(REGULAR_CUSTOMERS_KEY);
+        if (rawReg) {
+          regularCustomers = JSON.parse(rawReg).map((c, i) => ({
+            pin: String(1000 + i * 111),
+            hasPhone: Boolean(c.phone),
+            paidAmount: 0,
+            paymentHistory: [],
+            ...c
+          }));
+        } else {
+          regularCustomers = [...DEFAULT_REGULAR_CUSTOMERS];
+          localStorage.setItem(REGULAR_CUSTOMERS_KEY, JSON.stringify(regularCustomers));
+        }
+      } catch (e) {
+        regularCustomers = [...DEFAULT_REGULAR_CUSTOMERS];
+      }
+
+      try {
+        const rawMenu = localStorage.getItem(VENDOR_MENU_KEY);
+        if (rawMenu) {
+          menuState = JSON.parse(rawMenu);
+        } else {
+          localStorage.setItem(VENDOR_MENU_KEY, JSON.stringify(menuState));
+        }
+      } catch (e) {}
+    }
+
+    function saveCompanyRecords() {
+      localStorage.setItem(VENDOR_SYNC_KEY, JSON.stringify(companyRecords));
+      try {
+        const workerPortalRaw = localStorage.getItem('tecno_gear_worker_portal_v4');
+        if (workerPortalRaw) {
+          const parsed = JSON.parse(workerPortalRaw);
+          parsed.records = companyRecords;
+          localStorage.setItem('tecno_gear_worker_portal_v4', JSON.stringify(parsed));
+        }
+      } catch (e) {}
+    }
+
+    function saveRegularCustomers() {
+      localStorage.setItem(REGULAR_CUSTOMERS_KEY, JSON.stringify(regularCustomers));
+    }
+
+    function saveMenuState() {
+      localStorage.setItem(VENDOR_MENU_KEY, JSON.stringify(menuState));
+    }
+
+    function syncFromStorage() {
+      loadAllData();
+      renderDashboard();
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === VENDOR_SYNC_KEY || e.key === 'tecno_gear_worker_portal_v4') {
+        syncFromStorage();
+        showToast('Live update received from Worker Portal!');
+      }
+    });
+
+    function navigateTo(viewId) {
+      ['view-welcome', 'view-login', 'view-dashboard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      if (viewId === 'view-dashboard') syncFromStorage();
+    }
+
+    function handleVendorLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('vendor-id').value.trim().toUpperCase();
+      const pin = document.getElementById('vendor-pin').value.trim();
+      const err = document.getElementById('vendor-login-error');
+
+      if (id === 'V01' && pin === '0000') {
+        err.classList.add('hidden');
+        localStorage.setItem(VENDOR_SESSION_KEY, 'true');
+        navigateTo('view-dashboard');
+        showToast('Welcome to TiffinMate Vendor Hub');
+      } else {
+        err.textContent = 'Invalid Vendor ID or PIN. Use V01 and 0000.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function quickEnterDemo() {
+      localStorage.setItem(VENDOR_SESSION_KEY, 'true');
+      navigateTo('view-dashboard');
+    }
+
+    function logoutVendor() {
+      toggleDrawer(false);
+      localStorage.removeItem(VENDOR_SESSION_KEY);
+      navigateTo('view-welcome');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-msg').textContent = message;
+      dot.className = 'w-2 h-2 rounded-full ' + (type === 'warn' ? 'bg-amber-400' : 'bg-emerald-400');
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window._vToast);
+      window._vToast = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // FEATURE 1: GENERATE UNIQUE CUSTOMER ID (TM-101, TM-102...) & NO-PHONE UI
+    // =========================================================================
+    function getNextUniqueCustomerId() {
+      let maxNum = 100;
+      regularCustomers.forEach(c => {
+        const match = String(c.id).match(/TM-(\d+)/i);
+        if (match) {
+          const n = parseInt(match[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      return `TM-${maxNum + 1}`;
+    }
+
+    function openAddCustomerModal() {
+      document.getElementById('preview-new-cust-id').textContent = `ID: ${getNextUniqueCustomerId()}`;
+      document.getElementById('cust-no-phone').checked = false;
+      document.getElementById('cust-phone-wrapper').classList.remove('hidden');
+      document.getElementById('cust-name').value = '';
+      document.getElementById('cust-phone').value = '';
+      document.getElementById('cust-address').value = '';
+      openModal('modal-add-customer');
+    }
+
+    function toggleCustomerPhoneField() {
+      const noPhone = document.getElementById('cust-no-phone').checked;
+      const phoneWrapper = document.getElementById('cust-phone-wrapper');
+      if (noPhone) {
+        phoneWrapper.classList.add('hidden');
+        document.getElementById('cust-phone').value = '';
+      } else {
+        phoneWrapper.classList.remove('hidden');
+      }
+    }
+
+    // Download Printable Customer ID Card (PNG) — ideal for customers without phones
+    function downloadCustomerIdCard() {
+      const cust = regularCustomers.find(c => c.id === selectedHisabCustomerId);
+      if (!cust) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 700;
+      canvas.height = 420;
+      const ctx = canvas.getContext('2d');
+
+      // Card Surface
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Border
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(5, 5, 690, 410);
+
+      // Header Strip
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 700, 110);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 34px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('TiffinMate Member Card', 36, 68);
+
+      // Unique ID Pill on Right
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 32px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(cust.id, 660, 68);
+
+      // Customer Details
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 36px Inter, system-ui, sans-serif';
+      ctx.fillText(cust.name, 36, 175);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 22px Inter, system-ui, sans-serif';
+      ctx.fillText(`Address: ${cust.address}`, 36, 222);
+      ctx.fillText(`Plan: ${cust.plan} (₹${cust.rate}/tiffin)`, 36, 262);
+
+      // Footer Login PIN Box
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(36, 295, 628, 82);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 21px Inter, system-ui, sans-serif';
+      ctx.fillText(`Unique ID: ${cust.id}   |   Login PIN: ${cust.pin}`, 56, 344);
+
+      const link = document.createElement('a');
+      link.download = `TiffinMate-ID-${cust.id}-${cust.name.replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`Downloaded ID Card for ${cust.id} (${cust.name})`);
+    }
+
+    // =========================================================================
+    // FEATURE 2: DOWNLOADABLE PRINTABLE COUNTER QR POSTER (PNG)
+    // =========================================================================
+    function downloadCounterQrPoster() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 960;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, 210);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 48px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('TiffinMate', 360, 95);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 22px Inter, system-ui, sans-serif';
+      ctx.fillText('OFFICIAL COUNTER PICKUP QR • VENDOR V01', 360, 145);
+
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(150, 270, 420, 420);
+
+      const svgEl = document.getElementById('counter-qr-svg');
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = function () {
+        ctx.drawImage(img, 180, 300, 360, 360);
+        URL.revokeObjectURL(url);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 30px Inter, system-ui, sans-serif';
+        ctx.fillText('Scan QR to Receive Tiffin', 360, 765);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 21px Inter, system-ui, sans-serif';
+        ctx.fillText('Open My Tiffin App → Tap "Scan & Receive"', 360, 810);
+        ctx.fillText('Point phone camera at this QR code', 360, 845);
+
+        const link = document.createElement('a');
+        link.download = 'TiffinMate-Counter-QR-Poster.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Counter QR Poster downloaded! Print & stick at counter.');
+      };
+      img.src = url;
+    }
+
+    // =========================================================================
+    // FEATURE 3: SAVED MENU PRESETS & TODAY'S MENU MANAGER
+    // =========================================================================
+    function openMenuModal() {
+      document.getElementById('edit-menu-title').value = menuState.activeTitle;
+      document.getElementById('edit-menu-items').value = menuState.activeItems.join(', ');
+      renderMenuPresets();
+      openModal('modal-menu-editor');
+    }
+
+    function renderMenuPresets() {
+      const container = document.getElementById('menu-presets-list');
+      container.innerHTML = menuState.presets.map((preset, idx) => {
+        const isActive = preset.title === menuState.activeTitle;
+        return `
+          <button type="button" onclick="applyMenuPreset(${idx})"
+            class="p-2.5 rounded-xl border text-left transition-all ${isActive ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800'}">
+            <p class="text-[11px] font-extrabold truncate">${preset.title}</p>
+            <p class="text-[10px] ${isActive ? 'text-slate-300' : 'text-slate-500'} truncate mt-0.5">${preset.items.slice(0, 2).join(', ')}...</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function applyMenuPreset(idx) {
+      const preset = menuState.presets[idx];
+      if (!preset) return;
+      document.getElementById('edit-menu-title').value = preset.title;
+      document.getElementById('edit-menu-items').value = preset.items.join(', ');
+      menuState.activeTitle = preset.title;
+      menuState.activeItems = [...preset.items];
+      saveMenuState();
+      renderMenuPresets();
+      renderActiveMenuStrip();
+      showToast(`Loaded "${preset.title}"`);
+    }
+
+    function saveCurrentAsNewPreset() {
+      const title = document.getElementById('edit-menu-title').value.trim();
+      const rawItems = document.getElementById('edit-menu-items').value.trim();
+      if (!title || !rawItems) return;
+
+      const items = rawItems.split(',').map(i => i.trim()).filter(Boolean);
+      const existingIdx = menuState.presets.findIndex(p => p.title.toLowerCase() === title.toLowerCase());
+      if (existingIdx >= 0) {
+        menuState.presets[existingIdx].items = items;
+      } else {
+        menuState.presets.push({ title, items });
+      }
+      saveMenuState();
+      renderMenuPresets();
+      showToast(`Saved "${title}" to presets!`);
+    }
+
+    function saveActiveMenu(e) {
+      e.preventDefault();
+      const title = document.getElementById('edit-menu-title').value.trim();
+      const items = document.getElementById('edit-menu-items').value
+        .split(',')
+        .map(i => i.trim())
+        .filter(Boolean);
+
+      menuState.activeTitle = title;
+      menuState.activeItems = items;
+      saveMenuState();
+      renderActiveMenuStrip();
+      closeModal('modal-menu-editor');
+      showToast('Today’s Menu updated & synced!');
+    }
+
+    function renderActiveMenuStrip() {
+      document.getElementById('active-menu-title').textContent = menuState.activeTitle;
+      document.getElementById('active-menu-summary').textContent = menuState.activeItems.join(', ');
+    }
+
+    // =========================================================================
+    // FEATURE 4: PARTIAL / ADVANCE PAYMENT LEDGER & UNIQUE ID HISAB
+    // =========================================================================
+    function openCustomerHisab(custId) {
+      const cust = regularCustomers.find(c => c.id === custId);
+      if (!cust) return;
+      selectedHisabCustomerId = custId;
+
+      const grossAmount = cust.monthCount * cust.rate;
+      const paidAmount = cust.paidAmount || 0;
+      const balanceDue = grossAmount - paidAmount;
+
+      document.getElementById('hisab-unique-id').textContent = cust.id;
+      document.getElementById('hisab-pin-badge').textContent = `PIN: ${cust.pin}`;
+      document.getElementById('hisab-name').textContent = cust.name;
+      document.getElementById('hisab-meta').textContent = `${cust.address} • ${cust.plan}${cust.hasPhone ? '' : ' • No-Phone Offline'}`;
+      document.getElementById('hisab-rate').textContent = `₹${cust.rate}`;
+      document.getElementById('hisab-count').textContent = `${cust.monthCount} Tiffins`;
+      document.getElementById('hisab-gross').textContent = `₹${grossAmount}`;
+      document.getElementById('hisab-paid').textContent = `- ₹${paidAmount}`;
+
+      const balEl = document.getElementById('hisab-balance');
+      if (balanceDue < 0) {
+        balEl.textContent = `₹${Math.abs(balanceDue)} Advance`;
+        balEl.className = 'text-emerald-400';
+      } else {
+        balEl.textContent = `₹${balanceDue}`;
+        balEl.className = 'text-amber-400';
+      }
+
+      const logEl = document.getElementById('hisab-payment-log');
+      const history = cust.paymentHistory || [];
+      if (history.length === 0) {
+        logEl.innerHTML = `<p class="text-[11px] text-slate-400 italic">Abhi tak koi jama/advance entry nahi hai.</p>`;
+      } else {
+        logEl.innerHTML = history.map((entry, idx) => `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px]">
+            <div>
+              <span class="font-bold text-emerald-700">+ ₹${entry.amount}</span>
+              <span class="text-slate-500 ml-1">(${entry.date}${entry.note ? ' • ' + entry.note : ''})</span>
+            </div>
+            <button type="button" onclick="removePaymentEntry(${idx})" class="text-[10px] text-rose-500 font-bold hover:underline">Undo</button>
+          </div>
+        `).join('');
+      }
+
+      openModal('modal-customer-hisab');
+    }
+
+    function recordPartialPayment(e) {
+      e.preventDefault();
+      const cust = regularCustomers.find(c => c.id === selectedHisabCustomerId);
+      if (!cust) return;
+
+      const amt = Number(document.getElementById('partial-pay-amount').value);
+      const note = document.getElementById('partial-pay-note').value.trim();
+      if (!amt || amt <= 0) return;
+
+      cust.paidAmount = (cust.paidAmount || 0) + amt;
+      if (!cust.paymentHistory) cust.paymentHistory = [];
+      cust.paymentHistory.unshift({
+        date: formatShortDate(),
+        amount: amt,
+        note: note || 'Partial Jama'
+      });
+
+      saveRegularCustomers();
+      document.getElementById('partial-pay-amount').value = '';
+      document.getElementById('partial-pay-note').value = '';
+      openCustomerHisab(cust.id);
+      renderDashboard();
+      showToast(`₹${amt} Jama recorded for ${cust.id}!`);
+    }
+
+    function removePaymentEntry(idx) {
+      const cust = regularCustomers.find(c => c.id === selectedHisabCustomerId);
+      if (!cust || !cust.paymentHistory || !cust.paymentHistory[idx]) return;
+
+      const removedAmt = cust.paymentHistory[idx].amount;
+      cust.paidAmount = Math.max(0, (cust.paidAmount || 0) - removedAmt);
+      cust.paymentHistory.splice(idx, 1);
+
+      saveRegularCustomers();
+      openCustomerHisab(cust.id);
+      renderDashboard();
+      showToast(`Removed ₹${removedAmt} entry`, 'warn');
+    }
+
+    function adjustHisabCount(delta) {
+      const cust = regularCustomers.find(c => c.id === selectedHisabCustomerId);
+      if (!cust) return;
+      cust.monthCount = Math.max(0, cust.monthCount + delta);
+      saveRegularCustomers();
+      openCustomerHisab(cust.id);
+      renderDashboard();
+    }
+
+    function markFullMonthSettled() {
+      const cust = regularCustomers.find(c => c.id === selectedHisabCustomerId);
+      if (!cust) return;
+      cust.monthCount = 0;
+      cust.paidAmount = 0;
+      cust.paymentHistory = [];
+      saveRegularCustomers();
+      closeModal('modal-customer-hisab');
+      renderDashboard();
+      showToast(`Full hisab cleared for ${cust.id} (${cust.name}) ✓`);
+    }
+
+    function deleteRegularCustomer() {
+      if (!selectedHisabCustomerId) return;
+      regularCustomers = regularCustomers.filter(c => c.id !== selectedHisabCustomerId);
+      saveRegularCustomers();
+      closeModal('modal-customer-hisab');
+      renderDashboard();
+      showToast('Customer removed', 'warn');
+    }
+
+    // =========================================================================
+    // RENDER DASHBOARD, COMPANY ORDERS & REGULAR CUSTOMERS
+    // =========================================================================
+    function switchPortalSection(section) {
+      currentSection = section;
+      const tabComp = document.getElementById('tab-company');
+      const tabReg = document.getElementById('tab-regular');
+      const secComp = document.getElementById('section-company');
+      const secReg = document.getElementById('section-regular');
+
+      if (section === 'company') {
+        tabComp.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-xs transition-all flex items-center justify-center gap-1.5';
+        tabReg.className = 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        secComp.classList.remove('hidden');
+        secReg.classList.add('hidden');
+      } else {
+        tabReg.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-xs transition-all flex items-center justify-center gap-1.5';
+        tabComp.className = 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        secReg.classList.remove('hidden');
+        secComp.classList.add('hidden');
+      }
+    }
+
+    function renderDashboard() {
+      document.getElementById('header-date').textContent = formatReadableDate(TODAY);
+      renderActiveMenuStrip();
+
+      const todayCompanyActive = companyRecords.filter(r => r.date === TODAY && (r.status === 'Ordered' || r.status === 'Taken'));
+      const todayCompanyDelivered = companyRecords.filter(r => r.date === TODAY && r.status === 'Taken');
+      const activeRegularToday = regularCustomers.filter(c => c.activeToday !== false);
+      const deliveredRegularToday = activeRegularToday.filter(c => c.todayStatus === 'Delivered');
+
+      const totalKitchenLoad = todayCompanyActive.length + activeRegularToday.length;
+      const totalDelivered = todayCompanyDelivered.length + deliveredRegularToday.length;
+
+      document.getElementById('kitchen-total-badge').textContent = `${totalKitchenLoad} Tiffins Total`;
+      document.getElementById('stat-company-count').textContent = todayCompanyActive.length;
+      document.getElementById('stat-regular-count').textContent = activeRegularToday.length;
+      document.getElementById('stat-delivered-count').textContent = totalDelivered;
+
+      document.getElementById('badge-company-tab').textContent = todayCompanyActive.length;
+      document.getElementById('badge-regular-tab').textContent = activeRegularToday.length;
+
+      renderLateRequests();
+      renderCompanyOrders();
+      renderRegularCustomers();
+      updateDrawerStats(todayCompanyActive, activeRegularToday);
+    }
+
+    function renderLateRequests() {
+      const lateList = companyRecords.filter(r => r.date === TODAY && r.status === 'Late Requested');
+      const container = document.getElementById('late-requests-container');
+      const listEl = document.getElementById('late-requests-list');
+
+      if (lateList.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      listEl.innerHTML = lateList.map(r => `
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">${r.workerName} <span class="text-[11px] font-semibold text-slate-500">(${r.workerId} • ${r.dept})</span></p>
+            <p class="text-[11px] text-amber-800 mt-0.5">${r.timestamp}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="respondLateRequest('${r.workerId}', false)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-rose-600 text-[11px] font-bold">
+              Reject
+            </button>
+            <button onclick="respondLateRequest('${r.workerId}', true)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold">
+              Accept
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function respondLateRequest(workerId, accepted) {
+      const rec = companyRecords.find(r => r.date === TODAY && r.workerId === workerId);
+      if (!rec) return;
+
+      if (accepted) {
+        const otp = String(Math.floor(1000 + Math.random() * 9000));
+        rec.status = 'Ordered';
+        rec.mode = 'Room / Counter Pickup';
+        rec.pickupOtp = otp;
+        rec.groupIds = [workerId];
+        rec.timestamp = `Vendor Accepted ${getCurrentTimeStr()}`;
+        showToast(`Accepted ${rec.workerName}'s late order!`);
+      } else {
+        rec.status = 'Not Taken';
+        rec.mode = '-';
+        rec.timestamp = `Late Req Declined ${getCurrentTimeStr()}`;
+        showToast(`Declined request for ${rec.workerName}`, 'warn');
+      }
+
+      saveCompanyRecords();
+      renderDashboard();
+    }
+
+    function setCompanyStatusFilter(status, btn) {
+      companyStatusFilter = status;
+      document.querySelectorAll('.comp-pill').forEach(p => {
+        p.className = 'comp-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap';
+      });
+      btn.className = 'comp-pill px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap';
+      renderCompanyOrders();
+    }
+
+    function renderCompanyOrders() {
+      const query = document.getElementById('company-search').value.trim().toLowerCase();
+      const dept = document.getElementById('company-dept-filter').value;
+      const listEl = document.getElementById('company-orders-list');
+
+      const filtered = companyRecords.filter(r => {
+        if (r.date !== TODAY) return false;
+        if (r.status !== 'Ordered' && r.status !== 'Taken') return false;
+        if (companyStatusFilter !== 'ALL' && r.status !== companyStatusFilter) return false;
+        if (dept !== 'ALL' && r.dept !== dept) return false;
+        if (query && !r.workerName.toLowerCase().includes(query) && !r.workerId.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center rounded-2xl border border-slate-200/80 bg-slate-50/50 text-xs text-slate-400">No company orders matching this filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const isTaken = r.status === 'Taken';
+        return `
+          <div class="p-3.5 rounded-2xl border ${isTaken ? 'border-emerald-200/80 bg-emerald-50/30' : 'border-slate-200 bg-white'} flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${r.workerName}</p>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${r.workerId}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">${r.dept}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1 truncate">${r.mode} • <span class="font-semibold text-slate-700">OTP #${r.pickupOtp}</span></p>
+              <p class="text-[10px] text-slate-400 mt-0.5">${r.timestamp}</p>
+            </div>
+
+            ${isTaken
+              ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0">Taken ✓</span>`
+              : `<button onclick="markCompanyOrderDelivered('${r.workerId}')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold shrink-0">
+                  Deliver ✓
+                </button>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markCompanyOrderDelivered(workerId) {
+      const rec = companyRecords.find(r => r.date === TODAY && r.workerId === workerId);
+      if (!rec) return;
+      rec.status = 'Taken';
+      rec.timestamp = `Taken ${getCurrentTimeStr()} (Vendor)`;
+      saveCompanyRecords();
+      renderDashboard();
+      showToast(`Marked ${rec.workerName} (${workerId}) Delivered ✓`);
+    }
+
+    function verifyWorkerByOtp(e) {
+      e.preventDefault();
+      const otp = document.getElementById('manual-otp-input').value.trim();
+      const rec = companyRecords.find(r => r.date === TODAY && r.status === 'Ordered' && r.pickupOtp === otp);
+
+      if (!rec) {
+        showToast('No active order found with this OTP', 'warn');
+        return;
+      }
+
+      rec.status = 'Taken';
+      rec.timestamp = `Taken ${getCurrentTimeStr()} (OTP Verified)`;
+      saveCompanyRecords();
+      document.getElementById('manual-otp-input').value = '';
+      closeModal('modal-counter-qr');
+      renderDashboard();
+      showToast(`OTP #${otp} Verified — ${rec.workerName} Taken ✓`);
+    }
+
+    // Regular Customers List & Actions
+    function setRegularFilter(status, btn) {
+      regularStatusFilter = status;
+      document.querySelectorAll('.reg-pill').forEach(p => {
+        p.className = 'reg-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap';
+      });
+      btn.className = 'reg-pill px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap';
+      renderRegularCustomers();
+    }
+
+    function renderRegularCustomers() {
+      const query = document.getElementById('regular-search').value.trim().toLowerCase();
+      const listEl = document.getElementById('regular-customers-list');
+
+      const filtered = regularCustomers.filter(c => {
+        if (regularStatusFilter === 'NO_PHONE' && c.hasPhone) return false;
+        if ((regularStatusFilter === 'Pending' || regularStatusFilter === 'Delivered') && c.todayStatus !== regularStatusFilter) return false;
+        if (query && !c.name.toLowerCase().includes(query) && !c.address.toLowerCase().includes(query) && !c.id.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center rounded-2xl border border-slate-200/80 bg-slate-50/50 text-xs text-slate-400">No regular customers found. Tap "+ Customer" to assign a new Unique ID.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const isDelivered = c.todayStatus === 'Delivered';
+        const gross = c.monthCount * c.rate;
+        const paid = c.paidAmount || 0;
+        const balance = gross - paid;
+
+        return `
+          <div class="p-3.5 rounded-2xl border ${isDelivered ? 'border-emerald-200/80 bg-emerald-50/30' : 'border-slate-200 bg-white'} space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-extrabold tracking-wide">${c.id}</span>
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${c.name}</p>
+                  ${!c.hasPhone ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">No Phone</span>` : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1 truncate">${c.address} • <span class="font-semibold text-slate-700">${c.plan}</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 ${isDelivered ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                ${isDelivered ? `Delivered • ${c.deliveredTime}` : 'Pending'}
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
+              <button onclick="openCustomerHisab('${c.id}')" class="text-[11px] font-bold text-slate-800 hover:bg-slate-200 bg-slate-100 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5">
+                <span>Due: ₹${Math.max(0, balance)}</span>
+                ${paid > 0 ? `<span class="text-[10px] text-emerald-700 font-semibold">(₹${paid} Jama)</span>` : ''}
+              </button>
+
+              <div class="flex items-center gap-1.5">
+                ${c.hasPhone && c.phone
+                  ? `<a href="tel:${c.phone}" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100" title="Call Customer">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                      </svg>
+                    </a>`
+                  : `<button onclick="openCustomerHisab('${c.id}')" class="px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-[10px] font-bold" title="View ID Card">
+                      ID Card
+                    </button>`
+                }
+
+                ${isDelivered
+                  ? `<button onclick="toggleRegularDelivery('${c.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-500 text-[11px] font-semibold">Undo</button>`
+                  : `<button onclick="toggleRegularDelivery('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold">Deliver ✓</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddRegularCustomer(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const noPhone = document.getElementById('cust-no-phone').checked;
+      const phone = noPhone ? '' : document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const plan = document.getElementById('cust-plan').value;
+      const rate = Number(document.getElementById('cust-rate').value) || 70;
+
+      const newId = getNextUniqueCustomerId();
+      const newPin = String(Math.floor(1000 + Math.random() * 9000));
+
+      regularCustomers.unshift({
+        id: newId,
+        pin: newPin,
+        name,
+        hasPhone: !noPhone && Boolean(phone),
+        phone,
+        address,
+        plan,
+        rate,
+        todayStatus: 'Pending',
+        deliveredTime: '',
+        monthCount: 0,
+        paidAmount: 0,
+        paymentHistory: [],
+        activeToday: true
+      });
+
+      saveRegularCustomers();
+      closeModal('modal-add-customer');
+      renderDashboard();
+      showToast(`Assigned ${newId} (PIN: ${newPin}) to ${name}!`);
+    }
+
+    function toggleRegularDelivery(custId) {
+      const cust = regularCustomers.find(c => c.id === custId);
+      if (!cust) return;
+
+      if (cust.todayStatus === 'Pending') {
+        cust.todayStatus = 'Delivered';
+        cust.deliveredTime = getCurrentTimeStr();
+        cust.monthCount += 1;
+        showToast(`Delivered to ${cust.id} (${cust.name}) ✓`);
+      } else {
+        cust.todayStatus = 'Pending';
+        cust.deliveredTime = '';
+        cust.monthCount = Math.max(0, cust.monthCount - 1);
+        showToast(`Reverted ${cust.id} to Pending`, 'warn');
+      }
+
+      saveRegularCustomers();
+      renderDashboard();
+    }
+
+    function resetAllRegularToday() {
+      regularCustomers.forEach(c => {
+        c.todayStatus = 'Pending';
+        c.deliveredTime = '';
+      });
+      saveRegularCustomers();
+      renderDashboard();
+      showToast('All regular customers set to Pending for new shift');
+    }
+
+    function toggleDrawer(open) {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('vendor-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 250);
+      }
+    }
+
+    function updateDrawerStats(companyActive, regularActive) {
+      const tecnoCount = companyActive.filter(r => r.dept === 'Tecno').length;
+      const s1Count = companyActive.filter(r => r.dept === 'S1').length;
+      const s2Count = companyActive.filter(r => r.dept === 'S2').length;
+      const totalTiffins = companyActive.length + regularActive.length;
+
+      document.getElementById('prep-tecno').textContent = `${tecnoCount} Tiffins`;
+      document.getElementById('prep-s1').textContent = `${s1Count} Tiffins`;
+      document.getElementById('prep-s2').textContent = `${s2Count} Tiffins`;
+      document.getElementById('prep-regular').textContent = `${regularActive.length} Tiffins`;
+      document.getElementById('prep-rotis').textContent = `${totalTiffins * 4} Rotis`;
+
+      const offlineCount = regularCustomers.filter(c => !c.hasPhone).length;
+      const totalGross = regularCustomers.reduce((sum, c) => sum + (c.monthCount * c.rate), 0);
+      const totalPaid = regularCustomers.reduce((sum, c) => sum + (c.paidAmount || 0), 0);
+      const totalDue = Math.max(0, totalGross - totalPaid);
+
+      document.getElementById('bill-clients-count').textContent = `${regularCustomers.length} (${offlineCount} Offline)`;
+      document.getElementById('bill-total-gross').textContent = `₹${totalGross}`;
+      document.getElementById('bill-total-paid').textContent = `- ₹${totalPaid}`;
+      document.getElementById('bill-total-due').textContent = `₹${totalDue}`;
+    }
+
+    // Initialize
+    if (localStorage.getItem(VENDOR_SESSION_KEY) === 'true') {
+      navigateTo('view-dashboard');
+    } else {
+      navigateTo('view-welcome');
+    }
+  </script>
+</body>
+</html>
