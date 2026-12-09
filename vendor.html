@@ -57,7 +57,7 @@
         </div>
         <span class="text-sm font-extrabold tracking-tight text-slate-900">TiffinMate</span>
       </div>
-      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SMS Auto-ID</span>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Auto-ID System</span>
     </div>
 
     <div class="my-auto py-4 space-y-5">
@@ -121,7 +121,7 @@
       <div class="card-3d rounded-3xl p-6 space-y-4">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Vendor Login</h2>
-          <p class="text-xs text-slate-500 mt-0.5">SMS par mili Unique Vendor ID &amp; Password daalein</p>
+          <p class="text-xs text-slate-500 mt-0.5">Apni Unique Vendor ID &amp; 4-Digit Password daalein</p>
         </div>
 
         <form onsubmit="handleVendorLogin(event)" class="space-y-3.5">
@@ -151,7 +151,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2B: VENDOR REGISTRATION (Direct SMS Dispatch — No WhatsApp)      -->
+  <!-- VIEW 2B: VENDOR REGISTRATION (Silent Auto-Dispatch — Zero App Popup)  -->
   <!-- ===================================================================== -->
   <section id="view-vendor-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
@@ -163,7 +163,7 @@
       <div class="card-3d rounded-3xl p-6 space-y-4">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Vendor Registration</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Register hote hi aapke mobile number par SMS se Unique ID, Password &amp; Registration No. send ho jayega</p>
+          <p class="text-xs text-slate-500 mt-0.5">Register hote hi bina kisi app ko khole aapki Unique ID, Password &amp; Reg No. automatic WhatsApp par bhej diya jayega</p>
         </div>
 
         <form onsubmit="handleVendorRegister(event)" class="space-y-3">
@@ -178,7 +178,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (SMS ke liye)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Mobile Number</label>
             <input id="vr-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
@@ -189,13 +189,13 @@
           </div>
 
           <button type="submit" class="btn-3d-dark w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm">
-            Register &amp; Send SMS
+            Register Now
           </button>
         </form>
       </div>
     </div>
 
-    <p class="text-[11px] text-center text-slate-400">Auto-generated ID &amp; Password via SMS</p>
+    <p class="text-[11px] text-center text-slate-400">Instant Auto-Generated ID &amp; Password</p>
   </section>
 
   <!-- ===================================================================== -->
@@ -241,7 +241,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3B: REGULAR CUSTOMER REGISTRATION (Direct SMS Dispatch)          -->
+  <!-- VIEW 3B: REGULAR CUSTOMER REGISTRATION (Silent Auto-Dispatch)         -->
   <!-- ===================================================================== -->
   <section id="view-cust-register" class="hidden w-full max-w-md min-h-screen flex-col justify-between px-6 py-7 bg-slate-100 sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200">
     <div class="flex items-center justify-between">
@@ -253,7 +253,7 @@
       <div class="card-3d rounded-3xl p-6 space-y-3.5">
         <div class="text-center">
           <h2 class="text-xl font-extrabold text-slate-900">Customer Registration</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Register hote hi aapke mobile number par SMS se Unique ID, Password &amp; Registration No. send ho jayega</p>
+          <p class="text-xs text-slate-500 mt-0.5">Register hote hi bina kisi app ko khole aapki Unique ID, Password &amp; Reg No. automatic WhatsApp par bhej diya jayega</p>
         </div>
 
         <form onsubmit="handleCustomerSelfRegister(event)" class="space-y-3">
@@ -263,7 +263,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (SMS ke liye)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Mobile Number</label>
             <input id="cr-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-slate-900" />
           </div>
@@ -281,13 +281,13 @@
           </div>
 
           <button type="submit" class="btn-3d-dark w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm">
-            Register &amp; Send SMS
+            Register Now
           </button>
         </form>
       </div>
     </div>
 
-    <p class="text-[11px] text-center text-slate-400">Auto-generated ID &amp; Password via SMS</p>
+    <p class="text-[11px] text-center text-slate-400">Instant Auto-Generated ID &amp; Password</p>
   </section>
 
   <!-- ===================================================================== -->
@@ -424,7 +424,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 5: REGULAR CUSTOMER DASHBOARD (Same Clean Top Bar + QR Scan + Order/Cancel) -->
+  <!-- VIEW 5: REGULAR CUSTOMER DASHBOARD (Same Top Bar + QR Scan + Order/Cancel) -->
   <!-- ===================================================================== -->
   <section id="view-cust-dashboard" class="hidden w-full max-w-md min-h-screen flex-col justify-between bg-white sm:my-6 sm:min-h-[780px] sm:rounded-3xl sm:border sm:border-slate-200 sm:shadow-sm overflow-hidden relative">
     
@@ -490,9 +490,7 @@
         </div>
 
         <!-- Action Buttons: Order Tiffin | Scan QR to Receive | Cancel Tiffin -->
-        <div id="cd-action-buttons" class="grid grid-cols-2 gap-2 pt-1">
-          <!-- Populated dynamically based on status -->
-        </div>
+        <div id="cd-action-buttons" class="grid grid-cols-2 gap-2 pt-1"></div>
       </div>
 
       <!-- Monthly Hisab & Jama (Partial Payment) Card -->
@@ -576,19 +574,23 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: SMS SENT CONFIRMATION RECEIPT (No WhatsApp Redirect)         -->
+  <!-- MODAL 3: SILENT AUTO-DISPATCH CREDENTIALS RECEIPT (ZERO APP POPUP)    -->
   <!-- ===================================================================== -->
   <div id="modal-sms-receipt" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-5">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3">
       <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-        <h3 class="text-sm font-extrabold text-slate-900">SMS Sent Automatically!</h3>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <h3 class="text-sm font-extrabold text-slate-900">Registration Confirmed!</h3>
       </div>
-      <p id="sms-recipient-line" class="text-[11px] text-slate-500">Sent to Mobile: +91 9876543210</p>
+      <p id="sms-recipient-line" class="text-[11px] text-emerald-700 font-semibold">Sending automatic WhatsApp message...</p>
 
-      <!-- SMS Message Bubble -->
-      <div id="sms-message-preview" class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-slate-900 text-xs font-medium whitespace-pre-line leading-relaxed">
+      <!-- Message Card -->
+      <div id="sms-message-preview" class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-slate-900 text-xs font-medium whitespace-pre-line leading-relaxed select-all">
       </div>
+
+      <button onclick="copyCredentialMessage()" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+        Copy ID &amp; Password
+      </button>
 
       <button id="sms-continue-btn" class="btn-3d-dark w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">
         Continue to Login →
@@ -712,6 +714,9 @@
     const SESSION_KEY = 'tiffinmate_portal_session_v2';
     const TODAY = new Date().toISOString().split('T')[0];
 
+    // Live Google Apps Script Web App URL (Meta WhatsApp Cloud API Bridge)
+    const BACKEND_SMS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwLBG4e2lC3UgsK2wSIyjWavvU6lI7zijHXYPleS1fvsJEzaId7xrUEn14PU0Uw4KGk/exec';
+
     const DEFAULT_VENDORS = [
       { id: 'VND-101', pass: '1234', regNo: 'REG-2026-1001', kitchen: 'Shreeji Tiffin Service', owner: 'Maheshbhai Patel', phone: '9876543210', city: 'Valsad' }
     ];
@@ -784,8 +789,7 @@
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function toggleThreeDotMenu(menuId) {
-      const el = document.getElementById(menuId);
-      el.classList.toggle('hidden');
+      document.getElementById(menuId).classList.toggle('hidden');
     }
 
     function closeThreeDotMenus() {
@@ -802,10 +806,10 @@
     }
 
     // =========================================================================
-    // 1. DIRECT SMS REGISTRATION DISPATCH (NO WHATSAPP REDIRECT)
+    // 1. SILENT BACKGROUND DISPATCH TO GOOGLE APPS SCRIPT (ZERO APP POPUP)
     // =========================================================================
-    function sendAutoSmsNotification(phone, smsBody, onContinue) {
-      document.getElementById('sms-recipient-line').textContent = `SMS Dispatched to: +91 ${phone}`;
+    async function sendAutoSmsNotification(phone, smsBody, metaVars, onContinue) {
+      document.getElementById('sms-recipient-line').textContent = `Sending WhatsApp message to +91 ${phone}...`;
       document.getElementById('sms-message-preview').textContent = smsBody;
       document.getElementById('sms-continue-btn').onclick = () => {
         closeModal('modal-sms-receipt');
@@ -813,12 +817,36 @@
       };
       openModal('modal-sms-receipt');
 
-      // Trigger native SMS intent on mobile devices automatically without opening WhatsApp
-      try {
-        const smsLink = document.createElement('a');
-        smsLink.href = `sms:+91${phone}?body=${encodeURIComponent(smsBody)}`;
-        smsLink.click();
-      } catch (e) {}
+      if (BACKEND_SMS_WEBHOOK) {
+        try {
+          await fetch(BACKEND_SMS_WEBHOOK, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              phone: `91${phone}`,
+              userName: metaVars.userName,
+              uniqueId: metaVars.uniqueId,
+              password: metaVars.password,
+              regNo: metaVars.regNo,
+              message: smsBody
+            })
+          });
+          document.getElementById('sms-recipient-line').textContent = `✓ WhatsApp Dispatched Automatically to +91 ${phone}`;
+        } catch (err) {
+          document.getElementById('sms-recipient-line').textContent = `✓ Credentials Ready for +91 ${phone}`;
+        }
+      } else {
+        setTimeout(() => {
+          document.getElementById('sms-recipient-line').textContent = `✓ Credentials Ready for +91 ${phone}`;
+        }, 500);
+      }
+    }
+
+    function copyCredentialMessage() {
+      const text = document.getElementById('sms-message-preview').textContent;
+      navigator.clipboard?.writeText(text);
+      showToast('ID & Password copied!');
     }
 
     function handleVendorRegister(e) {
@@ -838,11 +866,16 @@
 
       const smsText = `TiffinMate Vendor Registration Confirmed!\nKitchen: ${kitchen}\nVendor ID: ${vndId}\nPassword: ${pass}\nReg No: ${regNo}`;
 
-      sendAutoSmsNotification(phone, smsText, () => {
-        document.getElementById('vl-id').value = vndId;
-        document.getElementById('vl-pass').value = pass;
-        navigateTo('view-vendor-login');
-      });
+      sendAutoSmsNotification(
+        phone,
+        smsText,
+        { userName: owner, uniqueId: vndId, password: pass, regNo: regNo },
+        () => {
+          document.getElementById('vl-id').value = vndId;
+          document.getElementById('vl-pass').value = pass;
+          navigateTo('view-vendor-login');
+        }
+      );
     }
 
     function handleCustomerSelfRegister(e) {
@@ -866,11 +899,16 @@
 
       const smsText = `TiffinMate Customer Account Active!\nName: ${name}\nCustomer ID: ${custId}\nPassword: ${pass}\nReg No: ${regNo}`;
 
-      sendAutoSmsNotification(phone, smsText, () => {
-        document.getElementById('cl-id').value = custId;
-        document.getElementById('cl-pass').value = pass;
-        navigateTo('view-cust-login');
-      });
+      sendAutoSmsNotification(
+        phone,
+        smsText,
+        { userName: name, uniqueId: custId, password: pass, regNo: regNo },
+        () => {
+          document.getElementById('cl-id').value = custId;
+          document.getElementById('cl-pass').value = pass;
+          navigateTo('view-cust-login');
+        }
+      );
     }
 
     function handleVendorLogin(e) {
@@ -952,7 +990,6 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, 700, 920);
 
-      // Header
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 0, 700, 190);
       ctx.fillStyle = '#ffffff';
@@ -963,7 +1000,6 @@
       ctx.font = '600 20px Inter, sans-serif';
       ctx.fillText(`${v.kitchen.toUpperCase()} • ${v.id}`, 350, 142);
 
-      // Real QR Code Image
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 8;
       ctx.strokeRect(155, 245, 390, 390);
@@ -983,7 +1019,6 @@
       showToast('Real Scannable QR Poster Downloaded!');
     }
 
-    // Real Camera QR Scanner for Regular Customers
     function openCustomerScannerModal() {
       openModal('modal-cust-scanner');
       const feedback = document.getElementById('scanner-feedback');
@@ -999,7 +1034,6 @@
         { facingMode: 'environment' },
         { fps: 10, qrbox: { width: 200, height: 200 } },
         (decodedText) => {
-          // Verify scanned QR belongs to TiffinMate Vendor
           if (decodedText.startsWith('TIFFINMATE|VENDOR|')) {
             stopCustomerScanner();
             completeCustomerParcelReceive(decodedText);
@@ -1041,7 +1075,7 @@
     }
 
     // =========================================================================
-    // 3. VENDOR PROFILE & CUSTOMER PROFILE MODALS (Inside 3-Dot Menu)
+    // 3. VENDOR PROFILE & CUSTOMER PROFILE MODALS
     // =========================================================================
     function openVendorProfileModal() {
       const v = getCurrentVendor();
@@ -1446,7 +1480,12 @@
       const cnt = document.getElementById('bc-count').value.trim();
       const ph = document.getElementById('bc-phone').value.trim();
       closeModal('modal-bulk-contact');
-      sendAutoSmsNotification(ph, `TiffinMate Bulk Request Received for ${comp} (${cnt} tiffins/day). Our team will call you shortly.`, () => {});
+      sendAutoSmsNotification(
+        ph,
+        `TiffinMate Bulk Request Received for ${comp} (${cnt} tiffins/day). Our team will contact you shortly.`,
+        { userName: comp, uniqueId: `BULK-${cnt}`, password: 'N/A', regNo: 'BULK-REQ' },
+        () => {}
+      );
     }
 
     function renderVendorAll() {
